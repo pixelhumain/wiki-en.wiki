@@ -2,7 +2,7 @@
 
 > With a cron, update the gitbook from the github wiki + a script to make the necessary conversions
 
-Start reading page _"[[Contribuer à la documentation]]"_
+Start reading page "[[Contribute to the documentation]]"
 
 If necessary : [GitBook Toolchain Documentation](https://toolchain.gitbook.com)
 
