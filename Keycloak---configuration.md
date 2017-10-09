@@ -142,19 +142,19 @@ Edit the file `standalone/configuration/standalone.xml`, replace what is between
             </datasources>
 ```
 
-Créer la base de données `keycloak` en `utf8_general_ci`, créer l'utilisateur `keycloak` et lui ajouter le droits à cette base.
+Create the database `keycloak` with `utf8_general_ci`, create user `keycloak` and give him the rights of this this base.
 
-Puis, avant de relancer le serveur, rajouter à nouveau un utilisateur admin (car il était enregistré dans l'ancienne BDD) :
+Then, before restarting the server, add again a new admin user  (because he was registered in the old database) :
 
 	bin/add-user-keycloak.sh -u marc
-# Lancer le serveur Widfly au démarrage de la machine
+# Launch the Widfly server when the machine starts
 ```
 sudo nano /etc/rc.local
 ```
-et rajouter :
+and add :
 `/var/www/keycloak/keycloak-server/bin/standalone.sh &`
 
-# En cours de rédaction
+# Currently under development 
 https://keycloak.gitbooks.io/documentation/getting_started/topics/secure-jboss-app/install-client-adapter.html
 	cd /var/www/keycloak
 	wget https://downloads.jboss.org/keycloak/3.2.1.Final/adapters/keycloak-oidc/keycloak-wildfly-adapter-dist-3.2.1.Final.zip
@@ -163,7 +163,7 @@ https://keycloak.gitbooks.io/documentation/getting_started/topics/secure-jboss-a
 	cd bin
 	./jboss-cli.sh --file=adapter-install-offline.cli
 
-# Liens à explorer
+# Links to explore
 
 * http://blog.keycloak.org/2015/04/running-keycloak-cluster-with-docker.html
 * http://rhelblog.redhat.com/2016/03/22/red-hat-federation-story-ipsilon-keycloak-a-clash-of-the-titans/
