@@ -1,6 +1,6 @@
 ## Introduction
 We strive to make the contribution as simple as possible. To help us in this process,it happens [here](https://chat.lescommuns.org/channel/co_holoptisme).
-If you do not know where to start feel free to ask your question on [the channel "Accueil" du chat](https://chat.lescommuns.org/channel/co_accueil).
+If you do not know where to start feel free to ask your question on [the channel "Accueil" du chat](https://chat.lescommuns.org/channel/accueil).
 
 To organize we have put in place various tools that each have a precise function. RocketChat allows us to chat, Nextcloud to share resources, HackMD help us write the documentation collaboratively, etc...
 Knowing + : [[Use internal tools]].
