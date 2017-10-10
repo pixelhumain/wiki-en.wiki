@@ -131,23 +131,23 @@ The import module is used to inject its data (previously converted to the PH for
 
 \* _Examples : FR, EN, RE
 
-** NGO, Group, LocalBusiness ou GovernmentOrganization (Voir l'annexe pour la concordance)
+** NGO, Group, LocalBusiness or GovernmentOrganization (See Appendix for concordance)
 
-*** Si plusieurs tags, mettre un seul tags par colonne_
+*** If multiple tags, put only one tags per column_
 
 
-# Annexes
-## Les Types
-### Organisations
+# Appendix
+## Types
+### Organizations
 * NGO = Association
-* Group = Groupe informel
-* LocalBusiness = Entreprise
-* GovernmentOrganization = Service public
+* Group = Informal group
+* LocalBusiness = Business
+* GovernmentOrganization = Public service
 
-## Format des adresses
-Pour une adresse en France, Communecter va vérifier l'existance de l'adresse dans l'ordre suivant : [DataGouv](https://adresse.data.gouv.fr/), [Nominatim](https://nominatim.openstreetmap.org/), puis [Googlemaps](https://maps.google.fr).
+## Format of addresses
+For an address in France, Communecter will check the existence of the address in the following order : [DataGouv](https://adresse.data.gouv.fr/), [Nominatim](https://nominatim.openstreetmap.org/), then [Googlemaps](https://maps.google.fr).
 
-Si avec la combinaison rue+CP+Ville+Pays, l'adresse ne donne pas de résultat via les 3 géocodeur, on refait une recherche avec seulement CP+Ville+Pays, si toujours pas de résultat l'import remonte une erreur.
+If with the combination street+postcode+city+country, the address does not give a result via the 3 geocoder, we redo a search with only postcode+city+country, if still no result the import returns an error.
 
 ## Ontologie PH <a id="ontologie"></a>
 ```json
@@ -256,7 +256,7 @@ Si avec la combinaison rue+CP+Ville+Pays, l'adresse ne donne pas de résultat vi
 }
 ```
 
-## Codes erreur
+## Error codes
 ```php
 "001" => "L'entité n'a pas de nom",
 	// Partie concernant l'adresse
