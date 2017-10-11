@@ -26,14 +26,14 @@ The DAVdroid application will allow you to view [les agendas personnels ou parta
 * Select "Login with URL and username"
 * Specify the WebDAV address of the Communecter Nextcloud : `https://cloud.communecter.org/remote.php/dav`
 
-> Note: Address `https://cloud.communecter.org/remote.php/caldav` permet de ne synchroniser que les calendriers et `https://cloud.communecter.org/remote.php/carddav` que les contacts.
+> Note: Address `https://cloud.communecter.org/remote.php/caldav` does not allow you to synchronize calendars and `https://cloud.communecter.org/remote.php/carddav` contacts.
 
-* Rentrer ensuite votre nom d'utilisateur et votre mot de passe. C'est les même que vous utilisez pour vous connecter à cloud.communecter.org.
+* Then enter your username and password. This is the same as you use to connect to cloud.communecter.org.
 
 ![](https://cloud.communecter.org/index.php/s/SA5TG8Ty2vM8rkX/download)
 
-* Une fois la connexion avec le serveur établie, indiquez le nom de votre choix et cliquez sur Créer un compte
+* Once the connection to the server has been established, enter the name of your choice and click Create Account
 
-> Pour synchroniser également les catégories de contacts, vous devez changer l'option "Méthode pour les contacts de type groupe" dans les paramètres du compte **avant** de synchroniser les contacts pour la première fois.
+> To synchronize contact categories, you must change the "Method for group contacts" in the account settings ** before ** synchronizing contacts for the first time.
 
-* Sélectionnez les données à synchroniser (contacts et agendas) et lancer l'opération.
+* Select the data to be synchronized (contacts and calendars) and start the operation.
