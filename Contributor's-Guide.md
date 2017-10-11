@@ -11,7 +11,7 @@ You will find below the different ways to contribute. The first do not require a
 > **It is through the contribution of each one (as small as it is) that we make grow this common all together 👍.**
 
 ## Help us
-- **[[Test the tool]]**
+- **[[Testing the tool]]**
 - **[[References of events, places or organizations]]**
 - **[[Suggest improvements]]**
 - **[[Translate the platform]]**
