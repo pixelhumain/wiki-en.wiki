@@ -3,7 +3,7 @@ If you are comfortable with the more "standard" methods in the industry, it is p
 ### Ressources
 * [Developer Roadmap](https://raw.githubusercontent.com/pixelhumain/communecter/master/docs/roadmap.org)
 * [Mobile app](https://play.google.com/store/apps/details?id=org.communevent.meteor.pixelhumain&ah=lVN3mXqHKQjIOg3qHn0YzhiUebc&hl=fr)
-* [[Documentation de l'API]]
+* [[Documentation of the API]]
 * [PHP functionality](https://docs.google.com/drawings/d/1nSlaLy6ce7CWxvkXUbwIEYNVTeL6f35qm0CqoBjlvR0/edit?usp=sharing)
 * [Chat for all developers](https://chat.lescommuns.org/channel/co_dev_open)
 
