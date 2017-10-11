@@ -18,7 +18,7 @@ You can then choose to create a sharing link, or make it accessible to the group
 ## Synchronization with Android (Agenda and/or Contacts)
 _Inspired by this tutorial : https://wiki.zaclys.com/index.php/Synchronisation_des_agendas,_des_t%C3%A2ches_et_des_contacts_sous_Android_(DavDroid)_
 
-The DAVdroid application will allow you to view [les agendas personnels ou partagés](https://cloud.communecter.org/index.php/apps/calendar/) on your smartphone. You can download it for free and legally on [F-Droid](https://f-droid.org/repository/browse/?fdfilter=davdroid&fdid=at.bitfire.davdroid), or for a few euros on [Google Play](https://play.google.com/store/apps/details?id=at.bitfire.davdroid&referrer=utm_source%3Dhomepage), to support its development.
+The DAVdroid application will allow you to view [personal or shared agendas](https://cloud.communecter.org/index.php/apps/calendar/) on your smartphone. You can download it for free and legally on [F-Droid](https://f-droid.org/repository/browse/?fdfilter=davdroid&fdid=at.bitfire.davdroid), or for a few euros on [Google Play](https://play.google.com/store/apps/details?id=at.bitfire.davdroid&referrer=utm_source%3Dhomepage), to support its development.
 > Mobile application [Nextcloud](https://play.google.com/store/apps/details?id=com.nextcloud.client&hl=fr) simplifies synchronization of contacts and calendars. Simply open the application, go to Settings and click Set up the agenda and calendar synchronization. This will open DavDroid and will automatically configure access to the server, you will only have to type your password.
 
 ### Start DAVdroid to add the account to be synchronized
