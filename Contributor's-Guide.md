@@ -2,7 +2,7 @@
 We strive to make the contribution as simple as possible. To help us in this process,it happens [here](https://chat.lescommuns.org/channel/co_holoptisme).
 If you do not know where to start feel free to ask your question on [the channel "Accueil" du chat](https://chat.lescommuns.org/channel/accueil).
 
-To organize we have put in place various tools that each has a precise function. RocketChat allows us to chat, Nextcloud to share resources, HackMD help us write the documentation collaboratively, etc...
+To organize we have put in place various tools that each has a precise function. RocketChat allows us to chat, Nextcloud to share resources, HackMD helps us write the documentation collaboratively, etc...
 Knowing + : [[Use internal tools]].
 
 If you become a regular contributor, you can join [the group of contributors of Communecter here](https://www.communecter.org/#communecter.view.directory.dir.contributors). You will then be able to access [the governance space/forum of Communecter](https://www.communecter.org/#page.type.projects.id.55dafac4e41d75571d848360.view.coop.room.59ccc34a40bb4e7e50991bb3).
