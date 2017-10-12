@@ -19,4 +19,4 @@ Go out and find open source projects with whom we could work.
 
 # Resources created or to be created
 
-* [[Creators of relationships : Link with other organizations]]
+* [[Creators of relationships : Link between other organizations]]
