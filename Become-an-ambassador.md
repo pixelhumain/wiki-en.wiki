@@ -13,21 +13,21 @@ Here are some examples of messages to send to spread the word about the project.
 > That's why we want to create methods and tools that completely redefining our approach to collaborative working to move away from the current system and create a new one, guaranteeing new values. And we want to do it with you.
 
 ### Example 2
-> I am contacting you today because you wear values that interest me : [Examples: sharing, fairness, tolerance, kindness, ...] which guides me in my life as a citizen and encourage me to put my skills to work for them. It is with performers and players like you that I wish to collaborate, for it seems to me that union is strength and that it is in this spirit that we can increase our power of action.. 
+> I am contacting you today because you wear values that interest me : [Examples: sharing, fairness, tolerance, kindness, ...] which guides me in my life as a citizen and encourage me to put my skills to work for them. It is with performers and players like you that I wish to collaborate, for it seems to me that union is strength and that it is in this spirit that we can increase our power of action. 
 > I gave myself a mission to reference actors and players, performers, organizations or projects influencing the socio-ecological transition. 
-> Pour leur donner plus de visibilité, je les cartographie grâce à l’outil Communecter, qui propose une carte interactive très efficace.
-> Je trouve la plateforme intéressante car elle présente les initiatives citoyennes à proximité (ou locales) et facilite ainsi la prise de contact, la transmission d’information et permet d’agrandir le champ d’aaction de ses utilisateurs.
-> Ce réseau sociétal est libre, gratuit, sans publicité et protège vos données.
-> Le partage de données open source, la solidarité et l’intelligence collective composent sa raison d’être. 
-> Je me suis donc permis de vous ajouter sur ce réseau, car mon intuition me certifie que vous y trouverez votre place, ainsi que de bonnes raisons d’utiliser l’outil. Vos valeurs méritent d’être entendues, vos actions d’être partagées et soutenues. 
-> Voici le lien qui vous dirigera vers votre page : [lien]
-> Je suis ouvert et disponible pour plus d’échanges si vous le souhaitez.
-> Vous pouvez également rejoindre le « chat des communs », sur lequel vous pourrez discuter avec des acteurs et actrices de la transition, contribuer à d’autres actions et projets en cours en cliquant ici [lien]
-> En vous remerciant pour vos actions et le temps que accordez à la lecture de ce mail.
+> To give them more visibility, I map them through the tool Communecter, which offers a very effective interactive map.
+> I find the platform interesting because it presents citizen initiatives in the vicinity (or local) and thus facilitates the contact making, the transmission of information and allows to enlarge the scope of action of its users.
+> This social network is independent, free of charge, without advertising and protects your data.
+> Open source data sharing, solidarity and collective intelligence make up its purpose.
+> So I allowed myself to add you on this network, because my intuition assures me that you will find your place and good reasons to use the tool. Your values deserve to be heard, your actions may be shared and supported. 
+> Here is the link that will take you to your page: [link]
+> I am open to more feedback and debate if you wish.
+> You can also join the "chat des communes" », where you can chat with actors and actresses of the transition, to contribute to other actions and projects in progress by clicking here [lien]
+> Thank you for your actions and your time to read this mail.
 
-## Informer une structure de son référencement
-### Suggérer de vérifier les informations
-> Je me permets de vous contacter concernant votre association proposant des ateliers d'écritures. Je valorise des initiatives humaines et éthiques telle que les vôtres à travers l’utilisation du site web Communecter. En effet, je me suis permis de référencer votre association dans notre annuaire collaboratif. Dans ce sens, je vous invite à bien vouloir vérifier vos informations en cliquant ici : communecter.org [lien vers la fiche concernée]. Cela vous permettra de donner encore plus de visibilité à votre association. Si vous ne pouvez pas le faire, il suffit de m'envoyer vos demandes de modification par retour de ce présent mail. Je reste à votre écoute et vous remercie d'avance.
+## Inform a structure of its referencing
+### Suggest checking information
+> I would like to contact you regarding your association offering writing workshops. I value the human and ethical initiatives such as yours through the use of Communecter website. Indeed, I allowed myself to refer your association in our collaborative directory. In this sense, I invite you to please verify your information by clicking here : communecter.org [link to the file concerned]. This will allow you to give your association even more visibility. If you can not do it, just send me your requests for modification by returning this present mail. I remain at your disposal and thank you in advance.
 
-### Demander une information manquante
-> Je me permets de vous contacter concernant votre groupement pour l'insertion des personnes handicapées. Je valorise des initiatives humaines et éthiques telle que les vôtres à travers l’utilisation du site web Communecter. En effet j'ai tenté de référencer votre association dans notre annuaire collaboratif mais il me manque votre adresse postale. Dans ce sens, je vous invite à bien vouloir vous ajouter sur le réseau en cliquant ici : communecter.org. Cela vous permettra de donner encore plus de visibilité à votre association. Si vous ne pouvez pas le faire, il suffit de m'envoyer votre adresse postale par retour de ce présent mail. Je reste à votre écoute et vous remercie d'avance.
+### Request missing information
+> Allow me to contact you regarding your group for the integration of disabled. I value the human and ethical initiatives such as yours through the use of Communecter website. Indeed I tried to reference your association in our collaborative directory but I miss your postal address. In this sense, I invite you to kindly add yourself to the network by clicking here : communecter.org. This will allow you to give your association even more visibility. If you can not do it, simply send me your mailing address by return of this present mail. I remain at your disposal and thank you in advance.
