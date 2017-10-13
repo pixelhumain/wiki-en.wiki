@@ -10,11 +10,11 @@ Here are some examples of messages to send to spread the word about the project.
 > The process of creating this platform is in itself an experiment because we are testing new ways of organizing ourselves with methods based on action, without hierarchy or facilitator. These methods may interest you as much as the platform we created that has now 5 years of development to its credit.
 > Here is the website where you can test the tool and the video that shows it. We are also working on a method to create a link between the various actors of the transition, you are naturally invited to contribute.
 > We really have the deep desire to build with all the energies the wish, whatever their organization or their network, a resilient ecosystem that will allow ecological, social, economic and political transitions.
-> C’est pourquoi nous voulons créer des méthodes et des outils qui remettent totalement en question notre approche du travail collaboratif pour s’éloigner du système actuel et en créer un nouveau, garant de nouvelles valeurs. Et nous voulons le faire avec vous.
+> That's why we want to create methods and tools that completely redefining our approach to collaborative working to move away from the current system and create a new one, guaranteeing new values. And we want to do it with you.
 
-### Exemple 2
-> Je vous contacte aujourd’hui car vous portez des valeurs qui m’interpellent : [Exemples : le partage, l'équité, la tolérance, la bienveillance, ...] me guident dans ma vie citoyenne et m’incitent à mettre mes compétences à leur service. C’est avec des acteurs-actrices comme vous que je souhaite collaborer, car il me semble que l’union fait la force et que c’est dans cet esprit que nous pourront augmenter notre pouvoir d’action. 
-> Je me suis donné comme mission de référencer des acteuricesacteurs, actrices, organisations ou projets influençant la transition socio-écologique. 
+### Example 2
+> I am contacting you today because you wear values that interest me : [Examples: sharing, fairness, tolerance, kindness, ...] which guides me in my life as a citizen and encourage me to put my skills to work for them. It is with performers and players like you that I wish to collaborate, for it seems to me that union is strength and that it is in this spirit that we can increase our power of action.. 
+> I gave myself a mission to reference actors and players, performers, organizations or projects influencing the socio-ecological transition. 
 > Pour leur donner plus de visibilité, je les cartographie grâce à l’outil Communecter, qui propose une carte interactive très efficace.
 > Je trouve la plateforme intéressante car elle présente les initiatives citoyennes à proximité (ou locales) et facilite ainsi la prise de contact, la transmission d’information et permet d’agrandir le champ d’aaction de ses utilisateurs.
 > Ce réseau sociétal est libre, gratuit, sans publicité et protège vos données.
