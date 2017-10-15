@@ -5,7 +5,7 @@ Chat allows chatting between members of the same community, exchanging files and
 ![](https://cloud.communecter.org/index.php/apps/files_sharing/ajax/publicpreview.php?x=1920&y=617&a=true&file=Capture%2520d%25E2%2580%2599%25C3%25A9cran_2017-10-09_15-48-52.png&t=g5pS5zdesAwqO5n&scalingup=0)
 
 ### Notes
-* Use the same sign as communecter.org
+* Use the same sign as with communecter.org
 * A channel = an organization or project
 * Bolded channels are those where you are mentioned
 
