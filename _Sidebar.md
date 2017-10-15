@@ -1,12 +1,12 @@
 ![Logo de Communecter](https://framapic.org/uSICwrUabU1o/4g3pYLzOJ5JU.png)
 
 ### 📗 User guide
-* [[Premier pas]]
-* [[Les cartes]]
-* [[Evaluer une organisation ou un projet]]
-* [[Espace coopératif]]
-* [[Chat de discussions]]
-* [[Application mobile]]
+* [[First step]]
+* [[The maps]]
+* [[Evaluate an organization or project]]
+* [[Cooperative space]]
+* [[Chat discussions]]
+* [[Mobile app]]
 
 ### 🙋 Contribute to the project
 * [[Contributor's Guide]]
