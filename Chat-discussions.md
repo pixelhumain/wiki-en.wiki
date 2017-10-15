@@ -12,4 +12,4 @@ Chat allows chatting between members of the same community, exchanging files and
 ### Hints
 * The icons on the right give access to useful features (search tool, list of files sent, ...)
 * Rocket.chat exists in [Android App, iOS, Windows, MacOS and Linux.](https://rocket.chat/download)
-* When a person is affected by the posted messages, it is mentioned by typing @ [his username] inside the message.
+* When a person is affected by the posted messages, it is mentioned by typing @ [his user name] inside the message.
