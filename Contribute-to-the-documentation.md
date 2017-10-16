@@ -15,7 +15,7 @@ Two different links provide access to the documentation :
 
 ## Create an account github (required)
 If you want to edit the documentation you have to register on github. It's fast and free :smile:.
-1. [click herre](https://github.com/join) and fill out the small form
+1. [click here](https://github.com/join) and fill out the small form
 2. At the 2nd step choose "Unlimited public repositories for free"
 3. Skip the 3rd step by clicking "skip this step" next to the "Submit" button
 4. Open your e-mails to validate your address
