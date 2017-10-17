@@ -2,11 +2,9 @@
 
 ## WHY
 
-The goal of linking creators of relationships go well beyond the common platform. Their goal is to create a resilient ecosystem of free, open, connected and decentralized projects that aim to improve our democracy and our relationship to others. This for 2 objectives : 
+The goal of the linkers go well beyond the common platform. Their goal is to create a resilient ecosystem of free, open, connected and decentralized applications that aim to improve the circulation of the information in our actions. If anyone can know about what's going in actions, anyone can contribute, anyone can improve these actions, it improves the way we can act together. How ? : 
 * Provide the best user experience to people who will use these applications.
 * To make accessible ethical solutions (in agreement with [[Our values]]) accessible to as many people as possible
-
-*I did not put a name on this ecosystem (which could be the active pixels), to be more inclusive towards people from other projects.*
 
 ## WHAT
 
