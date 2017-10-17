@@ -1,10 +1,4 @@
-*Home page : [[Roles]]*
-
-* [creators of relationships](https://github.com/pixelhumain/co2/wiki/créateurice-de-liens#liste-des-créateurice-de-liens)
-* [List of channels](https://github.com/pixelhumain/co2/wiki/créateurice-de-liens#liste-des-channels-utiles)
-* [Specific missions](https://github.com/pixelhumain/co2/wiki/créateurice-de-liens#missions-spécifiques)
-
-# Description of the role
+# Role's description
 
 ## WHY
 
