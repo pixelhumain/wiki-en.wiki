@@ -44,7 +44,7 @@ There are many guides to begin with. Here is one : [reminder markdown](https://g
 > If its use is frightening, there are visual editors like [StackEdit](https://stackedit.io/).
 
 ## Edit Summary
-The summary in the right sidebar should contain wiki pages as `[[internal link]]` no case of modification or tiny compared to the filename. [It can not contain external links](https://github.com/GitbookIO/gitbook/issues/300).
+The summary in the right sidebar should contain wiki pages as `[[internal link]]`. [It can not contain external links](https://github.com/GitbookIO/gitbook/issues/300).
 
 ## Internal links
 Throughout the wiki, internal links should always be marked `[Page name]]` and never `[Page name](https://github.com/pixelhumain/wiki/wiki/Nom-de-la-page)`.
