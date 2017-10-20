@@ -23,24 +23,24 @@ rm *.zip
 
 Add the user admin :
 
-	bin/add-user-keycloak.sh -u username
+    bin/add-user-keycloak.sh -u username
 
 Start the server :
 
-	bin/standalone.sh
+    bin/standalone.sh
 
 When you experience an error at startup, check if it is not a port which is already taken, like port 8080
 In tat case change the config file (at the end) :
 
-	nano standalone/configuration/standalone.xml
+    nano standalone/configuration/standalone.xml
 
 
 ## Access server from outside
 
 Open the ports (adapt the numbers) :
 
-	ufw allow 8081
-	uff allow 9991
+    ufw allow 8081
+    uff allow 9991
 
 Launch the server on the IP of the network card of the machine :
 
@@ -61,8 +61,8 @@ Start the server and go to the address x.x.x.x:8081
 1- Create the SSL cerficat with Lets'Encrypt and go to the folder where the files are stored :
 
 ```
-	certbot certonly --standalone -d domain.ext
-	cd /etc/letsencrypt/live/domain.ext
+    certbot certonly --standalone -d domain.ext
+    cd /etc/letsencrypt/live/domain.ext
 ```
 
 If it shows the error : `Problem binding to port 443: Could not bind to IPv4 or IPv6.`
@@ -72,17 +72,17 @@ service apache stop` avant de faire le certbot puis `service apache2 start
 
 2- Merge the public keys, intermediate and private in a file pkcs12 (set the password « secret » when requested) :
 ```
-	openssl pkcs12 -export -in fullchain.pem -inkey privkey.pem -out cert_and_key.pkcs12 -name domain.ext -CAfile chain.pem -caname root
-```	
+    openssl pkcs12 -export -in fullchain.pem -inkey privkey.pem -out cert_and_key.pkcs12 -name domain.ext -CAfile chain.pem -caname root
+``` 
 
 3- Generate the file jks (for java) from the pkcs12 and assign the passwords :
 ```
-	keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -srcstorepass secret -destkeystore keycloak.jks -deststorepass {MOT-DE-PASSE-1} -destkeypass {MOT-DE-PASSE-2}
+    keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -srcstorepass secret -destkeystore keycloak.jks -deststorepass {MOT-DE-PASSE-1} -destkeypass {MOT-DE-PASSE-2}
 ```
 
 4- Copy this file into the Keycloak config folder :
 ```
-	cp keycloak.jks /var/www/keycloak/keycloak-xxx.Final/standalone/configuration
+    cp keycloak.jks /var/www/keycloak/keycloak-xxx.Final/standalone/configuration
 ```
 
 5- Configure WildFly to accept HTTPS requests
@@ -182,7 +182,7 @@ Create the database `keycloak` with `utf8_general_ci`, create user `keycloak` an
 
 Then, before restarting the server, add again a new admin user  (because he was registered in the old database) :
 ```
-	bin/add-user-keycloak.sh -u username
+    bin/add-user-keycloak.sh -u username
 ```
 
 ## Launch the Widfly server when the machine starts
@@ -196,12 +196,12 @@ and add :
 ## Currently under development 
 https://keycloak.gitbooks.io/documentation/getting_started/topics/secure-jboss-app/install-client-adapter.html
 ```
-	cd /var/www/keycloak
-	wget https://downloads.jboss.org/keycloak/3.2.1.Final/adapters/keycloak-oidc/keycloak-wildfly-adapter-dist-3.2.1.Final.zip
-	unzip keycloak-wildfly-adapter-dist-3.2.1.Final.zip -d .
-	rm keycloak-wildfly-adapter-dist-3.2.1.Final.zip
-	cd bin
-	./jboss-cli.sh --file=adapter-install-offline.cli
+    cd /var/www/keycloak
+    wget https://downloads.jboss.org/keycloak/3.2.1.Final/adapters/keycloak-oidc/keycloak-wildfly-adapter-dist-3.2.1.Final.zip
+    unzip keycloak-wildfly-adapter-dist-3.2.1.Final.zip -d .
+    rm keycloak-wildfly-adapter-dist-3.2.1.Final.zip
+    cd bin
+    ./jboss-cli.sh --file=adapter-install-offline.cli
 ```
 
 ## Add an IdP provider
@@ -324,13 +324,13 @@ error_reporting(E_ALL);
 
 require "./vendor/autoload.php";
 
-$oidc = new OpenIDConnectClient('https://domain.ext:8443/auth/realms/master',
-                                'ClientId', KeyCloak client settings tab
-                                'ClientSecret'); // KeyCloak client credentials tab
+$oidc = new OpenIDConnectClient('https://idp.make.social:8443/auth/realms/master',
+                                'OpenID-Connect-PHP',
+                                'b16fbf2b-7aa3-4f02-a488-d3e04f26cb3e');
 
 $oidc->authenticate();
-$email = $oidc->requestUserInfo('email'); // see KeyCloak client Mappers tab (field "Token Claim Name")
-$name = $oidc->requestUserInfo('preferred_username'); // see KeyCloak client Mappers tab (field "Token Claim Name")
+$userInfo = $oidc->requestUserInfo();
+$name = $userInfo->preferred_username; // see KeyCloak client Mappers tab (field "Token Claim Name")
 ?>
 
 <html>
@@ -346,7 +346,7 @@ $name = $oidc->requestUserInfo('preferred_username'); // see KeyCloak client Map
 
     <div>
         <p>Hello <?php echo $name; ?></p>
-        <p>Email if connected : <?php echo $email; ?></p>
+        <p>UserInfo array : <?php print_r($userInfo); ?></p>
     </div>
 
 </body>
@@ -372,10 +372,10 @@ The configuration file is `config/web.php` and the code to add in 'compenents' i
             'class' => 'yii\authclient\Collection',
             'clients' => [
                 'YourName' => [
-                    'class' => 'yii\authclient\OpenIdConnect',
+                    'class' => 'yii\authclient\clients\Keycloak',
                     'issuerUrl' => 'https://domain.ext:8443/auth/realms/master',
                     'clientId' => 'KeycloakClientId',
-                    'clientSecret' => 'd283bb68-66d6-4812-bb16-c1cb11f612bd',
+                    'clientSecret' => '*************',
                 ],
 ```
 
@@ -400,6 +400,49 @@ composer require --prefer-dist "spomky-labs/jose:~5.0.6"
 The class OpenIdConnect extends OAuth2
 See [OpenId Connect specifications](http://www.yiiframework.com/doc-2.0/yii-authclient-openidconnect.html)
 
+
+#### Create the Auth.php file if not exist
+
+`nano models/Auth.php` :
+
+```
+<?php
+namespace app\models;
+use Yii;
+class Auth extends \yii\db\ActiveRecord
+{
+    public static function tableName()
+    {
+        return 'user_auth';
+    }
+
+    public function rules()
+    {
+        return [
+            [['user_id', 'source', 'source_id'], 'required'],
+            [['user_id'], 'integer'],
+            [['source', 'source_id'], 'string', 'max' => 255]
+        ];
+    }
+
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'user_id' => 'User ID',
+            'source' => 'Source',
+            'source_id' => 'Source ID',
+        ];
+    }
+
+    public function getUser()
+    {
+        return $this->hasOne(User::className(), ['id' => 'user_id']);
+    }
+}
+
+```
+
 #### [Create a Keycloak client](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/creating-your-own-auth-clients.md)
 
 Create the file `vendor/yiisoft/yii2-authclient/clients/Keycloak.php` containing :
@@ -413,26 +456,22 @@ use yii\authclient\OpenIdConnect;
 
 class Keycloak extends OpenIdConnect
 {
-
-    public $authUrl = 'https://idp.make.social:8443/auth/realms/master/protocol/openid-connect/auth';
-    public $tokenUrl = 'https://idp.make.social:8443/auth/realms/master/protocol/openid-connect/token';
-//    public $apiBaseUrl = 'https://idp.make.social:8443/auth/realms/master/protocol/openid-connect/userinfo';
-    public $issuerUrl = 'https://idp.make.social:8443/auth/realms/master';
-    public $allowedJwsAlgorithms = array('RS256');
-
-
-    protected function initUserAttributes()
+    public function applyAccessTokenToRequest($request, $accessToken)
     {
-        $attributes = $this->api('openid', 'GET');
-        return $attributes;
-
+        $data = $request->getData();
+        $data['Authorization'] = 'Bearer ' . $accessToken->getToken();
+        $request->setHeaders($data);
     }
+
 
     protected function defaultName()
     {
         return 'keycloak';
     }
 
+    /**
+     * @inheritdoc
+     */
     protected function defaultTitle()
     {
         return 'Keycloak';
@@ -440,6 +479,20 @@ class Keycloak extends OpenIdConnect
 }
 ```
 
+#### Debug
+
+vendor/yiisoft/yii2-authclient/OpenIdConnect.php
+
+At the end of `function requestTokens($code)` :
+```
+$return = parent::fetchAccessToken($authCode, $params);
+file_put_contents("/var/www/test.make.social/public_html/test.txt", serialize($return));
+return $return;
+```
+
+`cat /var/www/test.make.social/public_html/test.txt`
+
+Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io/
 
 
 ## Links to explore
