@@ -1,11 +1,11 @@
-> server IdP ( identity provider) for the SSO (single sign-on)
+# server IdP ( identity provider) for the SSO (single sign-on)
 
 [official website](http://www.keycloak.org)
 
 > Application written in Java, runs on a WildFly server.
 > So no config apache here to do, it is the WildFly server that does the work !
 
-# Installation
+## Installation
 
 Fetch the software :
 ```batchfile
@@ -23,19 +23,19 @@ rm *.zip
 
 Add the user admin :
 
-	bin/add-user-keycloak.sh -u marc
+	bin/add-user-keycloak.sh -u username
 
 Start the server :
 
 	bin/standalone.sh
- 
+
 When you experience an error at startup, check if it is not a port which is already taken, like port 8080
 In tat case change the config file (at the end) :
 
 	nano standalone/configuration/standalone.xml
 
 
-# Access server from outside
+## Access server from outside
 
 Open the ports (adapt the numbers) :
 
@@ -44,45 +44,80 @@ Open the ports (adapt the numbers) :
 
 Launch the server on the IP of the network card of the machine :
 
-	ifconfig
+    ifconfig
 
 note the IP of the network card (network adapter)
 
-	nano standalone/configuration/standalone.xml
+    nano standalone/configuration/standalone.xml
 
 search this phrase : jboss.bind.address.management:
 and change 127.0.0.1 with the IP address of the network card.
 
 Start the server and go to the address x.x.x.x:8081
 
-# Configure the SSL (Secure Sockets Layer) to access the server with https
+
+## Configurer le SSL pour accéder au serveur en https
+
 1- Create the SSL cerficat with Lets'Encrypt and go to the folder where the files are stored :
 
-	certbot certonly --standalone -d domaine.ext
-	cd /etc/letsencrypt/live/domaine.ext
+```
+	certbot certonly --standalone -d domain.ext
+	cd /etc/letsencrypt/live/domain.ext
+```
+
+If it shows the error : `Problem binding to port 443: Could not bind to IPv4 or IPv6.`
+```
+service apache stop` avant de faire le certbot puis `service apache2 start
+``
 
 2- Merge the public keys, intermediate and private in a file pkcs12 (set the password « secret » when requested) :
+```
+	openssl pkcs12 -export -in fullchain.pem -inkey privkey.pem -out cert_and_key.pkcs12 -name domain.ext -CAfile chain.pem -caname root
+```	
 
-	openssl pkcs12 -export -in fullchain.pem -inkey privkey.pem -out cert_and_key.pkcs12 -name domaine.ext -CAfile chain.pem -caname root
-	
 3- Generate the file jks (for java) from the pkcs12 and assign the passwords :
-
+```
 	keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -srcstorepass secret -destkeystore keycloak.jks -deststorepass {MOT-DE-PASSE-1} -destkeypass {MOT-DE-PASSE-2}
+```
 
 4- Copy this file into the Keycloak config folder :
-
+```
 	cp keycloak.jks /var/www/keycloak/keycloak-xxx.Final/standalone/configuration
+```
 
-5- Configure the standalone.conf file :
-http://hudhaifa.com/blog/install-keycloak-on-ubuntu-server/ but do not add :
-`<https-listener name="https" socket-binding="https" security-realm="UndertowRealm"/>`
-and not replace the port 8443 with 443
-then do this : https://keycloak.gitbooks.io/documentation/server_installation/topics/network/https.html
+5- Configure WildFly to accept HTTPS requests
+```
+    nano standalone/configuration/standalone.xml
+```
+    Add the following lines inside `<security-realms> ... </security-realms>`
 
-6- Start the server go to this address : https://domaine.ext:8443
+```
+    <security-realm name="UndertowRealm">
+        <server-identities>
+            <ssl>
+                <keystore path="keycloak.jks" relative-to="jboss.server.config.dir" keystore-password="{YOUR-JKS-PASSWORD}" />
+            </ssl>
+        </server-identities>
+    </security-realm>
+```
 
-# Configure the MySQL database
-[official documentation](https://keycloak.gitbooks.io/documentation/content/server_installation/topics/database.html)
+Configure WildFly proxy
+
+    replace the following line `<http-listener name="default" socket-binding="http" redirect-socket="https"/>` with:
+```
+    <http-listener name="default" socket-binding="http" proxy-address-forwarding="true" redirect-socket="proxy-https" />
+```
+    Add the foloowing line inside `<socket-binding-group name="standard-sockets" default-interface="public" port-offset="${jboss.socket.binding.port-offset:0}"> ... </socket-binding-group>`
+```
+    <socket-binding name="proxy-https" port="443"/>
+```
+
+If needed : http://www.keycloak.org/docs/latest/server_installation/topics/network/https.html
+
+6- Start the server go to this address : https://domain.ext:8443
+
+## Configure the MySQL database
+[Official documentation](https://keycloak.gitbooks.io/documentation/content/server_installation/topics/database.html)
 
 ```
 sudo su
@@ -94,6 +129,7 @@ Download [the Java module of MySQL](https://dev.mysql.com/downloads/connector/j/
 Unzip and copy the file `mysql-connector-java-x.x.x-bin.jar` to `/{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql/main` then rename it to `mysql-connector-java-bin.jar`
 
 Create the file `/{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql/main/module.xml` and put :
+
 ```
 <?xml version="1.0" ?>
 <module xmlns="urn:jboss:module:1.3" name="org.mysql">
@@ -145,25 +181,268 @@ Edit the file `standalone/configuration/standalone.xml`, replace what is between
 Create the database `keycloak` with `utf8_general_ci`, create user `keycloak` and give him the rights of this this base.
 
 Then, before restarting the server, add again a new admin user  (because he was registered in the old database) :
+```
+	bin/add-user-keycloak.sh -u username
+```
 
-	bin/add-user-keycloak.sh -u marc
-# Launch the Widfly server when the machine starts
+## Launch the Widfly server when the machine starts
 ```
 sudo nano /etc/rc.local
 ```
+
 and add :
 `/var/www/keycloak/keycloak-server/bin/standalone.sh &`
 
-# Currently under development 
+## Currently under development 
 https://keycloak.gitbooks.io/documentation/getting_started/topics/secure-jboss-app/install-client-adapter.html
+```
 	cd /var/www/keycloak
 	wget https://downloads.jboss.org/keycloak/3.2.1.Final/adapters/keycloak-oidc/keycloak-wildfly-adapter-dist-3.2.1.Final.zip
 	unzip keycloak-wildfly-adapter-dist-3.2.1.Final.zip -d .
 	rm keycloak-wildfly-adapter-dist-3.2.1.Final.zip
 	cd bin
 	./jboss-cli.sh --file=adapter-install-offline.cli
+```
 
-# Links to explore
+## Add an IdP provider
+
+[Example with Facebook](https://symbiotics.co.za/keycloak-social-login-and-sso-solution/)
+
+## Add a client
+
+Realm settings : Check the configuration for all tabs
+
+The Reaml X.509 Certificate can be found in Realm settings -> Keys -> Certificate
+
+### Wordpress SAML OneLogin plugin
+
+> Change "master" with your Realm name if different, and 8443 with your custom port if different
+
+In OneLogin settings :
+
+- IdP Identity id : https://URL:8443/auth/realms/master
+- Single Sign On Service Url : https://URL:8443/auth/realms/master/protocol/saml
+- X.509 Certificate : Keycloak -> Realm settings -> Keys -> Certificate
+- ATTRIBUTE MAPPING : 
+    - Username : username
+    - E-mail : email
+    - First Name : first_name
+    - Last Name : last_name
+    - Role : Role
+- ROLE PRECEDENCE : Administrator : 1, Editor : 2, etc.
+- Service Provider Entity Id : Keycloak -> Client -> Client ID
+- Sign AuthnRequest : Checked
+- Sign LogoutRequest : Checked
+- Sign LogoutResponse : Checked
+- NameIDFormat : ... SAML:2.0  ... persistent
+- Service Provider X.509 Certificate & Service Provider Private Key : put a temporary cerficificate
+- Signature Algorithm & Digest Algorithm: RSA_SHA256
+
+Click on "Go to the metadata of this SP" (top right) : download in a XML file
+
+In KeyCloak : add a new client
+
+- Select file : the XML file and save
+
+If you need to configure manually :
+
+- Client Id : give any custom name
+- Save
+- Client protocol : SAML
+- Include AuthnStatement : ON
+- Sign Documents : ON
+- Signature Algorithm : RSA_SHA256
+- Canonicalization Method : EXCLUSIVE
+- Client Signature Required : ON
+- Force POST Binding : ON
+- Front Channel Logout : ON
+- Name ID Format : persistent
+- Valid Redirect URIs : https://wordpress_URL/wp-login.php?saml_acs
+- Fine Grain SAML Endpoint Configuration :
+    - Assertion Consumer Service POST Binding URL : https://wordpress_URL/wp-login.php?saml_acs
+    - Logout Service Redirect Binding URL : https://wordpress_URL/wp-login.php?saml_sls
+
+Tab Mappers
+
+- Roles list -> edit :
+    - Role attribute name : Role
+    - SAML Attribute NameFormat : unspecified
+    - Single Role Attribute : ON
+- Create :
+    - Name : username
+    - Mapper Type : User Property
+    - Property : username
+    - Friendly Name : username
+    - SAML Attribute Name : username
+    - SAML Attribute NameFormat : unspecified
+- Create again for : email, first_name, last_name
+
+
+Keycloak -> Client -> Client Id -> SAML Keys -> Generate new keys
+
+Copy values in Onelogin plugin -> Service Provider X.509 Certificate & Service Provider Private Key
+
+### Wordpress OpenID Connect Login
+
+https://github.com/jumbojett/Wordpress-OpenID-Connect-Login
+
+### OpenID-Connect-PHP
+
+[OpenID-Connect-PHP GitHub repository](https://github.com/jumbojett/OpenID-Connect-PHP)
+
+It's a simple library that allows an application to authenticate a user through the basic OpenID Connect flow.
+
+#### Keycloak
+
+Create a new client 
+
+- Client Protocol : openid-connect
+- Access Type : confidential
+- Standard Flow Enabled : ON
+- Implicit Flow Enabled : OFF
+- Direct Access Grants Enabled : ON
+- Service Accounts Enabled : OFF
+- Authorization Enabled : OFF
+- Root URL : htts://domain.ext
+- Valid Redirect URIs : htts://domain.ext/*
+- Fine Grain OpenID Connect Configuration :
+    - User Info Signed Response Algorithm : unsigned
+    - Request Object Signature Algorithm : any
+
+
+Install :
+```
+composer require jumbojett/openid-connect-php
+```
+
+Create a test script `test.php`
+```
+<?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+require "./vendor/autoload.php";
+
+$oidc = new OpenIDConnectClient('https://domain.ext:8443/auth/realms/master',
+                                'ClientId', KeyCloak client settings tab
+                                'ClientSecret'); // KeyCloak client credentials tab
+
+$oidc->authenticate();
+$email = $oidc->requestUserInfo('email'); // see KeyCloak client Mappers tab (field "Token Claim Name")
+$name = $oidc->requestUserInfo('preferred_username'); // see KeyCloak client Mappers tab (field "Token Claim Name")
+?>
+
+<html>
+<head>
+    <title>Example OpenID Connect Client Use</title>
+    <style>
+        body {
+            font-family: 'Lucida Grande', Verdana, Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <p>Hello <?php echo $name; ?></p>
+        <p>Email if connected : <?php echo $email; ?></p>
+    </div>
+
+</body>
+</html>
+```
+
+### Yii2 OpenIdConnect
+
+#### KeyCloak OpenId Connect realm configuration
+
+TBD
+
+More info :
+- https://www.infoq.com/fr/articles/introduction-openid-connect
+- http://www.keycloak.org/docs-api/3.2/rest-api/
+- https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration
+
+#### [Install](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/installation.md)
+
+The configuration file is `config/web.php` and the code to add in 'compenents' is :
+```
+        'authClientCollection' => [
+            'class' => 'yii\authclient\Collection',
+            'clients' => [
+                'YourName' => [
+                    'class' => 'yii\authclient\OpenIdConnect',
+                    'issuerUrl' => 'https://domain.ext:8443/auth/realms/master',
+                    'clientId' => 'KeycloakClientId',
+                    'clientSecret' => 'd283bb68-66d6-4812-bb16-c1cb11f612bd',
+                ],
+```
+
+
+#### [Start](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/quick-start.md)
+
+Open the file `controllers/SiteController.php` and add `use app\components\AuthHandler;` at the beginning of the file, and the 2 functions inside `class SiteController extends Controller`
+
+The class `class AuthHandler` must be in `components/AuthHandler.php` (create components folder if not exist)
+
+Add the widget in a view file (ie `views/site/login.php`)
+
+#### [Install OpenId Connect](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
+
+```
+sudo apt update;
+sudo apt install php-gmp php5.6-gmp;
+sudo service apache2 reload;
+composer require --prefer-dist "spomky-labs/jose:~5.0.6"
+```
+
+The class OpenIdConnect extends OAuth2
+See [OpenId Connect specifications](http://www.yiiframework.com/doc-2.0/yii-authclient-openidconnect.html)
+
+#### [Create a Keycloak client](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/creating-your-own-auth-clients.md)
+
+Create the file `vendor/yiisoft/yii2-authclient/clients/Keycloak.php` containing :
+
+```
+<?php
+
+namespace yii\authclient\clients;
+
+use yii\authclient\OpenIdConnect;
+
+class Keycloak extends OpenIdConnect
+{
+
+    public $authUrl = 'https://idp.make.social:8443/auth/realms/master/protocol/openid-connect/auth';
+    public $tokenUrl = 'https://idp.make.social:8443/auth/realms/master/protocol/openid-connect/token';
+//    public $apiBaseUrl = 'https://idp.make.social:8443/auth/realms/master/protocol/openid-connect/userinfo';
+    public $issuerUrl = 'https://idp.make.social:8443/auth/realms/master';
+    public $allowedJwsAlgorithms = array('RS256');
+
+
+    protected function initUserAttributes()
+    {
+        $attributes = $this->api('openid', 'GET');
+        return $attributes;
+
+    }
+
+    protected function defaultName()
+    {
+        return 'keycloak';
+    }
+
+    protected function defaultTitle()
+    {
+        return 'Keycloak';
+    }
+}
+```
+
+
+
+## Links to explore
 
 * http://blog.keycloak.org/2015/04/running-keycloak-cluster-with-docker.html
 * http://rhelblog.redhat.com/2016/03/22/red-hat-federation-story-ipsilon-keycloak-a-clash-of-the-titans/
