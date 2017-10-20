@@ -1,4 +1,6 @@
-# server IdP ( identity provider) for the SSO (single sign-on)
+# Keycloak IdP for SSO
+
+> server IdP ( identity provider) for the SSO (single sign-on)
 
 [official website](http://www.keycloak.org)
 
