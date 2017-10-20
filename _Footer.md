@@ -1,0 +1,1 @@
+_**You can join us at any moment on [the chat](https://chat.lescommuns.org/channel/communecter_accueil).**_
