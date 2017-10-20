@@ -29,8 +29,7 @@
 * [[Documentation of the API]]
 * [[Interoperability]]
 * [[Changelog]]
-
-### [[Configuring tools for internal use ]]
+* [[Configuring tools for internal use ]]
 
 ### In the process of writing
 * [[Présentation simplifiée]]
