@@ -5,4 +5,5 @@
 * [[HackMD  - configuration]] (hackmd.communecter.org et hackmd.lescommuns.org)
 * [[Keycloak - configuration]] (server IdP for the Single Sign-On, in progress)
 * [[Gitbook - configuration]] (wiki.communecter.org)
-* [[Wiki.js - configuration]] (more used)
+* [[Wiki.js - configuration]] (no more used)
+* [[Dialoguea - configuration]] (dialoguea.co.tools)
