@@ -22,7 +22,7 @@ Communecter wants to add a new feature : ability to manage its entity within the
 
 ### List of selected apps
 
-You can also co-build with the applications that have been selected to be part of the platform. See list on page [[Inventors: Tools to manage its commons]]
+You can also co-build with the applications that have been selected to be part of the platform. See list on page [[Inventors _ Tools to manage its commons]]
 
 ## For the carto part
 
