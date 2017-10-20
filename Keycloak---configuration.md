@@ -68,7 +68,7 @@ Start the server and go to the address x.x.x.x:8081
 If it shows the error : `Problem binding to port 443: Could not bind to IPv4 or IPv6.`
 ```
 service apache stop` avant de faire le certbot puis `service apache2 start
-``
+```
 
 2- Merge the public keys, intermediate and private in a file pkcs12 (set the password « secret » when requested) :
 ```
