@@ -34,7 +34,7 @@ Your change will be posted on wiki.communecter.org after the automatic update th
 ## Create a page
 1. Access the [wiki via Github](https://github.com/pixelhumain/wiki/wiki/)
 2. Click "New Page" next to the "Edit" button.
-> The wiki page names should not contain any special characters like "?" or "(" for example.
+> The wiki page names should not contain any special characters like "?" or "(" or ":" for example.
 
 ## Markdown ?
 Markdown is the language used by github (and Communecter) to format text. Examples : **\*\*Bold text\*\*** _\_Text in italics\__.
