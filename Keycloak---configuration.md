@@ -503,14 +503,14 @@ Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io
 
 ## Links to explore
 
-* http://blog.keycloak.org/2015/04/running-keycloak-cluster-with-docker.html
-* http://rhelblog.redhat.com/2016/03/22/red-hat-federation-story-ipsilon-keycloak-a-clash-of-the-titans/
-* http://rhelblog.redhat.com/2016/04/26/why-use-sssd-instead-of-a-direct-ldap-configuration-for-applications/
-* https://keycloak.gitbooks.io/server-adminstration-guide/content/topics/user-federation/sssd.html
-* https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/javascript-adapter.html
-* https://github.com/keycloak/keycloak-js-bower
-* https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/nodejs-adapter.html
-* https://github.com/keycloak/keycloak-nodejs-connect
-* https://github.com/keycloak/keycloak-nodejs-auth-utils
-* http://blog.keycloak.org/2015/08/improved-ldap-integration-with-keycloak.html
-* http://keycloak-user.88327.x6.nabble.com/keycloak-user-Create-user-from-keycloak-UI-with-FreeIPA-backend-td1653.html
+- http://blog.keycloak.org/2015/04/running-keycloak-cluster-with-docker.html
+- http://rhelblog.redhat.com/2016/03/22/red-hat-federation-story-ipsilon-keycloak-a-clash-of-the-titans/
+- http://rhelblog.redhat.com/2016/04/26/why-use-sssd-instead-of-a-direct-ldap-configuration-for-applications/
+- https://keycloak.gitbooks.io/server-adminstration-guide/content/topics/user-federation/sssd.html
+- https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/javascript-adapter.html
+- https://github.com/keycloak/keycloak-js-bower
+- https://keycloak.gitbooks.io/securing-client-applications-guide/content/topics/oidc/nodejs-adapter.html
+- https://github.com/keycloak/keycloak-nodejs-connect
+- https://github.com/keycloak/keycloak-nodejs-auth-utils
+- http://blog.keycloak.org/2015/08/improved-ldap-integration-with-keycloak.html
+- http://keycloak-user.88327.x6.nabble.com/keycloak-user-Create-user-from-keycloak-UI-with-FreeIPA-backend-td1653.html
