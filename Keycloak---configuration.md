@@ -367,9 +367,15 @@ More info :
 - http://www.keycloak.org/docs-api/3.2/rest-api/
 - https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration
 
-#### [Install](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/installation.md)
+#### Install
 
-The configuration file is `config/web.php` and the code to add in 'compenents' is :
+[Source](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/installation.md)
+
+```
+composer require --prefer-dist yiisoft/yii2-authclient "~2.1.0"
+```
+
+Edit `config/web.php` and add in 'compenents' :
 ```
         'authClientCollection' => [
             'class' => 'yii\authclient\Collection',
@@ -380,18 +386,46 @@ The configuration file is `config/web.php` and the code to add in 'compenents' i
                     'clientId' => 'KeycloakClientId',
                     'clientSecret' => '*************',
                 ],
+            ],
+        ],
 ```
 
 
-#### [Start](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/quick-start.md)
+#### Start
 
-Open the file `controllers/SiteController.php` and add `use app\components\AuthHandler;` at the beginning of the file, and the 2 functions inside `class SiteController extends Controller`
+[Source](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/quick-start.md)
 
-The class `class AuthHandler` must be in `components/AuthHandler.php` (create components folder if not exist)
+Open the file `controllers/SiteController.php`, add `use app\components\AuthHandler;` at the beginning of the file, and theses 2 functions inside `class SiteController extends Controller` :
+```
+    public function actions()
+    {
+        return [
+            'auth' => [
+                'class' => 'yii\authclient\AuthAction',
+                'successCallback' => [$this, 'onAuthSuccess'],
+            ],
+        ];
+    }
 
-Add the widget in a view file (ie `views/site/login.php`)
+    public function onAuthSuccess($client)
+    {
+        (new AuthHandler($client))->handle();
+    }
+```
 
-#### [Install OpenId Connect](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
+The class `class AuthHandler` must be in `components/AuthHandler.php` (create components folder if not exist) and create the file `AuthHandler.php` containing the implementation describe [here](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/quick-start.md)
+
+Add the widget in a view file (eg. `views/site/login.php`) :
+```
+<?= yii\authclient\widgets\AuthChoice::widget([
+     'baseAuthUrl' => ['site/auth'],
+     'popupMode' => false,
+]) ?>
+```
+
+#### Install OpenId Connect
+
+[Follow this documentation](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
 
 ```
 sudo apt update;
@@ -472,12 +506,9 @@ class Keycloak extends OpenIdConnect
         return 'keycloak';
     }
 
-    /**
-     * @inheritdoc
-     */
     protected function defaultTitle()
     {
-        return 'Keycloak';
+        return 'Centralized authentification';
     }
 }
 ```
@@ -498,6 +529,105 @@ return $return;
 Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io/
 
 ### HumHub (uses Yii framework)
+
+#### Install OpenId Connect
+
+[Follow this documentation](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
+
+```
+sudo apt update;
+sudo apt install php-gmp php5.6-gmp;
+sudo service apache2 reload;
+cd protected;
+composer require --prefer-dist "spomky-labs/jose:~5.0.6"
+```
+
+spomky-labs
+
+yii2-httpclient
+
+SessionStateStorage.php
+StateStorageInterface.php
+OpenIdConnect.php
+
+#### Add Keycloak client
+
+Create the file `protected/vendor/yiisoft/yii2-authclient/clients/Keycloak.php` containing :
+
+```
+<?php
+
+namespace yii\authclient\clients;
+
+use yii\authclient\OpenIdConnect;
+
+class Keycloak extends OpenIdConnect
+{
+    public function applyAccessTokenToRequest($request, $accessToken)
+    {
+        $data = $request->getData();
+        $data['Authorization'] = 'Bearer ' . $accessToken->getToken();
+        $request->setHeaders($data);
+    }
+
+
+    protected function defaultName()
+    {
+        return 'keycloak';
+    }
+
+    protected function defaultTitle()
+    {
+        return 'Authentification centralisée';
+    }
+}
+```
+
+
+Create the file `protected/humhub/modules/user/authclient/Keycloak.php` containing :
+
+```
+<?php
+
+namespace humhub\modules\user\authclient;
+
+class Keycloak extends \yii\authclient\clients\Keycloak
+{
+    public function applyAccessTokenToRequest($request, $accessToken)
+    {
+        $data = $request->getData();
+        $data['Authorization'] = 'Bearer ' . $accessToken->getToken();
+        $request->setHeaders($data);
+    }
+
+
+    protected function defaultName()
+    {
+        return 'keycloak';
+    }
+
+    protected function defaultTitle()
+    {
+        return 'Authentification centralisée';
+    }
+}
+```
+
+#### Add configuration
+
+Edit `protected/config/common.php` and add in 'compenents' :
+```
+        'authClientCollection' => [
+            'clients' => [
+                'yourName' => [
+                    'class' => 'humhub\modules\user\authclient\Keycloak',
+                    'issuerUrl' => 'https://domain.ext:8443/auth/realms/master',
+                    'clientId' => 'KeycloakClientId',
+                    'clientSecret' => '*************',
+                ],
+            ],
+        ],
+```
 
 
 
