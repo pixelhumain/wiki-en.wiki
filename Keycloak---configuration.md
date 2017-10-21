@@ -578,7 +578,7 @@ class Keycloak extends OpenIdConnect
 
     protected function defaultTitle()
     {
-        return 'Authentification centralisée';
+        return 'Keycloak';
     }
 }
 ```
@@ -593,14 +593,6 @@ namespace humhub\modules\user\authclient;
 
 class Keycloak extends \yii\authclient\clients\Keycloak
 {
-    public function applyAccessTokenToRequest($request, $accessToken)
-    {
-        $data = $request->getData();
-        $data['Authorization'] = 'Bearer ' . $accessToken->getToken();
-        $request->setHeaders($data);
-    }
-
-
     protected function defaultName()
     {
         return 'keycloak';
@@ -608,7 +600,7 @@ class Keycloak extends \yii\authclient\clients\Keycloak
 
     protected function defaultTitle()
     {
-        return 'Authentification centralisée';
+        return 'Name that will appear in the button';
     }
 }
 ```
