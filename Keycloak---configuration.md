@@ -68,7 +68,7 @@ Start the server and go to the address x.x.x.x:8081
 If it shows the error : `Problem binding to port 443: Could not bind to IPv4 or IPv6.`
 ```
 service apache stop` avant de faire le certbot puis `service apache2 start
-``
+```
 
 2- Merge the public keys, intermediate and private in a file pkcs12 (set the password « secret » when requested) :
 ```
@@ -495,8 +495,7 @@ return $return;
 
 `cat /var/www/test.make.social/public_html/test.txt`
 
-Copy and paste the token (just after `access_token` ) in https://jwt.io/
-
+Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io/
 
 ### HumHub (uses Yii framework)
 
