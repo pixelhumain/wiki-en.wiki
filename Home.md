@@ -2,8 +2,9 @@
 
 (!-- Visit this wiki on the read only version [wiki.communecter.org](http://wiki.communecter.org). --)
 
-# [Video presentation](https://vimeo.com/133636468)
-# [[Contributor's Guide]]
+**[Video presentation](https://vimeo.com/133636468)**
+
+**[[Contributor's Guide]]**
 
 ## Useful links
 - [Discussion Chat](https://chat.lescommuns.org/)
