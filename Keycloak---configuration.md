@@ -5,7 +5,7 @@
 > Server IdP ( identity provider) for the SSO (single sign-on)
 > Application written in Java, runs on a WildFly server.
 
-## Installation
+## Installation and configuration
 
 Fetch the software :
 ```batchfile
@@ -35,7 +35,7 @@ In tat case change the config file (at the end) :
     nano standalone/configuration/standalone.xml
 
 
-## Access server from outside
+### Access server from outside
 
 Open the ports (adapt the numbers) :
 
@@ -56,7 +56,7 @@ and change 127.0.0.1 with the IP address of the network card.
 Start the server and go to the address x.x.x.x:8081
 
 
-## Configurer le SSL pour accéder au serveur en https
+### Condigure SSL to access to the server with HTTPS
 
 1- Create the SSL cerficat with Lets'Encrypt and go to the folder where the files are stored :
 
@@ -68,7 +68,7 @@ Start the server and go to the address x.x.x.x:8081
 If it shows the error : `Problem binding to port 443: Could not bind to IPv4 or IPv6.`
 ```
 service apache stop` avant de faire le certbot puis `service apache2 start
-``
+```
 
 2- Merge the public keys, intermediate and private in a file pkcs12 (set the password « secret » when requested) :
 ```
@@ -185,7 +185,7 @@ Then, before restarting the server, add again a new admin user  (because he was 
     bin/add-user-keycloak.sh -u username
 ```
 
-## Launch the Widfly server when the machine starts
+### Launch the Widfly server when the machine starts
 ```
 sudo nano /etc/rc.local
 ```
@@ -204,15 +204,18 @@ https://keycloak.gitbooks.io/documentation/getting_started/topics/secure-jboss-a
     ./jboss-cli.sh --file=adapter-install-offline.cli
 ```
 
+
 ## Add an IdP provider
 
 [Example with Facebook](https://symbiotics.co.za/keycloak-social-login-and-sso-solution/)
+
 
 ## Add a client
 
 Realm settings : Check the configuration for all tabs
 
 The Reaml X.509 Certificate can be found in Realm settings -> Keys -> Certificate
+
 
 ### Wordpress SAML OneLogin plugin
 
@@ -493,6 +496,9 @@ return $return;
 `cat /var/www/test.make.social/public_html/test.txt`
 
 Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io/
+
+### HumHub (uses Yii framework)
+
 
 
 ## Links to explore
