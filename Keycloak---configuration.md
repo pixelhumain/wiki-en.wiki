@@ -495,7 +495,8 @@ return $return;
 
 `cat /var/www/test.make.social/public_html/test.txt`
 
-Copy and paste the token (just after `access_token`) in https://jwt.io/
+Copy and paste the token (just after `access_token` ) in https://jwt.io/
+
 
 ### HumHub (uses Yii framework)
 
