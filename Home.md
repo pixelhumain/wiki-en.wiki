@@ -12,7 +12,7 @@
 - [File Sharing](https://chat.lescommuns.org/)
 - [Project follow-up](https://wekan.indie.host/b/CBcoopTTHYETvRX5E/communecter)
 
-# Technical documentation
+## Technical documentation
 - [[Installing Communect on a Raspberry Pi]]
 - [[Importing data]]
 - [[Network - Create a Map]]
