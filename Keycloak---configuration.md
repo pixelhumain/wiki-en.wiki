@@ -210,11 +210,37 @@ https://keycloak.gitbooks.io/documentation/getting_started/topics/secure-jboss-a
 [Example with Facebook](https://symbiotics.co.za/keycloak-social-login-and-sso-solution/)
 
 
-## Add a client
+## Realm configuration
 
-Realm settings : Check the configuration for all tabs
+TBD
+
+More info :
+- https://www.infoq.com/fr/articles/introduction-openid-connect
+- http://www.keycloak.org/docs-api/3.2/rest-api/
+- https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration
 
 The Reaml X.509 Certificate can be found in Realm settings -> Keys -> Certificate
+
+## Create a new client
+
+### OpenId Connect
+
+- Client Protocol : openid-connect
+- Access Type : confidential
+- Standard Flow Enabled : ON
+- Implicit Flow Enabled : OFF
+- Direct Access Grants Enabled : ON
+- Service Accounts Enabled : OFF
+- Authorization Enabled : OFF
+- Root URL : htts://domain.ext
+- Valid Redirect URIs : htts://domain.ext/*
+- Fine Grain OpenID Connect Configuration :
+    - User Info Signed Response Algorithm : unsigned
+    - Request Object Signature Algorithm : any
+
+### SAML
+
+See "Wordpress SAML OneLogin plugin" (not tested with other SP).
 
 
 ### Wordpress SAML OneLogin plugin
@@ -289,28 +315,12 @@ Copy values in Onelogin plugin -> Service Provider X.509 Certificate & Service P
 
 https://github.com/jumbojett/Wordpress-OpenID-Connect-Login
 
+
 ### OpenID-Connect-PHP
 
 [OpenID-Connect-PHP GitHub repository](https://github.com/jumbojett/OpenID-Connect-PHP)
 
 It's a simple library that allows an application to authenticate a user through the basic OpenID Connect flow.
-
-#### Keycloak
-
-Create a new client 
-
-- Client Protocol : openid-connect
-- Access Type : confidential
-- Standard Flow Enabled : ON
-- Implicit Flow Enabled : OFF
-- Direct Access Grants Enabled : ON
-- Service Accounts Enabled : OFF
-- Authorization Enabled : OFF
-- Root URL : htts://domain.ext
-- Valid Redirect URIs : htts://domain.ext/*
-- Fine Grain OpenID Connect Configuration :
-    - User Info Signed Response Algorithm : unsigned
-    - Request Object Signature Algorithm : any
 
 
 Install :
@@ -358,14 +368,6 @@ $name = $userInfo->preferred_username; // see KeyCloak client Mappers tab (field
 
 ### Yii2 OpenIdConnect
 
-#### KeyCloak OpenId Connect realm configuration
-
-TBD
-
-More info :
-- https://www.infoq.com/fr/articles/introduction-openid-connect
-- http://www.keycloak.org/docs-api/3.2/rest-api/
-- https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration
 
 #### Install
 
@@ -538,17 +540,32 @@ Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io
 sudo apt update;
 sudo apt install php-gmp php5.6-gmp;
 sudo service apache2 reload;
-cd protected;
-composer require --prefer-dist "spomky-labs/jose:~5.0.6"
+mkdir temp-dir;
+cd temp-dir;
+composer require --prefer-dist "spomky-labs/jose:~5.0.6";
+cd ..;
+cp -r temp-dir/vendor/spomky-labs protected/vendor;
+mv protected/vendor/yiisoft/yii2-authclient protected/vendor/yiisoft/yii2-authclient-original;
+cp -r temp-dir/vendor/yiisoft/yii2-authclient protected/vendor/yii2-authclient;
+cp -r temp-dir/vendor/yiisoft/yii2-httpclient protected/vendor/yii2-httpclient;
+    ???    cp protected/vendor/yiisoft/yii2-authclient-original/SessionStateStorage.php protected/vendor/yii2-authclient;
+    ???    cp protected/vendor/yiisoft/yii2-authclient-original/StateStorageInterface.php protected/vendor/yii2-authclient;
 ```
 
-spomky-labs
+Edit `protected/vendor/yiisoft/extensions.php` and after the `'yiisoft/yii2-authclient'` part, add :
 
-yii2-httpclient
+```
+  'yiisoft/yii2-httpclient' => 
+  array (
+    'name' => 'yiisoft/yii2-httpclient',
+    'version' => '2.0.6.0',
+    'alias' => 
+    array (
+      '@yii/httpclient' => $vendorDir . '/yiisoft/yii2-httpclient',
+    ),
+  ),
 
-SessionStateStorage.php
-StateStorageInterface.php
-OpenIdConnect.php
+```
 
 #### Add Keycloak client
 
@@ -602,8 +619,32 @@ class Keycloak extends \yii\authclient\clients\Keycloak
     {
         return 'Name that will appear in the button';
     }
+
+    protected function defaultViewOptions()
+    {
+        return [
+            'cssIcon' => 'fa fa-sign-in',
+            'buttonBackgroundColor' => '#e0492f',
+        ];
+    }
+
+    protected function defaultNormalizeUserAttributeMap()
+    {
+        return [
+            'username' => 'id',
+            'firstname' => 'given_name',
+            'lastname' => 'family_name',
+            'email' => 'email',
+        ];
+    }
 }
 ```
+
+#### Create KeyCloak client
+
+Create a normal OpenId Connect client and change this value :
+
+Mappers -> username -> Token Claim Name : `id` (instead of `preferred_username`)
 
 #### Add configuration
 
