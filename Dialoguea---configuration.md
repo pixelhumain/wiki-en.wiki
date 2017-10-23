@@ -6,17 +6,18 @@
 
 log as ubuntu
 ```
-sudo su
+// sudo su
 git clone https://github.com/ForumDebats/dialoguea.git
 npm install -g bower
-apt-get install -y libvips-dev libgsf-1-dev
+sudo apt-get install -y libvips-dev libgsf-1-dev
 cd dialoguea
+// nvm install 6.9.4
+// npm install
+// chown -R ubuntu.ubuntu .
+// exit
 nvm install 6.9.4
 npm install
-chown -R ubuntu.ubuntu .
-exit
-nvm install 6.9.4
-npm install
+// Si bug : npm install --no-optional
 bower install
 ```
 chose option 1 for ckeditor
