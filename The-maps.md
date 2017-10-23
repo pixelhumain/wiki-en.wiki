@@ -1,5 +1,5 @@
 # Use of maps
-> For map creation, [consult the page describing the Network](https://github.com/pixelhumain/communecter/wiki/Network)
+> For map creation, [consult the page describing the Network](https://github.com/pixelhumain/communecter/wiki-en/wiki/Network)
 
 ### Discovering the navigation interface
 *In the video : https://youtu.be/XcuYgWg5zj0* in French
