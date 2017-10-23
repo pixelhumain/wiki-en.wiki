@@ -22,5 +22,5 @@ Ensure that information flows smoothly between the different groups of communect
 
 ## Resources to create / update
 
-* [[Outils numériques]]
+* [[Digital tools]]
 * [[Gérer les conflits]]
