@@ -1,6 +1,6 @@
 # Dialoguea configuration
 
-> [Source](https://github.com/ForumDebats/dialoguea)
+> [GitHub repository](https://github.com/ForumDebats/dialoguea)
 
 ## Install 
 
@@ -41,13 +41,16 @@ Create the minimified files in public/css (https://www.minifier.org/) :
 - dialoguea.min.css
 - skin.min.css
 
-configure SITE and SMTP in `settings.js` :
+configure SITE and SMTP in `settings.js`
 
+Allow 2015 port in firewall, add an admin user and launch the server : 
 ```
 sudo ufw allow 2015
 node server/adduser
 npm run dev
 ```
+
+Create a public group
 
 ## Update
 ```
