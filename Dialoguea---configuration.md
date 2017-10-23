@@ -15,6 +15,7 @@ nvm install 6.9.4
 npm install
 chown -R ubuntu.ubuntu .
 exit
+nvm install 6.9.4
 npm install
 bower install
 ```
