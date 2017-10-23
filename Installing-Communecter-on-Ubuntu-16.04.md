@@ -217,7 +217,7 @@ git --no-pager log --pretty=format:"%h - %an, %ar : %s" --max-count=5
 echo ""
 echo "${blue}${bgWhite}GIT PULL${reset}"
 git reset --hard HEAD
-git pull origin development
+git pull
 
 cp ../dbconfig.php ph/protected/config
 cp ../paramsconfig.php ph/protected/config
