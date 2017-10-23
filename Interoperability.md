@@ -56,7 +56,7 @@ Here are the mapping
 | item.value             | url              |
 |itemDescription.value   | description      |
 
-* We'll want to contributing back any extra data we can offer with **[COpédia](https://github.com/pixelhumain/wiki/wiki/Cop%C3%A9dia)** (coming soon) 
+* We'll want to contributing back any extra data we can offer with **[COpedia](https://github.com/pixelhumain/wiki-en/wiki/Copedia)** (coming soon) 
 
 ### DBpedia
 * For any city, We retrieve main information available on Wikipedia 
