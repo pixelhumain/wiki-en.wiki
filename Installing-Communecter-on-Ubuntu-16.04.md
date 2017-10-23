@@ -12,6 +12,7 @@ echo "deb http://repo.mongodb.org/apt/debian jessie/mongodb-org/3.4 main" | tee 
 
 ## Install (to be updated)
 
+Clone from GitHub :
 ```
 mkdir /var/www/web && mkdir /var/www/web/modules && cd /var/www/web
 git clone https://github.com/pixelhumain/pixelhumain
@@ -23,20 +24,18 @@ git clone https://github.com/pixelhumain/api
 git clone https://github.com/pixelhumain/opendata
 git clone https://github.com/pixelhumain/cityData
 cd ../
+```
 
-# Updating components
+Install dependencies with Composer :
+```
 cd pixelhumain/ph/
-# Downloading Composer
-php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-php -r "if (hash_file('SHA384', 'composer-setup.php') === '669656bab3166a7aff8a7506b8cb2d1c292f042046c5a994c43155c0be6190fa0355160742ab2e1c88d40d5be660b410') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
-php composer-setup.php
-php -r "unlink('composer-setup.php');"
-php composer.phar update
-php composer.phar install
-cd ../../
+composer update
+composer install
+```
 
-# Rename the dbconfig file
-mv pixelhumain/ph/protected/config/dbconfig.example.php pixelhumain/ph/protected/config/dbconfig.php
+Rename the dbconfig file :
+```
+mv protected/config/dbconfig.example.php protected/config/dbconfig.php
 ```
 
 ## Configure
