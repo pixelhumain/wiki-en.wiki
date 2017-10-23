@@ -6,4 +6,4 @@
 * [[Keycloak - configuration]] (server IdP for the Single Sign-On, in progress)
 * [[Gitbook - configuration]] (wiki.communecter.org)
 * [[Wiki.js - configuration]] (no more used)
-* [[Dialoguea - configuration]] (dialoguea.co.tools)
+* [[Dialoguea _ configuration]] (dialoguea.co.tools)
