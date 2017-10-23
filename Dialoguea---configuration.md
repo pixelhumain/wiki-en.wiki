@@ -19,7 +19,7 @@ nvm install 6.9.4
 npm install
 bower install
 ```
-chose option 2 for tinyMCE (4.0.0)
+chose option 1 for ckeditor
 ```
 ./scripts/install-tinyup.sh
 cd ./public/dist/tinymce/plugins;  ln -sf ../../../../public/plugins/tinymce-plugin/upimage; cd ../../../..;
