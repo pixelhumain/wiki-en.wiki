@@ -21,7 +21,7 @@ bower install
 ```
 chose option 1 for ckeditor
 ```
-./scripts/install-tinyup.sh
+cd scripts; ./install-tinyup.sh; cd..;
 cd ./public/dist/tinymce/plugins;  ln -sf ../../../../public/plugins/tinymce-plugin/upimage; cd ../../../..;
 npm install -g nodemon
 nano settings.js
