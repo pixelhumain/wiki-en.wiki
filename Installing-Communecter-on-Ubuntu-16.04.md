@@ -133,7 +133,7 @@ To try the email service, go to http://127.0.0.1/communecter/test/docron
 
 ## Update
 
-Create `update.sh` containing (update `/home/user/domain.ext/` with your path) :
+Create `/home/user/domain.ext/update.sh` containing :
 
 ```
 red=`tput setaf 1`
@@ -141,8 +141,6 @@ green=`tput setaf 2`
 blue=`tput setaf 0`
 bgWhite=`tput setab 7`
 reset=`tput sgr0`
-
-cd /home/user/domain.ext/
 
 cp pixelhumain/ph/protected/config/dbconfig.php .
 cp pixelhumain/ph/protected/config/paramsconfig.php .
@@ -229,3 +227,5 @@ cp ../paramsconfig.php ph/protected/config
 #echo "---------------------------------------------${reset}"
 #git shortlog -s -n
 ```
+
+Make it executable and launch it.
