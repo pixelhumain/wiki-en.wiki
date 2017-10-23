@@ -86,7 +86,7 @@ Here are the mapping
 
 **[Example OSM here](https://github.com/pixelhumain/wiki/wiki/Doc-de-l'API#exemple-openstreetmap-)**
 
-* We'll want to contribution back any extra data we can offer with **[COSM](https://github.com/pixelhumain/wiki/wiki/COSM)** (coming soon)
+* We'll want to contribution back any extra data we can offer with **[COSM](https://github.com/pixelhumain/wiki-en/wiki/COSM)** (coming soon)
 
 ### Data.gouv
 For any city, we retrieve main information of the organizations placed in this city
