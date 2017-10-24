@@ -2,7 +2,7 @@
 
 ## Prerequisite
 
-As Communecter is written in PHP (using Yii framework), you need to [install LAMP](https://wiki.communecter.org/en/ubuntu-server---configuration.html#lamp).
+As Communecter is written in PHP (using Yii framework), you need to [install LAMP](https://wiki.communecter.org/en/ubuntu-server---configuration.html#lamp) with PHP 5.6 (PHP 7 won't work because of mongo).
 
 Communecter uses MongoDB database. Add the repository in apt to /etc/sources.list.d/ and install :
 ```
