@@ -58,7 +58,7 @@ Allow 2015 port in firewall, add an admin user and launch the server :
 
 ```
 sudo ufw allow 2015
-node server/adduser
+node run adduser
 npm run dev
 ```
 
