@@ -60,7 +60,7 @@ nano /etc/fstab
 	bindfs#/var/www /home/web/www fuse force-user=web,force-group=web,create-for-user=www-data,create-for-group=www-data,create-with-perms=0755,chgrp-ignore,chown-ignore,chmod-ignore 0 0
 mount /home/web/www
 nano /etc/rc.local
-	mount /home/web/www
+	mount /home/web/www &
 ```
 
 https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04
