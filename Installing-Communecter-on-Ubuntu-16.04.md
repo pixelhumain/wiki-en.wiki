@@ -85,7 +85,7 @@ mkdir data/
 mkdir data/db
 
 #Starting mongod (communecter Database Engine)
-mongod --fork --dbpath "/var/www/web/data/db" --logpath /var/log/mongod.log
+mongod --fork --dbpath "/var/www/communecter/data/db" --logpath /var/log/mongod.log
 
 #Making user adding script of pixelhumain user
 echo "db.createUser({     user: "pixelhumain",     pwd: "pixelhumain",     roles: [{role:"readWrite", db:"pixelhumain"}]})" > adduserpixelhumaindb.js                                                   
@@ -95,7 +95,7 @@ mongo pixelhumain adduserpixelhumaindb.js
 rm adduserpixelhumaindb.js
 
 #Uncompressing file who contain the town data
-cd /var/www/web/modules/communecter/data
+cd modules/co2/data
 unzip cities.json.zip
 
 #Importation des données dans la base pixelhumain
@@ -106,7 +106,7 @@ cd ../
 #Adding mongodb at startup and making the using script
 
 echo "#!/bin/sh" > /etc/init.d/communecterdb
-echo "mongod --fork --dbpath "/var/www/web/data/db" --logpath /var/log/mongod.log" >> /etc/init.d/communecterdb
+echo "mongod --fork --dbpath "/var/www/communecter/data/db" --logpath /var/log/mongod.log" >> /etc/init.d/communecterdb
 chmod +x /etc/init.d/communecterdb
 chown root:root /etc/init.d/communecterdb
 update-rc.d communecterdb defaults
@@ -117,12 +117,7 @@ update-rc.d communecterdb enable
 
 `crontab -e` :
 ```
-cron="*/10 * * * * curl http://127.0.0.1/communecter/test/docron"
-(crontab -u root -l; echo "$cron" ) | crontab -u root -
-```
-
-```
-service cron restart
+*/2 * * * * curl https://co2.make.social/co2/test/docron
 ```
 
 ## Use
