@@ -1,10 +1,10 @@
-# Installation of Communecter on an Ubuntu server 16.04
+# Installation of Communect on an Ubuntu server 16.04
 
 ## Prerequisite
 
-As Communecter is written in PHP (using Yii framework), you need to [install LAMP](https://wiki.communecter.org/en/ubuntu-server---configuration.html#lamp) with PHP 5.6 (PHP 7 won't work because of mongo).
+As Communect is written in PHP (using Yii framework), you need to [install LAMP](https://wiki.communecter.org/en/ubuntu-server---configuration.html#lamp) with PHP 5.6 (PHP 7 won't work because of mongo).
 
-Communecter uses MongoDB database. Add the repository in apt to /etc/sources.list.d/ and install :
+Communect uses MongoDB database. Add the repository in apt to /etc/sources.list.d/ and install :
 ```
 apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 0C49F3730359A14518585931BC711F9BA15703C6
 echo "deb http://repo.mongodb.org/apt/debian jessie/mongodb-org/3.4 main" | tee /etc/apt/sources.list.d/mongodb-org-3.4.list
@@ -42,7 +42,7 @@ mv protected/config/dbconfig.example.php protected/config/dbconfig.php
 
 Edit `pixelhumain/ph/protected/config/dbconfig.php` and `pixelhumain/ph/protected/config/paramsconfig.php`
 
-And configure Apache vhost : edit `/etc/apache2/sites-available/communecter.conf` :
+And configure Apache vhost : edit `/etc/apache2/sites-available/communect.conf` :
 ```
 <VirtualHost *:80>
         ServerName domain.ext
@@ -74,7 +74,7 @@ And configure Apache vhost : edit `/etc/apache2/sites-available/communecter.conf
 
 Activate the new vhost :
 ```
-a2ensite communecter && a2enmod rewrite && service apache2 reload
+a2ensite communect && a2enmod rewrite && service apache2 reload
 ```
 
 ## Configure MongoDB (to be updated)
@@ -84,8 +84,8 @@ a2ensite communecter && a2enmod rewrite && service apache2 reload
 mkdir data/
 mkdir data/db
 
-#Starting mongod (communecter Database Engine)
-mongod --fork --dbpath "/var/www/communecter/data/db" --logpath /var/log/mongod.log
+#Starting mongod (communect Database Engine)
+mongod --fork --dbpath "/var/www/communect/data/db" --logpath /var/log/mongod.log
 
 #Making user adding script of pixelhumain user
 echo "db.createUser({     user: "pixelhumain",     pwd: "pixelhumain",     roles: [{role:"readWrite", db:"pixelhumain"}]})" > adduserpixelhumaindb.js                                                   
@@ -105,12 +105,12 @@ cd ../
 
 #Adding mongodb at startup and making the using script
 
-echo "#!/bin/sh" > /etc/init.d/communecterdb
-echo "mongod --fork --dbpath "/var/www/communecter/data/db" --logpath /var/log/mongod.log" >> /etc/init.d/communecterdb
-chmod +x /etc/init.d/communecterdb
-chown root:root /etc/init.d/communecterdb
-update-rc.d communecterdb defaults
-update-rc.d communecterdb enable
+echo "#!/bin/sh" > /etc/init.d/communectdb
+echo "mongod --fork --dbpath "/var/www/communect/data/db" --logpath /var/log/mongod.log" >> /etc/init.d/communectdb
+chmod +x /etc/init.d/communectdb
+chown root:root /etc/init.d/communectdb
+update-rc.d communectdb defaults
+update-rc.d communectdb enable
 ```
 
 ## Add email service to cron
@@ -123,7 +123,7 @@ update-rc.d communecterdb enable
 ## Use
 
 Communecte is now available : http://127.0.0.1/ph/
-To try the email service, go to http://127.0.0.1/communecter/test/docron
+To try the email service, go to http://127.0.0.1/communect/test/docron
 
 ## Update
 
