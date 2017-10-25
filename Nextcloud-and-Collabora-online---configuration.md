@@ -29,7 +29,9 @@ Add the icons of external applications in nextcloud/apps/external/img which are 
 array (
     0 => 'localhost',
     1 => 'cloud.communecter.org',
-    2 => '83.166.144.90',
+    2 => 'cloud.co.tools',
+    3 => 'nextcloud.co.tools',
+    4 => '83.166.144.90',
   ),
 ```
 
@@ -41,7 +43,7 @@ Configure apache in /etc/apache2/site-availables :
 
 ```
 	<VirtualHost *:80>
-                        ServerName collabora.communecter.org
+                        ServerName collabora.co.tools
 
                         SSLHonorCipherOrder     on
 
@@ -87,4 +89,4 @@ ufw allow 9980
 docker run -t -d -p 127.0.0.1:9980:9980 -e 'domain=cloud\\.communecter\\.org\|cloud\\.openappecosystem\\.cc\|nextcloud\\.co\\.tools|cloud\\.co\\.tools|cloud\\.cosystem\\.cc' --restart always --cap-add MKNOD collabora/code
 ```
 
-Then, in the web interface of NextCloud, add the application Collabora and configure it by giving the server address : https://collabora.communecter.org
+Then, in the web interface of NextCloud, add the application Collabora and configure it by giving the server address : https://collabora.co.tools
