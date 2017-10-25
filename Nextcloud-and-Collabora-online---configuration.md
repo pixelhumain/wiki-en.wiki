@@ -84,7 +84,7 @@ Fetch and launch docker (the option `--restart always` will cause the container 
 sudo su
 docker pull collabora/code
 ufw allow 9980
-docker run -t -d -p 127.0.0.1:9980:9980 -e 'domain=cloud\\.communecter\\.org\|cloud\\.openappecosystem\\.cc\|cloud\\.cosystem\\.cc' --restart always --cap-add MKNOD collabora/code
+docker run -t -d -p 127.0.0.1:9980:9980 -e 'domain=cloud\\.communecter\\.org\|cloud\\.openappecosystem\\.cc\|nextcloud\\.co\\.tools|cloud\\.co\\.tools|cloud\\.cosystem\\.cc' --restart always --cap-add MKNOD collabora/code
 ```
 
 Then, in the web interface of NextCloud, add the application Collabora and configure it by giving the server address : https://collabora.communecter.org
