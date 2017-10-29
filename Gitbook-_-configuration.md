@@ -1,4 +1,4 @@
-> Generate a GitBook automatically from the github wiki
+# Generate a GitBook automatically from the github wiki
 
 > With a cron, update the gitbook from the github wiki + a script to make the necessary conversions
 
