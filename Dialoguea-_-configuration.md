@@ -1,4 +1,3 @@
-
 # Dialoguea : installation
 
 > [GitHub repository](https://github.com/ForumDebats/dialoguea)
