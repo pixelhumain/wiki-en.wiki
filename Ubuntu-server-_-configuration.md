@@ -199,7 +199,8 @@ Edit the file `all.inc.php` and set the following values :
 ```
 	$dirListToSave = array(
 		'/var/www/cloud.communecter.org/data',
-		'/var/www/humhub.make.social/public_html/uploads',
+		'/var/www/ecolesinnovantes.info/public_html/uploads',
+		'/var/www/cryptpad.co.tools/cryptpad/datastore',
 	);
 	$mysqlSaveDir = '/var/www/backups/all/MySql_Backups';
 	$zipSaveDir = '/var/www/backups/all/Zip_Backups';
@@ -207,8 +208,9 @@ Edit the file `all.inc.php` and set the following values :
 	
 	$mysql_server = "localhost";
 	$mysql_login = "root";
-	$mysql_passwd = "xxxx";
-	$mysql_bdd = "--all-databases";
+	$mysql_passwd = "xxxxxxx";
+	$mysql_bdd = "--all-databases"; // Si "--all-databases" : sauvegardera toutes les bases pour lesquelles pastel_mysqldump est autorisé
+
 	$deleteBackupAfterDays = 15; // All backups older than xxx days will be removed
 ```
 
