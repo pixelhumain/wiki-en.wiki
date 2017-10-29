@@ -124,6 +124,12 @@ Each web app needs a specific version of Node.js. So create a new user for each 
 
 1. Install NVM (Node version manager) : https://github.com/creationix/nvm#install-script
 1. edit the package.json file of the web app, look at the node version, and install node : `nvm install 6.x.x; nvm use 6.x.x;`. If you want the stable version : `nvm install stable; nvm use stable;`. LTS (recommanded) : `nvm install --lts; nvm use --lts;`
+1. Node.Js and NPM (Node Package Manager) will be installed
+
+But if Node.js is executed by apache (using the system() or exec() command), Node.Js needs to be installed globally :
+```
+sudo apt install nodejs
+```
 
 
 ## LDAP
