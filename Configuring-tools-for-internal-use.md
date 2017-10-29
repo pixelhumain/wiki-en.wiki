@@ -1,9 +1,10 @@
 > How to reinstall and reconfigure applications on the server
 
 * [[Ubuntu server _ configuration]] (Server configuration and server backups)
-* [[Nextcloud and Collabora online _ configuration]] (cloud.co.tools)
-* [[HackMD _ configuration]] (hackmd.co.tools et hackmd.lescommuns.org)
-* [[Keycloak - configuration]] (idp.co.tools server IdP for the Single Sign-On, in progress)
-* [[Gitbook - configuration]] (wiki.communecter.org)
-* [[Wiki.js - configuration]] (no more used)
+* [[Nextcloud and Collabora online _ configuration]] (cloud.co.tools & nextcloud.co.tools & cloud.communecter.org)
+* [[HackMD _ configuration]] (md.co.tools & hackmd.co.tools & hackmd.lescommuns.org)
+* [[Keycloak _ configuration]] (idp.co.tools server IdP for the Single Sign-On, in progress)
+* [[Gitbook _ configuration]] (wiki.communecter.org)
+* [[CryptPad _ configuration]] (pad.co.tools & cryptpad.co.tools)
 * [[Dialoguea _ configuration]] (dialoguea.co.tools)
+* [[Wiki.js _ configuration]] (no more used)
