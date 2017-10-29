@@ -1,8 +1,8 @@
-> Installing and configuring the Ubuntu server 16.04
+# Installing and configuring the Ubuntu server 16.04
 
 [Return to the list of tool configurations](https://github.com/pixelhumain/wiki-en/wiki/Configuring-tools-for-internal-use)
 
-# Mount the 2nd hard drive in /var/www
+## Mount the 2nd hard drive in /var/www
 sudo nano /etc/fstab
 ```
 LABEL=cloudimg-rootfs   /        ext4   defaults        0 0
@@ -11,11 +11,11 @@ UUID=4a4004ff-9191-432c-8693-75dbf533f061    /var/www           xfs    defaults 
 bindfs#/var/www /home/web/www fuse force-user=web,force-group=web,create-for-user=www-data,create-for-group=www-data,create-with-perms=0755,chgrp-ignore,chown-ignore,chmod-ignore 0 0
 ```
 
-# Firewall
+## Firewall
 in the end of https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04
 
 
-# LAMP
+## LAMP
 https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04
 
 ```
@@ -32,10 +32,10 @@ upload_max_filesize = 50M
 max_file_uploads = 50
 ```
 
-## phpMyAdmin
+### phpMyAdmin
 https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-on-ubuntu-12-04 : use the same password for phpMyAdmin as for MySQL
 
-## PHP 5.6
+### PHP 5.6
 https://phpraxis.wordpress.com/2016/05/16/install-php-5-6-or-5-5-in-ubuntu-16-04-lts-xenial-xerus/
 ```
 sudo apt-add-repository -y ppa:ondrej/php
@@ -44,10 +44,10 @@ sudo apt-get -y install php5.6-mysql php5.6-cli php5.6-curl php5.6-json php5.6-s
 sudo a2dismod php7.1 ; sudo a2enmod php5.6 ; sudo service apache2 restart ; echo 1 | sudo update-alternatives --config php
 ```
 
-# Email
+## Email
 https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-as-a-send-only-smtp-server-on-ubuntu-16-04
 
-# FTP
+## FTP
 http://blog.netgusto.com/solving-web-file-permissions-problem-once-and-for-all/
 ```
 sudo su
@@ -107,7 +107,9 @@ Then restart the server :
 sudo /etc/init.d/vsftpd restart
 ```
 
-# DNS
+
+## DNS
+
 https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-ubuntu-16-04
 + configure the DNS on Gandi in « Zone file » -> « Edit the zone »
 
@@ -115,14 +117,17 @@ https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-ho
 https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04
 At the end, a file was created : /etc/apache2/sites-available/app.printemps-education.org-le-ssl.conf
 
-# Node.Js
+
+## Node.Js
 
 Each web app needs a specific version of Node.js. So create a new user for each web app and install Node.Js locally.
 
 1. Install NVM (Node version manager) : https://github.com/creationix/nvm#install-script
 1. edit the package.json file of the web app, look at the node version, and install node : `nvm install 6.x.x`
 
-# LDAP
+
+## LDAP
+
 > Not finalized, to resume
 
 Warning before apt-get install phpldapadmin !
@@ -139,9 +144,9 @@ If apache does not work anymore after the installation : https://support.plesk.c
 
 > Installing and configuring backups
 
-# local backups
+## local backups
 
-## HackMd
+### HackMd
 
 Note the postgress container ID :
 ```
@@ -174,7 +179,7 @@ and add :
 @daily /var/www/backups/scripts/hackmd.sh
 ```
 
-## Nextcloud and the other PHP/MySQL applications
+### Nextcloud and the other PHP/MySQL applications
 
 ```
 su web
@@ -206,7 +211,7 @@ Edit the file `all.inc.php` and set the following values :
 5 3  * *  * php /var/www/backups/files-and-sql-backup/backup.php config=all.inc.php
 ```
 
-# Backups on the Hubic cloud server
+## Backups on the Hubic cloud server
 
 1. Create an account [Hubic](https://hubic.com) (we use the account contact@openappecosystem.cc)
 1. Create a folder called "backups"
