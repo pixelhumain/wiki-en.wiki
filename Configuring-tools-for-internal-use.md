@@ -1,6 +1,6 @@
 > How to reinstall and reconfigure applications on the server
 
-* [[Ubuntu server - configuration]] (Server configuration and server backups)
+* [[Ubuntu server _ configuration]] (Server configuration and server backups)
 * [[Nextcloud and Collabora online _ configuration]] (cloud.co.tools)
 * [[HackMD _ configuration]] (hackmd.co.tools et hackmd.lescommuns.org)
 * [[Keycloak - configuration]] (idp.co.tools server IdP for the Single Sign-On, in progress)
