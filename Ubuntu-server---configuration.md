@@ -113,7 +113,7 @@ https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-ho
 
 ## SSL for HTTPS with Letsencrypt
 https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04
-At the end, a file was created /etc/apache2/sites-available/app.printemps-education.org-le-ssl.conf
+At the end, a file was created : /etc/apache2/sites-available/app.printemps-education.org-le-ssl.conf
 
 # Node.Js
 
@@ -174,7 +174,7 @@ and add :
 @daily /var/www/backups/scripts/hackmd.sh
 ```
 
-## Owncloud and the other PHP/MySQL applications
+## Nextcloud and the other PHP/MySQL applications
 
 ```
 su web
@@ -196,9 +196,8 @@ Edit the file `all.inc.php` and set the following values :
 	
 	$mysql_server = "localhost";
 	$mysql_login = "root";
-	$mysql_passwd = "co&Q@d45a%5d*n,52q";
-	$mysql_bdd = "--all-databases"; // Si "--all-databases" : sauvegardera toutes les bases pour lesquelles pastel_mysqldump est autorisé
-
+	$mysql_passwd = "xxxx";
+	$mysql_bdd = "--all-databases";
 	$deleteBackupAfterDays = 15; // All backups older than xxx days will be removed
 ```
 
