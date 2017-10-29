@@ -115,6 +115,14 @@ https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-ho
 https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04
 At the end, a file was created /etc/apache2/sites-available/app.printemps-education.org-le-ssl.conf
 
+# Node.Js
+
+To install LTS version :
+```
+curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+
 # LDAP
 > Not finalized, to resume
 
