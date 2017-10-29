@@ -148,8 +148,6 @@ https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-op
 If apache does not work anymore after the installation : https://support.plesk.com/hc/en-us/articles/213946305-Apache-crashes-on-reload-and-websites-show-502-Bad-Gateway-seg-fault-or-similar-nasty-error-detected-in-the-parent-process
 
 
-> Installing and configuring backups
-
 ## local backups
 
 ### HackMd
@@ -182,7 +180,27 @@ sudo crontab -e
 ```
 and add :
 ```
-@daily /var/www/backups/scripts/hackmd.sh
+1 3  * *  * /var/www/backups/scripts/hackmd.sh
+```
+
+### MongoDb
+
+Create a backup script in the file  `/var/www/backups/scripts/mongodb.sh` :
+
+```
+#!/bin/sh
+DATE=`date +"%Y-%m-%d_%H-%M-%S"`
+mongodump --out /var/www/backups/mongodb/$DATE  --gzip
+find /var/www/backups/mongodb/* -mtime +30 -exec rm -rf {} \;
+```
+
+Then schedule the daily backups of the database :
+```
+sudo crontab -e
+```
+and add :
+```
+3 3  * *  * /var/www/backups/scripts/mongodb.sh
 ```
 
 ### Nextcloud and the other PHP/MySQL applications
@@ -233,3 +251,36 @@ On the server as root user :
 ```
 
 Interesting article if you want to encrypt backups : http://nogues.pro/blog/backup-hubic-duplicity-rsync.html
+
+## Copies of system files
+
+`su root; crontab -e` :
+```
+15 3 * * * /usr/bin/certbot renew --quiet
+20 3 * * * /usr/bin/certbot renew --quiet --renew-hook /usr/local/bin/renew.sh
+1 3  * *  * /var/www/backups/scripts/hackmd.sh
+3 3  * *  * /var/www/backups/scripts/mongodb.sh
+5 3  * *  * php /var/www/backups/files-and-sql-backup/backup.php config=all.inc.php
+5 4  * *  * rclone sync /var/www/backups remote:default/backups
+```
+
+`su web; crontab -e` :
+```
+*/2 * * * * curl https://co2.make.social/co2/test/docron
+15 3 * * * curl https://wiki.communecter.org/fr/update-gitbook.php
+17 3 * * * curl https://wiki.communecter.org/en/update-gitbook.php
+20 3 * * * curl https://doc.cosystem.cc/update-gitbook.php
+30 * * * * /home/web/www/ecolesinnovantes.info/public_html/protected/yii cron/hourly >/dev/null 2>&1
+00 18 * * * /home/web/www/ecolesinnovantes.info/public_html/protected/yii cron/daily >/dev/null 2>&1
+```
+
+`sudo nano /etc/rc.local` :
+```
+mount /home/web/www &
+/var/www/keycloak/keycloak-server/bin/standalone.sh &
+docker-compose -f /var/www/docker/docker-hackmd/docker-compose.yml up &
+#su ubuntu -c 'cd /var/www/wiki.communecter.org; node wiki start'
+su dialoguea -c "/var/www/dialoguea.co.tools/dialoguea/start-server.sh" &
+su cryptpad -c "/var/www/cryptpad.co.tools/cryptpad/start-server.sh" &
+exit 0
+```
