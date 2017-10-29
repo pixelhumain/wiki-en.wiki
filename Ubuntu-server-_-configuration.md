@@ -123,7 +123,7 @@ At the end, a file was created : /etc/apache2/sites-available/app.printemps-educ
 Each web app needs a specific version of Node.js. So create a new user for each web app and install Node.Js locally.
 
 1. Install NVM (Node version manager) : https://github.com/creationix/nvm#install-script
-1. edit the package.json file of the web app, look at the node version, and install node : `nvm install 6.x.x`
+1. edit the package.json file of the web app, look at the node version, and install node : `nvm install 6.x.x; nvm use 6.x.x;`. If you want the stable version : `nvm install stable; nvm use stable;`. LTS (recommanded) : `nvm install --lts; nvm use --lts;`
 
 
 ## LDAP
