@@ -2,6 +2,55 @@
 
 Source : https://github.com/xwiki-labs/cryptpad
 
+## Install
+
+Source : https://github.com/xwiki-labs/cryptpad/wiki/Installation-guide
+
+Adapt `v0.33.6` with the number [here](https://github.com/creationix/nvm#install-script)
+```
+sudo su
+mkdir /var/www/cryptpad.co.tools
+mkdir /var/www/cryptpad.co.tools/home-user
+adduser cryptpad --home /var/www/cryptpad.co.tools/home-user
+chown -r cryptpad:cryptpad /var/www/cryptpad.co.tools
+ufw allow 2016
+su cryptpad
+cd /var/www/cryptpad.co.tools
+git clone https://github.com/xwiki-labs/cryptpad.git cryptpad
+cd cryptpad
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.6/install.sh | bash
+nvm install --lts
+npm install bower
+npm install
+bower install
+cp config.example.js config.js
+```
+
+Edit config.js :
+```
+var domain = ' https://pad.co.tools/';
+httpPort: 2016,
+httpSafePort: 2017,
+myDomain: 'pad.co.tools',
+adminEmail: 'contact@communecter.org',
+```
+
+create start-server.sh file and make it executable :
+```
+#!/bin/bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+cd /var/www/cryptpad.co.tools/cryptpad
+node server &
+```
+
+`sudo nano /etc/rc.local` :
+```
+su cryptpad -c "/var/www/cryptpad.co.tools/cryptpad/start-server.sh" &
+```
+
 ## Install with docker
 
 Source : https://hub.docker.com/r/arno0x0x/docker-cryptpad/
