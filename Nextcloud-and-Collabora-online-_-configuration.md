@@ -1,9 +1,9 @@
-> Installation and configuration of Nextcloud and Collabora online.
+# Nextcloud and Collabora online installation & configuration
 
-# Prerequisite
+## Prerequisite
 Ubuntu 16.04 server + LAMP + `sudo apt install smbclient`
 
-# Installation of NextCloud
+## Installation of NextCloud
 
 1. Fetch Nextcloud
 
@@ -35,7 +35,7 @@ array (
   ),
 ```
 
-# Installation of Collabora
+## Installation of Collabora
 Follow these instructions : https://nextcloud.com/collaboraonline/
 Docker alternative : https://hub.docker.com/r/thedarkknight/libreoffice-online-unlimited/
 
