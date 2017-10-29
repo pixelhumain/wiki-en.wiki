@@ -1,4 +1,4 @@
-> Install and configuration of Wiki.Js
+# Wiki.Js install & configuration
 
 [official website](https://wiki.js.org/)
 
