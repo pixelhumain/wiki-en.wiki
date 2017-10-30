@@ -146,7 +146,9 @@ update-rc.d communectdb enable
 ## Use
 
 Communecte is now available : http://domain.ext/ph/
-To try the email service, go to http://domain.ext/communect/test/docron
+To try the email service, go to http://domain.ext/co2/test/docron
+
+To use in production mode, edit index.php
 
 ## Update
 
