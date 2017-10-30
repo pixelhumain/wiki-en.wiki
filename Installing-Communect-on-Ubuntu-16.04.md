@@ -13,11 +13,11 @@ apt update
 apt install mongodb-org
 ```
 
-## Install (to be updated)
+## Install
 
 Clone from GitHub :
 ```
-mkdir /var/www/web && mkdir /var/www/web/modules && cd /var/www/web
+mkdir /var/www/communect && mkdir /var/www/communect/modules && cd /var/www/communect
 git clone https://github.com/pixelhumain/pixelhumain
 cd modules/
 git clone https://github.com/pixelhumain/citizenToolKit
