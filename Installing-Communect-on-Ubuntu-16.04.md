@@ -82,7 +82,7 @@ Activate the new vhost :
 a2ensite communect && a2enmod rewrite && service apache2 reload
 ```
 
-## Configure MongoDB (to be updated)
+## Configure MongoDB
 
 ```
 #Making the Data folder for MongoDB
