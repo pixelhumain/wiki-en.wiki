@@ -59,7 +59,7 @@ And configure Apache vhost : edit `/etc/apache2/sites-available/communect.conf` 
 
         <Directory "/var/www/communect/pixelhumain/ph">
                 Options FollowSymLinks Indexes
-                AllowOverride all
+                AllowOverride none
                 Order deny,allow
                 Allow from 127.0.0.1
                 #deny from all
