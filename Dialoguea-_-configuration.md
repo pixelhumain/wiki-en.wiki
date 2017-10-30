@@ -60,7 +60,7 @@ Create the minimified files in public/css (https://www.minifier.org/) :
    - skin.min.css
 
 
-configure SITE and SMTP in settings.js
+configure SITE and SMTP in settings.js (for the provider, just add the name : e.g. if your SMTP is smtp.mailgun.com, write `mailgun`)
 
 Allow 2015 port in firewall, add an admin user and launch the server :
 
