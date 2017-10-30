@@ -39,7 +39,7 @@ composer install
 
 Rename the dbconfig file :
 ```
-mv protected/config/dbconfig.example.php protected/config/dbconfig.php
+mv protected/config/dbconfig.exemple.php protected/config/dbconfig.php
 ```
 
 ## Configure
