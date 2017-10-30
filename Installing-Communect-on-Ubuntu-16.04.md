@@ -31,6 +31,7 @@ cd ../
 
 Install dependencies with Composer :
 ```
+sudo apt install composer
 cd pixelhumain/ph/
 composer update
 composer install
