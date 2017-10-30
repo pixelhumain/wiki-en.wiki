@@ -93,7 +93,7 @@ mkdir data/db
 mongod --fork --dbpath "/var/www/communect/data/db" --logpath /var/log/mongod.log
 
 #Making user adding script of pixelhumain user
-echo "db.createUser({     user: "pixelhumain",     pwd: "pixelhumain",     roles: [{role:"readWrite", db:"pixelhumain"}]})" > adduserpixelhumaindb.js                                                   
+echo 'db.createUser({     user: "pixelhumain",     pwd: "pixelhumain",     roles: [{role:"readWrite", db:"pixelhumain"}]})' > adduserpixelhumaindb.js                                                   
 mongo pixelhumain adduserpixelhumaindb.js
 
 #Deleting script after use
@@ -103,17 +103,35 @@ rm adduserpixelhumaindb.js
 cd modules/co2/data
 unzip cities.json.zip
 
-#Importation des données dans la base pixelhumain
+#Importat datas in pixelhumain database
 mongoimport --db pixelhumain --collection cities cities.json --jsonArray;
 mongoimport --db pixelhumain --collection lists lists.json --jsonArray ;
 cd ../
 
 #Adding mongodb at startup and making the using script
+sudo su
+nano /etc/init.d/communectdb
+```
+Add this :
+```
+#!/bin/sh
+#
+### BEGIN INIT INFO
+# Required-Start:    $local_fs $remote_fs
+# Required-Stop:     $local_fs $remote_fs
+# Provides:          unattended-upgrade-shutdown-check
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 6
+# Short-Description: Check if unattended upgrades are being applied
+# Description:       Check if unattended upgrades are being applied
+#                    and wait for them to finish
+### END INIT INFO
 
-echo "#!/bin/sh" > /etc/init.d/communectdb
-echo "mongod --fork --dbpath "/var/www/communect/data/db" --logpath /var/log/mongod.log" >> /etc/init.d/communectdb
+mongod --fork --dbpath /var/www/communect/data/db --logpath /var/log/mongod.log
+```
+Save and :
+```
 chmod +x /etc/init.d/communectdb
-chown root:root /etc/init.d/communectdb
 update-rc.d communectdb defaults
 update-rc.d communectdb enable
 ```
