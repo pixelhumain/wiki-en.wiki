@@ -114,8 +114,13 @@ https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-ho
 + configure the DNS on Gandi in « Zone file » -> « Edit the zone »
 
 ## SSL for HTTPS with Letsencrypt
-https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04
-At the end, a file was created : /etc/apache2/sites-available/app.printemps-education.org-le-ssl.conf
+
+[source](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04)
+```
+﻿﻿ufw allow 443
+certbot --apache -d domain.ext
+```
+A new file is created : /etc/apache2/sites-available/domain.ext-le-ssl.conf
 
 
 ## Node.Js
