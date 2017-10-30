@@ -47,6 +47,8 @@ mv protected/config/dbconfig.example.php protected/config/dbconfig.php
 
 Edit `pixelhumain/ph/protected/config/dbconfig.php` and `pixelhumain/ph/protected/config/paramsconfig.php`
 
+Edit `pixelhumain/ph/protected/config/main.php` and check this : `'defaultController' => 'co2',`
+
 And configure Apache vhost : edit `/etc/apache2/sites-available/communect.conf` :
 ```
 <VirtualHost *:80>
