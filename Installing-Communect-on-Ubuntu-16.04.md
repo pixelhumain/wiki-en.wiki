@@ -50,12 +50,12 @@ And configure Apache vhost : edit `/etc/apache2/sites-available/communect.conf` 
 <VirtualHost *:80>
         ServerName domain.ext
         ServerAdmin webmaster@domain.ext
-        DocumentRoot /var/www/domain.ext/pixelhumain/ph
+        DocumentRoot /var/www/communect/pixelhumain/ph
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
-        Alias "/ph" "/var/www/domain.ext/pixelhumain/ph"
+        Alias "/ph" "/var/www/communect/pixelhumain/ph"
 
-        <Directory "/var/www/domain.ext/pixelhumain/ph">
+        <Directory "/var/www/communect/pixelhumain/ph">
                 Options FollowSymLinks Indexes
                 AllowOverride all
                 Order deny,allow
@@ -120,17 +120,17 @@ update-rc.d communectdb enable
 
 `crontab -e` :
 ```
-*/2 * * * * curl https://co2.make.social/co2/test/docron
+*/2 * * * * curl https://domain.ext/co2/test/docron
 ```
 
 ## Use
 
-Communecte is now available : http://127.0.0.1/ph/
-To try the email service, go to http://127.0.0.1/communect/test/docron
+Communecte is now available : http://domain.ext/ph/
+To try the email service, go to http://domain.ext/communect/test/docron
 
 ## Update
 
-Create `/home/user/domain.ext/update.sh` containing :
+Create `/var/www/communect/update.sh` containing :
 
 ```
 red=`tput setaf 1`
