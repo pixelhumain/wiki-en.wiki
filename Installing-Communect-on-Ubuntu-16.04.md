@@ -49,6 +49,12 @@ Edit `pixelhumain/ph/protected/config/dbconfig.php` and `pixelhumain/ph/protecte
 
 Edit `pixelhumain/ph/protected/config/main.php` and check this : `'defaultController' => 'co2',`
 
+Edit `pixelhumain/ph/protected/config/modules.php` and replace  : `'communecter',` by 
+```
+'co2module',
+'co2',
+```
+
 And configure Apache vhost : edit `/etc/apache2/sites-available/communect.conf` :
 ```
 <VirtualHost *:80>
