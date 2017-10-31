@@ -106,17 +106,21 @@ mongo pixelhumain adduserpixelhumaindb.js
 
 #Deleting script after use
 rm adduserpixelhumaindb.js
+```
 
-#Uncompressing file who contain the town data
+Import databases :
+```
 cd modules/co2/data
 unzip cities.json.zip
-
-#Importat datas in pixelhumain database
 mongoimport --db pixelhumain --collection cities cities.json --jsonArray;
+# If error (new version) :
+mongoimport --db pixelhumain --collection cities --file cities.json
+
 mongoimport --db pixelhumain --collection lists lists.json --jsonArray ;
 cd ../
-
-#Adding mongodb at startup and making the using script
+```
+Adding mongodb at startup and making the using script :
+```
 sudo su
 nano /etc/init.d/communectdb
 ```
