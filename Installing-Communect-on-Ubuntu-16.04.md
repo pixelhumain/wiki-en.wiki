@@ -2,7 +2,7 @@
 
 ## Prerequisite
 
-As Communect is written in PHP (using Yii framework), you need to [install LAMP](https://wiki.communecter.org/en/ubuntu-server---configuration.html#lamp) with PHP 5.6 (PHP 7 won't work because of mongo).
+As Communect is written in PHP (using Yii framework), you need to [install LAMP](https://wiki.communecter.org/en/ubuntu-server-_-configuration.html#lamp) with PHP 5.6 (PHP 7 won't work because of mongo).
 
 Communect uses MongoDB database. Add the repository in apt to /etc/sources.list.d/ and install ([source](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/)) :
 ```
