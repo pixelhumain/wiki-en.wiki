@@ -117,6 +117,15 @@ mongoimport --db pixelhumain --collection cities cities.json --jsonArray;
 mongoimport --db pixelhumain --collection cities --file cities.json
 
 mongoimport --db pixelhumain --collection lists lists.json --jsonArray ;
+
+# If you have the new version of Communect (in this case, you will have the error message "Missing Configs db.applications.key...")
+mongo
+  use pixelhumain
+  db.createCollection("applications")
+  db.applications.insert({     "_id" : ObjectId("59f1920bc30f30536124355d"),     "name" : "DEV Config",     "key" : "devParams",     "mangoPay" : {         "ClientId" : "communecter",         "ClientPassword" : "xxxx",         "TemporaryFolder" : "../../tmp"     } } )
+  db.applications.insert({     "_id" : ObjectId("59f1920bc30f30536124355e"),     "name" : "PROD Config",     "key" : "prodParams",     "mangoPay" : {         "ClientId" : "communecter",         "ClientPassword" : "xxxx",         "TemporaryFolder" : "../../tmp"     } } )
+  exit
+
 cd ../
 ```
 Adding mongodb at startup and making the using script :
