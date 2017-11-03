@@ -106,7 +106,30 @@ Then restart the server :
 ```
 sudo /etc/init.d/vsftpd restart
 ```
+### Access to the web user with authentification
 
+On your local computer, create a public and a private key (give a long pass phrase) :
+```
+ssh-keygen -t rsa -f ~/.ssh/id_rsa_server_name_web
+```
+
+Edit (or create) the file ~/.ssh/config and add this :
+```
+Host 83.166.144.90
+User web
+IdentityFile /Users/username/.ssh/id_rsa_server_name_web
+```
+
+Save the pass phrase to avoid typing it at each connexion :
+```
+ssh-add /Users/username/.ssh/id_rsa_server_name_web
+```
+
+Copy the public key on the server :
+- Edit the file `~/.ssh/id_rsa_server_name_web.pub` and copy the key
+- On the server, edit `/home/web/.ssh/authorized_keys` and paste the key in a new line
+
+Connect by SSH or SFTP : `ssh web@83.166.144.90`
 
 ## DNS
 
