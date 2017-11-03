@@ -48,7 +48,7 @@ In tat case change the config file (at the end) :
 Open the ports (adapt the numbers) :
 
     ufw allow 8081
-    uff allow 9991
+    ufw allow 9991
 
 Launch the server on the IP of the network card of the machine :
 
