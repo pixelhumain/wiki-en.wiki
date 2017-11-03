@@ -14,7 +14,7 @@ Fetch the software :
 sudo su
 add-apt-repository ppa:webupd8team/java
 apt update
-apt install oracle-java8-installer
+apt install default-jre oracle-java8-installer
 ```
 Fetch the software :
 ```batchfile
