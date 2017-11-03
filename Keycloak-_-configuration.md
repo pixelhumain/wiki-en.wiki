@@ -7,9 +7,17 @@
 
 ## Installation and configuration
 
+Pre requises ([see documentation](http://www.keycloak.org/docs/latest/server_installation/topics/installation/system-requirements.html)) :
+
 Fetch the software :
 ```batchfile
 sudo su
+add-apt-repository ppa:webupd8team/java
+apt update
+apt install oracle-java8-installer
+```
+Fetch the software :
+```batchfile
 cd /var/www
 wget https://downloads.jboss.org/keycloak/xxx.Final/keycloak-xxx.Final.zip
 unzip keycloak-xxx.Final.zip -d .
