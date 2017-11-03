@@ -140,7 +140,17 @@ https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-ho
 
 [source](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04)
 ```
+sudo su
+add-apt-repository ppa:certbot/certbot
+apt update
+apt install python-certbot-apache
 ﻿﻿ufw allow 443
+crontab -e
+```
+Add : `15 3 * * * /usr/bin/certbot renew --quiet`
+
+To create a certificate to a domain (must be setup on apache2 with `a2ensite /etc/apache2/sites-avalaible/domain.ext.conf; service apache2 reload;`)
+```
 certbot --apache -d domain.ext
 ```
 A new file is created : /etc/apache2/sites-available/domain.ext-le-ssl.conf
