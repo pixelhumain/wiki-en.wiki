@@ -37,7 +37,7 @@ Start the server :
 
     bin/standalone.sh
 
-When you experience an error at startup, check if it is not a port which is already taken, like port 8080
+When you experience an error at startup, check if it is not a port which is already taken, like port 8080 (we use 8081) or 9990 (we use 9991)
 In tat case change the config file (at the end) :
 
     nano standalone/configuration/standalone.xml
