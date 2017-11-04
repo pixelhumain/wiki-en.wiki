@@ -76,14 +76,14 @@ Start the server and go to the address x.x.x.x:8081
     cd /etc/letsencrypt/live/domain.ext
 ```
 
-2- Merge the public keys, intermediate and private in a file pkcs12 (set the password « secret » when requested) :
+2- Merge the public keys, intermediate and private in a file pkcs12 (enter the password `secret` when requested) :
 ```
     openssl pkcs12 -export -in fullchain.pem -inkey privkey.pem -out cert_and_key.pkcs12 -name domain.ext -CAfile chain.pem -caname root
 ``` 
 
-3- Generate the file jks (for java) from the pkcs12 and assign the passwords :
+3- Generate the file jks (for java) from the pkcs12 and assign the passwords (replace PASSWORD1 AND PASSWORD2 by your password) :
 ```
-    keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -srcstorepass secret -destkeystore keycloak.jks -deststorepass {MOT-DE-PASSE-1} -destkeypass {MOT-DE-PASSE-2}
+    keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -srcstorepass secret -destkeystore keycloak.jks -deststorepass PASSWORD1 -destkeypass PASSWORD2
 ```
 
 4- Copy this file into the Keycloak config folder :
