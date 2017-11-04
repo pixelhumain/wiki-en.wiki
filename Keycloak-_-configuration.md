@@ -96,7 +96,7 @@ Start the server and go to the address x.x.x.x:8081
     cd /var/www/keycloak/keycloak-xxx.Final
     nano standalone/configuration/standalone.xml
 ```
-    Add the following lines inside `<security-realms> ... </security-realms>` and replace YOURPASSWORD
+Add the following lines inside `<security-realms> ... </security-realms>` and replace YOURPASSWORD :
 
 ```
     <security-realm name="UndertowRealm">
@@ -114,7 +114,8 @@ Configure WildFly proxy
 ```
     <http-listener name="default" socket-binding="http" proxy-address-forwarding="true" redirect-socket="proxy-https" />
 ```
-    Add the foloowing line inside `<socket-binding-group name="standard-sockets" default-interface="public" port-offset="${jboss.socket.binding.port-offset:0}"> ... </socket-binding-group>`
+
+Add the foloowing line inside `<socket-binding-group name="standard-sockets" default-interface="public" port-offset="${jboss.socket.binding.port-offset:0}"> ... </socket-binding-group>` :
 ```
     <socket-binding name="proxy-https" port="443"/>
 ```
