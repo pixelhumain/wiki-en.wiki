@@ -60,6 +60,7 @@ note the IP of the network card (network adapter)
 
 search this phrase : jboss.bind.address.management:
 and change 127.0.0.1 with the IP address of the network card.
+Idem for jboss.bind.address
 
 Start the server and go to the address x.x.x.x:8081
 
