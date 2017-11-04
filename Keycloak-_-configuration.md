@@ -108,9 +108,7 @@ Add the following lines inside `<security-realms> ... </security-realms>` and re
     </security-realm>
 ```
 
-Configure WildFly proxy
-
-    replace the following line `<http-listener name="default" socket-binding="http" redirect-socket="https"/>` with:
+Replace the following line `<http-listener name="default" socket-binding="http" redirect-socket="https"/>` with:
 ```
     <http-listener name="default" socket-binding="http" proxy-address-forwarding="true" redirect-socket="proxy-https" />
 ```
@@ -122,7 +120,11 @@ Add the foloowing line inside `<socket-binding-group name="standard-sockets" def
 
 If needed : http://www.keycloak.org/docs/latest/server_installation/topics/network/https.html
 
-6- Start the server go to this address : https://domain.ext:8443
+6- Open port 8443 in the firewall and start the server
+```
+ufw allow 8443
+```
+Access the server here : https://domain.ext:8443
 
 ## Configure the MySQL database
 [Official documentation](https://keycloak.gitbooks.io/documentation/content/server_installation/topics/database.html)
