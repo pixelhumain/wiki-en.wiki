@@ -81,9 +81,9 @@ Start the server and go to the address x.x.x.x:8081
     openssl pkcs12 -export -in fullchain.pem -inkey privkey.pem -out cert_and_key.pkcs12 -name domain.ext -CAfile chain.pem -caname root
 ``` 
 
-3- Generate the file jks (for java) from the pkcs12 and assign the passwords (replace PASSWORD1 AND PASSWORD2 by a custom password that doesn't contain any special char or space) :
+3- Generate the file jks (for java) from the pkcs12 and assign the passwords (replace YOURPASSWORD by a custom password that doesn't contain any special char or space) :
 ```
-    keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -srcstorepass secret -destkeystore keycloak.jks -deststorepass PASSWORD1 -destkeypass PASSWORD2
+    keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -srcstorepass secret -destkeystore keycloak.jks -deststorepass YOURPASSWORD -destkeypass YOURPASSWORD
 ```
 
 4- Copy this file into the Keycloak config folder :
@@ -96,13 +96,13 @@ Start the server and go to the address x.x.x.x:8081
     cd /var/www/keycloak/keycloak-xxx.Final
     nano standalone/configuration/standalone.xml
 ```
-    Add the following lines inside `<security-realms> ... </security-realms>`
+    Add the following lines inside `<security-realms> ... </security-realms>` and replace YOURPASSWORD
 
 ```
     <security-realm name="UndertowRealm">
         <server-identities>
             <ssl>
-                <keystore path="keycloak.jks" relative-to="jboss.server.config.dir" keystore-password="{YOUR-JKS-PASSWORD}" />
+                <keystore path="keycloak.jks" relative-to="jboss.server.config.dir" keystore-password="YOURPASSWORD" />
             </ssl>
         </server-identities>
     </security-realm>
