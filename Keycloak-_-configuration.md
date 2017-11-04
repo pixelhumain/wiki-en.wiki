@@ -93,6 +93,7 @@ Start the server and go to the address x.x.x.x:8081
 
 5- Configure WildFly to accept HTTPS requests
 ```
+    cd /var/www/keycloak/keycloak-xxx.Final
     nano standalone/configuration/standalone.xml
 ```
     Add the following lines inside `<security-realms> ... </security-realms>`
