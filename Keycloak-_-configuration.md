@@ -70,13 +70,10 @@ Start the server and go to the address x.x.x.x:8081
 1- Create the SSL cerficat with Lets'Encrypt and go to the folder where the files are stored :
 
 ```
+    service apache2 stop
     certbot certonly --standalone -d domain.ext
+    service apache2 start
     cd /etc/letsencrypt/live/domain.ext
-```
-
-If it shows the error : `Problem binding to port 443: Could not bind to IPv4 or IPv6.`
-```
-service apache stop` avant de faire le certbot puis `service apache2 start
 ```
 
 2- Merge the public keys, intermediate and private in a file pkcs12 (set the password « secret » when requested) :
