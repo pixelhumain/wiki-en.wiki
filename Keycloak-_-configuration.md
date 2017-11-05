@@ -73,22 +73,49 @@ Start the server and go to the address x.x.x.x:8081
     service apache2 stop
     certbot certonly --standalone -d domain.ext
     service apache2 start
-    cd /etc/letsencrypt/live/domain.ext
 ```
 
-2- Merge the public keys, intermediate and private in a file pkcs12 (enter the password `secret` when requested) :
+2- `nano /usr/local/bin/renew.sh` and put (adjust the 3 variables, YOURPASSWORD musn't contain any special char or space) :
 ```
-    openssl pkcs12 -export -in fullchain.pem -inkey privkey.pem -out cert_and_key.pkcs12 -name domain.ext -CAfile chain.pem -caname root
-``` 
+#!/bin/sh
 
-3- Generate the file jks (for java) from the pkcs12 and assign the passwords (replace YOURPASSWORD by a custom password that doesn't contain any special char or space) :
-```
-    keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -srcstorepass secret -destkeystore keycloak.jks -deststorepass YOURPASSWORD -destkeypass YOURPASSWORD
+SITE=domain.ext
+YOURPASSWORD=xxxxxxxxx
+$KEYCLOAKPATH=/var/www/keycloak
+
+# move to the correct let's encrypt directory
+cd /etc/letsencrypt/live/$SITE
+
+# copy the files
+cp cert.pem /etc/ssl/certs/$SITE.cert.pem
+cp fullchain.pem /etc/ssl/certs/$SITE.fullchain.pem
+cp privkey.pem /etc/ssl/private/$SITE.privkey.pem
+
+# adjust permissions of the private key
+chown :ssl-cert /etc/ssl/private/$SITE.privkey.pem
+chmod 640 /etc/ssl/private/$SITE.privkey.pem
+
+# Add certificate to Wildfly for Keycloak
+cd /etc/letsencrypt/live/$SITE
+rm cert_and_key.pkcs12
+rm keycloak.jks
+# Merge the public keys, intermediate and private in a file pkcs12
+openssl pkcs12 -export -in fullchain.pem -inkey privkey.pem -out cert_and_key.pkcs12 -CAfile chain.pem -caname root -name $SITE -password pass:secret
+# Generate the file jks (for java) from the pkcs12 and assign the passwords
+keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -srcstorepass secret -destkeystore keycloak.jks -deststorepass $YOURPASSWORD -destkeypass $YOURPASSWORD
+# Copy this file into the Keycloak config folder
+cp keycloak.jks $KEYCLOAKPATH/standalone/configuration
 ```
 
-4- Copy this file into the Keycloak config folder :
+3- Make the script readable and execute it :
 ```
-    cp keycloak.jks /var/www/keycloak/keycloak-xxx.Final/standalone/configuration
+chmod +x /usr/local/bin/renew.sh
+/usr/local/bin/renew.sh
+```
+
+4- Add the script to `crontab -e` :
+```
+20 3 * * * /usr/bin/certbot renew --quiet --renew-hook /usr/local/bin/renew.sh
 ```
 
 5- Configure WildFly to accept HTTPS requests
