@@ -30,12 +30,36 @@ rm *.zip
 ```
 
 Add the user admin :
-
-    bin/add-user-keycloak.sh -u username
+```
+./bin/add-user-keycloak.sh -u username
+```
+if it returns the message `No content to map due to end-of-input`, then create a temporary admin user `tempuser` with the password `dkPK62wdofPEK56-_&SO` :
+```
+nano ./standalone/configuration/keycloak-add-user.json
+```
+Put this :
+```
+[ {
+  "realm" : "master",
+  "users" : [{
+    "username" : "tempuser",
+    "enabled" : true,
+    "credentials" : [ {
+      "type" : "password",
+      "hashedSaltedValue" : "IhS5rpj4PV20PURXYtQktPAYDbI5ATQdafxquCWs1mKwJtuvxhW2DQ0QGNuaQV42MXLSkrLeAyjf4UzlIxm04g==",
+      "salt" : "wue854XfHBduqKFcgm9tNQ==",
+      "hashIterations" : 100000,
+      "algorithm" : "pbkdf2-sha256"
+    } ],
+    "realmRoles" : [ "admin" ]
+  } ]
+} ]
+```
 
 Start the server :
-
-    bin/standalone.sh
+```
+./bin/standalone.sh
+```
 
 When you experience an error at startup, check if it is not a port which is already taken, like port 8080 (we use 8081) or 9990 (we use 9991)
 In tat case change the config file (at the end) :
