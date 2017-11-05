@@ -198,7 +198,7 @@ Edit the file `standalone/configuration/standalone.xml`, replace what is between
 ```
             <datasources>
                 <datasource jndi-name="java:jboss/datasources/KeycloakDS" pool-name="KeycloakDS" enabled="true" use-java-context="true">
-                   <connection-url>jdbc:mysql://localhost/keycloak</connection-url>
+                   <connection-url>jdbc:mysql://localhost/keycloak?useSSL=false</connection-url>
                    <driver>mysql</driver>
                    <pool>
                        <max-pool-size>20</max-pool-size>
