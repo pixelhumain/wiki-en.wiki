@@ -81,7 +81,7 @@ Start the server and go to the address x.x.x.x:8081
 
 SITE=domain.ext
 YOURPASSWORD=xxxxxxxxx
-$KEYCLOAKPATH=/var/www/keycloak
+KEYCLOAKPATH=/var/www/keycloak
 
 # move to the correct let's encrypt directory
 cd /etc/letsencrypt/live/$SITE
