@@ -170,15 +170,15 @@ Access the server here : https://domain.ext:8443
 
 ```
 sudo su
-mkdir /{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql
-mkdir /{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql/main
+cd /var/www/keycloak
+mkdir ./modules/system/layers/keycloak/org/mysql
+mkdir ./modules/system/layers/keycloak/org/mysql/main
 ```
 
 Download [the Java module of MySQL](https://dev.mysql.com/downloads/connector/j/)
-Unzip and copy the file `mysql-connector-java-x.x.x-bin.jar` to `/{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql/main` then rename it to `mysql-connector-java-bin.jar`
+Unzip and copy the file `mysql-connector-java-x.x.x-bin.jar` to `./modules/system/layers/keycloak/org/mysql/main` then rename it to `mysql-connector-java-bin.jar` and make it executable : `chmod +x modules/system/layers/keycloak/org/mysql/main/mysql-connector-java-bin.jar`
 
 Create the file `/{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql/main/module.xml` and put :
-
 ```
 <?xml version="1.0" ?>
 <module xmlns="urn:jboss:module:1.3" name="org.mysql">
@@ -194,7 +194,7 @@ Create the file `/{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql/ma
 </module>
 ```
 
-Edit the file `standalone/configuration/standalone.xml`, replace what is between  `<subsystem xmlns="urn:jboss:domain:datasources:4.0">` and `</subsystem>` with  :
+Edit the file `standalone/configuration/standalone.xml`, replace what is between  `<subsystem xmlns="urn:jboss:domain:datasources:x.x">` and `</subsystem>` with  :
 ```
             <datasources>
                 <datasource jndi-name="java:jboss/datasources/KeycloakDS" pool-name="KeycloakDS" enabled="true" use-java-context="true">
