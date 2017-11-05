@@ -96,8 +96,8 @@ Start the server and go to the address x.x.x.x:8081
     cd /var/www/keycloak/keycloak-xxx.Final
     nano standalone/configuration/standalone.xml
 ```
-For Keycloak 3.2, add the following lines inside `<security-realms> ... </security-realms>` and replace YOURPASSWORD :
 
+For Keycloak 3.2, add the following lines inside `<security-realms> ... </security-realms>` and replace YOURPASSWORD :
 ```
     <security-realm name="UndertowRealm">
         <server-identities>
@@ -107,9 +107,20 @@ For Keycloak 3.2, add the following lines inside `<security-realms> ... </securi
         </server-identities>
     </security-realm>
 ```
-For Keycloak 3.3, in `<keystore path="application.keystore" relative-to="jboss.server.config.dir" keystore-password="password" alias="server" key-password="password" generate-self-signed-certificate-host="localhost"/>`, replace password by the password you have chosen for YOURPASSWORD
+For Keycloak 3.3, replace
+```
+<keystore path="application.keystore" relative-to="jboss.server.config.dir" keystore-password="password" alias="server" key-password="password" generate-self-signed-certificate-host="localhost"/>
+```
+with:
+```
+<keystore path="keycloak.jks" relative-to="jboss.server.config.dir" keystore-password="YOURPASSWORD"/>
+```
 
-Replace the following line `<http-listener name="default" socket-binding="http" redirect-socket="https"/>` with:
+Replace
+```
+<http-listener name="default" socket-binding="http" redirect-socket="https"/>
+```
+with:
 ```
     <http-listener name="default" socket-binding="http" proxy-address-forwarding="true" redirect-socket="proxy-https" />
 ```
