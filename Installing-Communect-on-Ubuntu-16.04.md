@@ -117,8 +117,10 @@ mongoimport --db pixelhumain --collection cities cities.json --jsonArray;
 mongoimport --db pixelhumain --collection cities --file cities.json
 
 mongoimport --db pixelhumain --collection lists lists.json --jsonArray ;
+```
 
-# If you have the new version of Communect (in this case, you will have the error message "Missing Configs db.applications.key...")
+If you have the new version of Communect (in this case, you will have the error message "Missing Configs db.applications.key...") [see here](https://github.com/pixelhumain/co2/blob/development/docs/devdocs/Internationnalisation.md#process-passage-%C3%A0-linternationnalisation) and do this :
+```
 mongo
   use pixelhumain
   db.createCollection("applications")
