@@ -137,6 +137,11 @@ Save the pass phrase to avoid typing it at each connexion :
 ssh-add /Users/username/.ssh/id_rsa_server_name_web
 ```
 
+Protect your files :
+```
+chmod 400 ~/*
+```
+
 Copy the public key on the server :
 - Edit the file `~/.ssh/id_rsa_server_name_web.pub` and copy the key
 - On the server, edit `/home/web/.ssh/authorized_keys` and paste the key in a new line
