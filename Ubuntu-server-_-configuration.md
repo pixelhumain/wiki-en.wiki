@@ -32,10 +32,19 @@ upload_max_filesize = 50M
 max_file_uploads = 50
 ```
 
-### phpMyAdmin
-https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-on-ubuntu-16-04 : use the same password for phpMyAdmin as for MySQL
+## PHP 7.1
+Ubuntu 16.04 comes with php 7.0.
+```
+sudo su
+apt install -y python-software-properties
+add-repository -y ppa:ondrej/php
+apt update
+apt install php7.1
+a2dismod 7.0
+a2enmod 7.1
+```
 
-### PHP 5.6
+## PHP 5.6
 https://phpraxis.wordpress.com/2016/05/16/install-php-5-6-or-5-5-in-ubuntu-16-04-lts-xenial-xerus/
 ```
 sudo apt-add-repository -y ppa:ondrej/php
@@ -43,6 +52,9 @@ sudo apt-get -y update
 sudo apt-get -y install php5.6-mysql php5.6-cli php5.6-curl php5.6-json php5.6-sqlite3 php5.6-mcrypt php5.6-curl php5.6-mcrypt php5.6-curl php5.6-gd php5.6-xml php5.6-xmlrpc php5.6-mbstring libapache2-mod-php5.6 php5.6-zip php5.6-dev php5.6-mongo php5.6-mongodb
 sudo a2dismod php7.1 ; sudo a2enmod php5.6 ; sudo service apache2 restart ; echo 1 | sudo update-alternatives --config php
 ```
+
+## phpMyAdmin
+https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-on-ubuntu-16-04 : use the same password for phpMyAdmin as for MySQL
 
 ## Email
 https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-as-a-send-only-smtp-server-on-ubuntu-16-04
