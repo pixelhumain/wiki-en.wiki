@@ -122,7 +122,7 @@ sudo /etc/init.d/vsftpd restart
 
 ### Access to the server with authentication (SSH)
 
-On your local computer, if you don't already have, create a public (~/.ssh/id_rsa.pub) and a private key (~/.ssh/id_rsa) (give a long pass phrase), protect your private key, save the pass phrase to avoid typing it at each connexion and display your public key :
+On your local computer, if you don't already have, create a public (`~/.ssh/id_rsa.pub`) and a private key (`~/.ssh/id_rsa`) (give a long pass phrase), protect your private key, save the pass phrase to avoid typing it at each connexion and display your public key :
 ```
 ssh-keygen -t rsa
 chmod 400 ~/.ssh/id_rsa
