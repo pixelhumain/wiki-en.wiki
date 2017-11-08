@@ -159,6 +159,8 @@ update-rc.d communectdb defaults
 update-rc.d communectdb enable
 ```
 
+Alternative : create the script `communectdb.sh`, make it executable and add it in `/etc/rc.local`
+
 ## Add email service to cron
 
 `crontab -e` :
