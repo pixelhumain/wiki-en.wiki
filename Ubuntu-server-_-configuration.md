@@ -296,7 +296,7 @@ Edit the file `all.inc.php` and set the following values :
 
 On the server as root user :
 1. [Install rclone](https://rclone.org/install/)
-1. [Configure rclone for Hubic](https://rclone.org/hubic/)
+1. [Configure rclone for Hubic](https://rclone.org/hubic/) (leave blank "Hubic Client Id" and "Hubic Client Secret" and open to the URL asked at the end of the process in a second SSH terminal using elinks)
 1. `crontab -e` :
 ```
 5 5  * *  * rclone --checkers=1 sync /var/www/backups remote:default/backups
