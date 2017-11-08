@@ -118,33 +118,38 @@ Then restart the server :
 ```
 sudo /etc/init.d/vsftpd restart
 ```
-### Access to the web user with authentification
 
-On your local computer, create a public and a private key (give a long pass phrase) :
+
+### Access to the server with authentication
+
+On your local computer, if you don't already have, create a public (~/.ssh/id_rsa.pub) and a private key (~/.ssh/id_rsa) (give a long pass phrase) :
 ```
-ssh-keygen -t rsa -f ~/.ssh/id_rsa_server_name_web
+ssh-keygen -t rsa
+```
+Protect your private key :
+```
+chmod 400 ~/id_rsa
 ```
 
-Edit (or create) the file ~/.ssh/config and add this :
+> If you want to create your keys in specific files :
+```
+ssh-keygen -t rsa -f ~/.ssh/id_rsa_name_of_your_choice
+nano ~/.ssh/config
+```
 ```
 Host 83.166.144.90
-User web
-IdentityFile /Users/username/.ssh/id_rsa_server_name_web
+User web (or ubuntu)
+IdentityFile /Users/username/.ssh/id_rsa_name_of_your_choice
 ```
 
 Save the pass phrase to avoid typing it at each connexion :
 ```
-ssh-add /Users/username/.ssh/id_rsa_server_name_web
-```
-
-Protect your files :
-```
-chmod 400 ~/*
+ssh-add /Users/username/.ssh/id_rsa
 ```
 
 Copy the public key on the server :
-- Edit the file `~/.ssh/id_rsa_server_name_web.pub` and copy the key
-- On the server, edit `/home/web/.ssh/authorized_keys` and paste the key in a new line
+- Copy the key in `~/.ssh/id_rsa`
+- On the server, edit `~/.ssh/authorized_keys` and paste the key in a new line
 
 Connect by SSH or SFTP : `ssh web@83.166.144.90`
 
