@@ -620,24 +620,76 @@ service apache2 reload;
 Method 1 : download from source (may have an error because since Yii 2.0.13 the class `Object` [is replaced by](http://www.yiiframework.com/doc-2.0/yii-base-object.html) `BaseObject` and Humhub 1.2.3 uses Yii 2.0.12 - to know your version, look at protected/vendor/composer/installed.json -> "yiisoft/yii2")
 ```
 sudo su web
-cd ~/www/humhub
+cd ~/www/path-to-humhub/protected
+composer require --prefer-dist "spomky-labs/jose:~5.0.6";
+mv protected/vendor/yiisoft/yii2-authclient protected/vendor/yiisoft/yii2-authclient-original;
+composer require --prefer-dist yiisoft/yii2-authclient "~2.1.0"
+```
+
+Method 2 (if method 1 doesn't work) :
+```
+sudo su web
+cd ~/www/path-to-humhub/
 mkdir temp-dir;
 cd temp-dir;
+composer require --prefer-dist "spomky-labs/jose:~5.0.6";
 composer create-project --prefer-dist yiisoft/yii2-app-advanced yii-application
 cd yii-application
 composer require --prefer-dist yiisoft/yii2-authclient "~2.1.0"
-composer require --prefer-dist "spomky-labs/jose:~5.0.6";
 cd ../..;
 cp -r temp-dir/yii-application/vendor/spomky-labs protected/vendor;
 mv protected/vendor/yiisoft/yii2-authclient protected/vendor/yiisoft/yii2-authclient-original;
 cp -r temp-dir/yii-application/vendor/yiisoft/yii2-authclient protected/vendor/yiisoft;
 cp -r temp-dir/yii-application/vendor/yiisoft/yii2-httpclient protected/vendor/yiisoft;
 rm -rf temp-dir/
-    ???    cp protected/vendor/yiisoft/yii2-authclient-original/SessionStateStorage.php protected/vendor/yii2-authclient;
-    ???    cp protected/vendor/yiisoft/yii2-authclient-original/StateStorageInterface.php protected/vendor/yii2-authclient;
 ```
 
-Method 2 : [Download the packages here](https://marc.fun/wp-content/uploads/2017/11/humhub-openidconnect.zip) and install the same way.
+Method 3 (if method 2 doesn't work) : [Download the packages here](https://marc.fun/wp-content/uploads/2017/11/humhub-openidconnect.zip) and install the same way.
+
+Add at the end of `vendor/composer/autoload_psr4.php` :
+```
+    'Jose\\' => array($vendorDir . '/spomky-labs/jose/src'),
+    'Base64Url\\' => array($vendorDir . '/spomky-labs/base64url/src'),
+    'Assert\\' => array($vendorDir . '/beberlei/assert/lib/Assert'),
+    'AESKW\\' => array($vendorDir . '/spomky-labs/aes-key-wrap/src'),
+    'AESGCM\\' => array($vendorDir . '/spomky-labs/php-aes-gcm/src'),
+```
+
+Add after `'Codeception\\' =>` in `vendor/composer/autoload_static.php`:
+```
+        'Jose\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/spomky-labs/jose/src',
+        ),
+        'Base64Url\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/spomky-labs/base64url/src',
+        ),
+        'AESKW\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/spomky-labs/aes-key-wrap/src',
+        ),
+        'AESGCM\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/spomky-labs/php-aes-gcm/src',
+        ),
+```
+
+Add at the end of `vendor/composer/autoload_psr4.php` :
+```
+    'Jose\\' => array($vendorDir . '/spomky-labs/jose/src'),
+    'Base64Url\\' => array($vendorDir . '/spomky-labs/base64url/src'),
+    'Assert\\' => array($vendorDir . '/beberlei/assert/lib/Assert'),
+    'AESKW\\' => array($vendorDir . '/spomky-labs/aes-key-wrap/src'),
+    'AESGCM\\' => array($vendorDir . '/spomky-labs/php-aes-gcm/src'),
+```
+
+
+Need to be done ?? Try to skip this :
+```
+    cp protected/vendor/yiisoft/yii2-authclient-original/SessionStateStorage.php protected/vendor/yii2-authclient;
+    cp protected/vendor/yiisoft/yii2-authclient-original/StateStorageInterface.php protected/vendor/yii2-authclient;
+```
 
 Edit `protected/vendor/yiisoft/extensions.php` and after the `'yiisoft/yii2-authclient'` part, add :
 
