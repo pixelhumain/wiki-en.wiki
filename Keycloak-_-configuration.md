@@ -615,12 +615,16 @@ sudo su
 apt update;
 apt install php-gmp composer;
 service apache2 reload;
+```
+
+Method 1 : download from source (may have an error because since Yii 2.0.13 the class `Object` [is replaced by](http://www.yiiframework.com/doc-2.0/yii-base-object.html) `BaseObject` and Humhub 1.2.3 uses Yii 2.0.12 - to know your version, look at protected/vendor/composer/installed.json -> "yiisoft/yii2")
+```
 sudo su web
 cd ~/www/humhub
 mkdir temp-dir;
 cd temp-dir;
 composer create-project --prefer-dist yiisoft/yii2-app-advanced yii-application
-cd cd yii-application
+cd yii-application
 composer require --prefer-dist yiisoft/yii2-authclient "~2.1.0"
 composer require --prefer-dist "spomky-labs/jose:~5.0.6";
 cd ../..;
@@ -632,6 +636,8 @@ rm -rf temp-dir/
     ???    cp protected/vendor/yiisoft/yii2-authclient-original/SessionStateStorage.php protected/vendor/yii2-authclient;
     ???    cp protected/vendor/yiisoft/yii2-authclient-original/StateStorageInterface.php protected/vendor/yii2-authclient;
 ```
+
+Method 2 : [Download the packages here](https://marc.fun/wp-content/uploads/2017/11/humhub-openidconnect.zip) and install the same way.
 
 Edit `protected/vendor/yiisoft/extensions.php` and after the `'yiisoft/yii2-authclient'` part, add :
 
