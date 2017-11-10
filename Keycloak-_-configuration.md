@@ -610,17 +610,24 @@ Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io
 [Follow this documentation](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
 
 ```
-sudo apt update;
-sudo apt install php-gmp php5.6-gmp;
-sudo service apache2 reload;
+sudo su
+apt update;
+apt install php-gmp composer;
+service apache2 reload;
+sudo su web
+cd ~/www/humhub
 mkdir temp-dir;
 cd temp-dir;
+composer create-project --prefer-dist yiisoft/yii2-app-advanced yii-application
+cd cd yii-application
+composer require --prefer-dist yiisoft/yii2-authclient "~2.1.0"
 composer require --prefer-dist "spomky-labs/jose:~5.0.6";
-cd ..;
-cp -r temp-dir/vendor/spomky-labs protected/vendor;
+cd ../..;
+cp -r temp-dir/yii-application/vendor/spomky-labs protected/vendor;
 mv protected/vendor/yiisoft/yii2-authclient protected/vendor/yiisoft/yii2-authclient-original;
-cp -r temp-dir/vendor/yiisoft/yii2-authclient protected/vendor/yii2-authclient;
-cp -r temp-dir/vendor/yiisoft/yii2-httpclient protected/vendor/yii2-httpclient;
+cp -r temp-dir/yii-application/vendor/yiisoft/yii2-authclient protected/vendor/yiisoft;
+cp -r temp-dir/yii-application/vendor/yiisoft/yii2-httpclient protected/vendor/yiisoft;
+rm -rf temp-dir/
     ???    cp protected/vendor/yiisoft/yii2-authclient-original/SessionStateStorage.php protected/vendor/yii2-authclient;
     ???    cp protected/vendor/yiisoft/yii2-authclient-original/StateStorageInterface.php protected/vendor/yii2-authclient;
 ```
