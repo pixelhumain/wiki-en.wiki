@@ -607,7 +607,8 @@ Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io
 
 #### Install OpenId Connect
 
-[Follow this documentation](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
+[Source 1](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/installation.md)
+[Source 2](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
 
 ```
 sudo su
