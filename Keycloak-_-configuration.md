@@ -723,9 +723,11 @@ class Keycloak extends \yii\authclient\clients\Keycloak
 
 #### Create KeyCloak client
 
-Create a normal OpenId Connect client and change this value :
-
-Mappers -> username -> Token Claim Name : `id` (instead of `preferred_username`)
+Create a normal OpenId Connect client :
+- Root URL : `https://myhumhubwebsite.ext`
+- Valid Redirect URIs : `https://myhumhubwebsite.ext/*`
+- Access Type : `confidential`
+- Change this value : Mappers -> username -> Token Claim Name : `id` (instead of `preferred_username`)
 
 #### Add configuration
 
@@ -737,7 +739,7 @@ Edit `protected/config/common.php` and add in 'compenents' :
                     'class' => 'humhub\modules\user\authclient\Keycloak',
                     'issuerUrl' => 'https://domain.ext:8443/auth/realms/master',
                     'clientId' => 'KeycloakClientId',
-                    'clientSecret' => '*************',
+                    'clientSecret' => '*************', // In the Credential tab
                 ],
             ],
         ],
