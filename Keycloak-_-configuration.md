@@ -617,6 +617,8 @@ apt install php-gmp composer;
 service apache2 reload;
 ```
 
+> Note : since Humhub 1.2.3, Yii2 version is 2.0.12, so yii2-authclient and yii2-httpclient are already installed correctly.
+
 Method 1 : download from source (may have an error because since Yii 2.0.13 the class `Object` [is replaced by](http://www.yiiframework.com/doc-2.0/yii-base-object.html) `BaseObject` and Humhub 1.2.3 uses Yii 2.0.12 - to know your version, look at protected/vendor/composer/installed.json -> "yiisoft/yii2")
 ```
 sudo su web
@@ -645,44 +647,6 @@ rm -rf temp-dir/
 ```
 
 Method 3 (if method 2 doesn't work) : [Download the packages here](https://marc.fun/wp-content/uploads/2017/11/humhub-openidconnect.zip) and install the same way.
-
-Add at the end of `vendor/composer/autoload_psr4.php` :
-```
-    'Jose\\' => array($vendorDir . '/spomky-labs/jose/src'),
-    'Base64Url\\' => array($vendorDir . '/spomky-labs/base64url/src'),
-    'Assert\\' => array($vendorDir . '/beberlei/assert/lib/Assert'),
-    'AESKW\\' => array($vendorDir . '/spomky-labs/aes-key-wrap/src'),
-    'AESGCM\\' => array($vendorDir . '/spomky-labs/php-aes-gcm/src'),
-```
-
-Add after `'Codeception\\' =>` in `vendor/composer/autoload_static.php`:
-```
-        'Jose\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/spomky-labs/jose/src',
-        ),
-        'Base64Url\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/spomky-labs/base64url/src',
-        ),
-        'AESKW\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/spomky-labs/aes-key-wrap/src',
-        ),
-        'AESGCM\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/spomky-labs/php-aes-gcm/src',
-        ),
-```
-
-Add at the end of `vendor/composer/autoload_psr4.php` :
-```
-    'Jose\\' => array($vendorDir . '/spomky-labs/jose/src'),
-    'Base64Url\\' => array($vendorDir . '/spomky-labs/base64url/src'),
-    'Assert\\' => array($vendorDir . '/beberlei/assert/lib/Assert'),
-    'AESKW\\' => array($vendorDir . '/spomky-labs/aes-key-wrap/src'),
-    'AESGCM\\' => array($vendorDir . '/spomky-labs/php-aes-gcm/src'),
-```
 
 
 Need to be done ?? Try to skip this :
