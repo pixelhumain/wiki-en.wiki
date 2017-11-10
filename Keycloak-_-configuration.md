@@ -504,7 +504,7 @@ Add the widget in a view file (eg. `views/site/login.php`) :
 
 ```
 sudo apt update;
-sudo apt install php-gmp php5.6-gmp;
+sudo apt install libgmp-dev php-gmp;
 sudo service apache2 reload;
 composer require --prefer-dist "spomky-labs/jose:~5.0.6"
 ```
@@ -607,7 +607,8 @@ Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io
 
 #### Install OpenId Connect
 
-[Source 1](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/installation.md)
+Since Humhub 1.2.3, Yii2 version is 2.0.12, so yii2-authclient and yii2-httpclient are already installed, but not with openidconnect.
+
 [Source 2](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
 
 ```
@@ -615,17 +616,10 @@ sudo su
 apt update
 apt install libgmp-dev php-gmp composer
 service apache2 reload
-```
-
-> Note : since Humhub 1.2.3, Yii2 version is 2.0.12, so yii2-authclient and yii2-httpclient are already installed, but not with openidconnect.
-
-Method 1 : download from source (may have an error because since Yii 2.0.13 the class `Object` [is replaced by](http://www.yiiframework.com/doc-2.0/yii-base-object.html) `BaseObject` and Humhub 1.2.3 uses Yii 2.0.12 - to know your version, look at protected/vendor/composer/installed.json -> "yiisoft/yii2")
-```
 sudo su web
 cd ~/www/path-to-humhub/protected
 composer require --prefer-dist "spomky-labs/jose:~5.0.6";
 composer require --prefer-dist yiisoft/yii2-authclient "~2.1.0"
-
 ```
 
 if error with spomky-labs/jose, try :
@@ -639,6 +633,10 @@ composer require "fxp/composer-asset-plugin:1.1.2"
 composer global require "fxp/composer-asset-plugin:1.1.0"
 ```
 
+##### Other problems possible
+
+[Source 1](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/installation.md)
+
 if `protected/vendor/yiisoft/yii2-httpclient` doesn't exist :
 
 ```
@@ -646,7 +644,7 @@ mv protected/vendor/yiisoft/yii2-authclient protected/vendor/yiisoft/yii2-authcl
 composer require --prefer-dist yiisoft/yii2-authclient "~2.1.0"
 ```
 
-Method 2 (if method 1 doesn't work) :
+Method 1 :
 ```
 sudo su web
 cd ~/www/path-to-humhub/
@@ -664,7 +662,7 @@ cp -r temp-dir/yii-application/vendor/yiisoft/yii2-httpclient protected/vendor/y
 rm -rf temp-dir/
 ```
 
-Method 3 (if method 2 doesn't work) : [Download the packages here](https://marc.fun/wp-content/uploads/2017/11/humhub-openidconnect.zip) and install the same way.
+Method 2 (if method 1 doesn't work) : [Download the packages here](https://marc.fun/wp-content/uploads/2017/11/humhub-openidconnect.zip) and install the same way.
 
 
 Need to be done ?? Try to skip this :
