@@ -645,7 +645,7 @@ Edit `protected/vendor/yiisoft/extensions.php` and after the `'yiisoft/yii2-auth
   'yiisoft/yii2-httpclient' => 
   array (
     'name' => 'yiisoft/yii2-httpclient',
-    'version' => '2.0.6.0',
+    'version' => '2.1.0.0',
     'alias' => 
     array (
       '@yii/httpclient' => $vendorDir . '/yiisoft/yii2-httpclient',
@@ -653,6 +653,7 @@ Edit `protected/vendor/yiisoft/extensions.php` and after the `'yiisoft/yii2-auth
   ),
 
 ```
+and change the version of `yiisoft/yii2-authclient` to '2.1.0.0'
 
 #### Add Keycloak client
 
