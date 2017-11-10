@@ -624,6 +624,22 @@ Method 1 : download from source (may have an error because since Yii 2.0.13 the 
 sudo su web
 cd ~/www/path-to-humhub/protected
 composer require --prefer-dist "spomky-labs/jose:~5.0.6";
+```
+
+if error with spomky-labs/jose, try :
+```
+curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/bin --filename=composer
+```
+other possibilities :
+```
+composer require "fxp/composer-asset-plugin:1.1.0"
+composer require "fxp/composer-asset-plugin:1.1.2"
+composer global require "fxp/composer-asset-plugin:1.1.0"
+```
+
+if `protected/vendor/yiisoft/yii2-httpclient` doesn't exist :
+
+```
 mv protected/vendor/yiisoft/yii2-authclient protected/vendor/yiisoft/yii2-authclient-original;
 composer require --prefer-dist yiisoft/yii2-authclient "~2.1.0"
 ```
