@@ -500,7 +500,7 @@ Add the widget in a view file (eg. `views/site/login.php`) :
 
 #### Install OpenId Connect
 
-[Follow this documentation](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
+[Source](https://github.com/yiisoft/yii2-authclient/blob/master/docs/guide/open-id-connect.md)
 
 ```
 sudo apt update;
