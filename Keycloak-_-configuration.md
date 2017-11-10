@@ -612,18 +612,20 @@ Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io
 
 ```
 sudo su
-apt update;
-apt install php-gmp composer;
-service apache2 reload;
+apt update
+apt install libgmp-dev php-gmp composer
+service apache2 reload
 ```
 
-> Note : since Humhub 1.2.3, Yii2 version is 2.0.12, so yii2-authclient and yii2-httpclient are already installed correctly.
+> Note : since Humhub 1.2.3, Yii2 version is 2.0.12, so yii2-authclient and yii2-httpclient are already installed, but not with openidconnect.
 
 Method 1 : download from source (may have an error because since Yii 2.0.13 the class `Object` [is replaced by](http://www.yiiframework.com/doc-2.0/yii-base-object.html) `BaseObject` and Humhub 1.2.3 uses Yii 2.0.12 - to know your version, look at protected/vendor/composer/installed.json -> "yiisoft/yii2")
 ```
 sudo su web
 cd ~/www/path-to-humhub/protected
 composer require --prefer-dist "spomky-labs/jose:~5.0.6";
+composer require --prefer-dist yiisoft/yii2-authclient "~2.1.0"
+
 ```
 
 if error with spomky-labs/jose, try :
