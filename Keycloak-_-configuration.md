@@ -774,7 +774,7 @@ Edit `protected/config/common.php` and add in 'compenents' :
 ```
         'authClientCollection' => [
             'clients' => [
-                'yourName' => [
+                'Keycloak' => [
                     'class' => 'humhub\modules\user\authclient\Keycloak',
                     'issuerUrl' => 'https://domain.ext:8443/auth/realms/master',
                     'clientId' => 'KeycloakClientId',
@@ -783,6 +783,10 @@ Edit `protected/config/common.php` and add in 'compenents' :
             ],
         ],
 ```
+
+#### Customize Humhub
+
+Invitations : you must remove the token sent in the email by editing `protected/humhub/modules/user/modelsInvite.php` and replacing `$registrationUrl = Url::to(['/user/registration', 'token' => $this->token], true);` by `$registrationUrl = Url::to(['/'], true);` ([more details on Url::to](http://www.yiiframework.com/doc-2.0/yii-helpers-baseurl.html#to()-detail))
 
 
 
