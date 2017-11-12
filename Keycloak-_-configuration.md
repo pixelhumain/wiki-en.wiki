@@ -794,8 +794,8 @@ Add this Javascript code to your theme :
 ```
 function redirectPage () {
 	// Force SSO
-	if (window.location.pathname.substr(1,15) == "user/auth/login" || window.location.pathname.substr(1,17) == "user/registration") {
-		var url = new URL(window.location.href);
+	var url = new URL(window.location.href);
+	if (window.location.pathname.substr(1,15) == "user/auth/login" || (window.location.pathname.substr(1,17) == "user/registration" && url.searchParams.get("token").length > 1)) {
 		if (url.searchParams.get("idp") != "false")
 			window.location.href = "/user/auth/external?authclient=Keycloak";
 	}
