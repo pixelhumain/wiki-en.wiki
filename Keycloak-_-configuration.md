@@ -790,7 +790,7 @@ Edit `protected/config/common.php` and add in 'compenents' :
 
 #### Customize Humhub to force using Keycloak
 
-Add this Javascript code to your theme :
+Add this Javascript code to your theme (replace `domain.ext` and `idp.domain.ext` by your domain) :
 ```
 function redirectPage () {
 	// Force SSO
@@ -806,6 +806,7 @@ jQuery( document ).ready(function() {
 	// Force SSO
 	jQuery("#AccountTopMenu").html('<a class="btn-sxm btn btn-enter btn-ac-keycloak auth-link" href="/user/auth/external?authclient=Keycloak" title="Se connecter / s‘inscrire" data-pjax-prevent=""><i class="fa fa-sign-in" aria-hidden="true"></i>Se connecter / s‘inscrire</a>');
 	}
+	jQuery("#account-logout").attr("href", "https://idp.domain.ext:8443/auth/realms/master/protocol/openid-connect/logout?redirect_uri=https%3A%2F%2Fdomain.ext%2Fuser%2Fauth%2Flogout");
 
 	$( document ).ajaxComplete(function() {
 		redirectPage ();
