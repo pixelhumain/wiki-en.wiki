@@ -786,7 +786,14 @@ Edit `protected/config/common.php` and add in 'compenents' :
 
 #### Customize Humhub
 
-Invitations : you must remove the token sent in the email by editing `protected/humhub/modules/user/modelsInvite.php` and replacing `$registrationUrl = Url::to(['/user/registration', 'token' => $this->token], true);` by `$registrationUrl = Url::to(['/'], true);` ([more details on Url::to](http://www.yiiframework.com/doc-2.0/yii-helpers-baseurl.html#to()-detail))
+Invitations :
+- Method 1 : You must remove the token sent in the email by editing `protected/humhub/modules/user/modelsInvite.php` and replacing `$registrationUrl = Url::to(['/user/registration', 'token' => $this->token], true);` by `$registrationUrl = Url::to(['/'], true);` ([more details on Url::to](http://www.yiiframework.com/doc-2.0/yii-helpers-baseurl.html#to()-detail)). Problem : if you update Humhub, you have to make this modification again
+- Method 2 : Add this Javascript code to your theme :
+```
+	if (window.location.pathname.substr(1,15) == "user/auth/login" || window.location.pathname.substr(1,17) == "user/registration") {
+		window.location.href = "/user/auth/external?authclient=Keycloak";
+	}
+```
 
 
 
