@@ -22,8 +22,7 @@
 * [[Become an ambassador]]
 
 ### 🔧 Technical documentation
-* [[Installing Communect on Ubuntu 16.04]]
-* [[Installing Communect on a Raspberry Pi]]
+* [[Installing Communect]]
 * [[Importing data]]
 * [[Network - Create a Map]]
 * [[Create an application or item]]
