@@ -1,4 +1,4 @@
-> An instance of Communecter installed on a Raspberry Pi
+# Installing Communect on a Raspberry Pi
 
 ### Features
 - Installing CO on a debian (apache, mongoDb)
