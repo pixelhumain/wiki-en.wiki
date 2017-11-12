@@ -294,6 +294,10 @@ More info :
 
 The Reaml X.509 Certificate can be found in Realm settings -> Keys -> Certificate
 
+## Logout URL
+
+https://domain.ext:8443/auth/realms/master/protocol/openid-connect/logout?redirect_uri=encodedURL
+
 ## Create a new client
 
 ### OpenId Connect
@@ -784,17 +788,32 @@ Edit `protected/config/common.php` and add in 'compenents' :
         ],
 ```
 
-#### Customize Humhub
+#### Customize Humhub to force using Keycloak
 
-Invitations :
-- Method 1 : You must remove the token sent in the email by editing `protected/humhub/modules/user/modelsInvite.php` and replacing `$registrationUrl = Url::to(['/user/registration', 'token' => $this->token], true);` by `$registrationUrl = Url::to(['/'], true);` ([more details on Url::to](http://www.yiiframework.com/doc-2.0/yii-helpers-baseurl.html#to()-detail)). Problem : if you update Humhub, you have to make this modification again
-- Method 2 : Add this Javascript code to your theme :
+Add this Javascript code to your theme :
 ```
+function redirectPage () {
+	// Force SSO
 	if (window.location.pathname.substr(1,15) == "user/auth/login" || window.location.pathname.substr(1,17) == "user/registration") {
-		window.location.href = "/user/auth/external?authclient=Keycloak";
+		var url = new URL(window.location.href);
+		if (url.searchParams.get("idp") != "false")
+			window.location.href = "/user/auth/external?authclient=Keycloak";
 	}
-```
+}
+redirectPage ();
 
+jQuery( document ).ready(function() {
+	// Force SSO
+	jQuery("#AccountTopMenu").html('<a class="btn-sxm btn btn-enter btn-ac-keycloak auth-link" href="/user/auth/external?authclient=Keycloak" title="Se connecter / s‘inscrire" data-pjax-prevent=""><i class="fa fa-sign-in" aria-hidden="true"></i>Se connecter / s‘inscrire</a>');
+	}
+
+	$( document ).ajaxComplete(function() {
+		redirectPage ();
+	});
+});
+
+```
+To connect without Keycloak, go here : `https://domain.ext/user/auth/login?idp=false`
 
 
 ## Links to explore
