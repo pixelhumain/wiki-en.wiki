@@ -390,7 +390,9 @@ Copy values in Onelogin plugin -> Service Provider X.509 Certificate & Service P
 
 ### Wordpress OpenID Connect Login
 
-https://github.com/jumbojett/Wordpress-OpenID-Connect-Login
+https://github.com/daggerhart/openid-connect-generic
+
+Works great. For "OpenID Scope", copy/paste the example given ([more info here](https://openid.net/specs/openid-connect-basic-1_0.html#Scopes)
 
 
 ### OpenID-Connect-PHP
