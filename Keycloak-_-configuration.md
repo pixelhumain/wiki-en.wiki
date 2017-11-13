@@ -315,11 +315,6 @@ https://domain.ext:8443/auth/realms/master/protocol/openid-connect/logout?redire
     - User Info Signed Response Algorithm : unsigned
     - Request Object Signature Algorithm : any
 
-### SAML
-
-See "Wordpress SAML OneLogin plugin" (not tested with other SP).
-
-
 ### Wordpress SAML OneLogin plugin
 
 > Change "master" with your Realm name if different, and 8443 with your custom port if different
@@ -394,6 +389,7 @@ https://github.com/daggerhart/openid-connect-generic
 
 Works great. For "OpenID Scope", copy/paste the example given ([more info here](https://openid.net/specs/openid-connect-basic-1_0.html#Scopes)
 
+If doesn't work because of "cURL connection refused" see [this workaround](https://www.digitalocean.com/community/questions/wordpress-wp-cron-curl-connection-refused)
 
 ### OpenID-Connect-PHP
 
