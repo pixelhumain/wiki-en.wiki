@@ -298,6 +298,45 @@ The Reaml X.509 Certificate can be found in Realm settings -> Keys -> Certificat
 
 https://domain.ext:8443/auth/realms/master/protocol/openid-connect/logout?redirect_uri=encodedURL
 
+## Mass import users
+
+Create a json file containing, for example (password is `dkPK62wdofPEK56-_&SO`) :
+```
+{
+  "realm": "master",
+  "users" : [
+    {
+      "username" : "test1",
+      "email" : "test1@mail.ext",
+      "enabled" : true,
+      "credentials" : [ {
+        "type" : "password",
+        "hashedSaltedValue" : "IhS5rpj4PV20PURXYtQktPAYDbI5ATQdafxquCWs1mKwJtuvxhW2DQ0QGNuaQV42MXLSkrLeAyjf4UzlIxm04g==",
+        "salt" : "wue854XfHBduqKFcgm9tNQ==",
+        "hashIterations" : 100000,
+        "algorithm" : "pbkdf2-sha256"
+      } ],
+      "realmRoles" : [ "offline_access", "uma_authorization" ]
+    },
+    {
+      "username" : "test2",
+      "email" : "test2@mail.ext",
+      "enabled" : true,
+      "credentials" : [ {
+        "type" : "password",
+        "hashedSaltedValue" : "IhS5rpj4PV20PURXYtQktPAYDbI5ATQdafxquCWs1mKwJtuvxhW2DQ0QGNuaQV42MXLSkrLeAyjf4UzlIxm04g==",
+        "salt" : "wue854XfHBduqKFcgm9tNQ==",
+        "hashIterations" : 100000,
+        "algorithm" : "pbkdf2-sha256"
+      } ],
+      "realmRoles" : [ "offline_access", "uma_authorization" ]
+    }
+  ]
+}
+```
+
+And import it in the admin user interface (Manage -> Import)
+
 ## Create a new client
 
 ### OpenId Connect
