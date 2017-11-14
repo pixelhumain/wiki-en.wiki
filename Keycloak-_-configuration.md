@@ -308,6 +308,8 @@ Create a json file containing, for example (password is `dkPK62wdofPEK56-_&SO`) 
     {
       "username" : "test1",
       "email" : "test1@mail.ext",
+      "firstName" : "Toto1",
+      "lastName" : "Titi1",
       "enabled" : true,
       "credentials" : [ {
         "type" : "password",
@@ -321,6 +323,8 @@ Create a json file containing, for example (password is `dkPK62wdofPEK56-_&SO`) 
     {
       "username" : "test2",
       "email" : "test2@mail.ext",
+      "firstName" : "Toto2",
+      "lastName" : "Titi2",
       "enabled" : true,
       "credentials" : [ {
         "type" : "password",
