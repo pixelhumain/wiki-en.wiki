@@ -29,7 +29,7 @@ If you want to edit the documentation you have to register on github. It's fast 
 
 
 Your change will be posted on wiki.communecter.org after the automatic update that takes place each night.
-> For a manual update [wiki.communecter.org](https://wiki.communecter.org/) you must run the script on [this page](http://wiki.communecter.org/en/update-gitbook.php) (the load will take about ten seconds).
+> For a manual update [wiki.communecter.org](https://wiki.communecter.org/) you must run the script on [this page](https://wiki.communecter.org/en/update-gitbook.php) (the load will take about ten seconds).
 
 ## Create a page
 1. Access the [wiki via Github](https://github.com/pixelhumain/wiki/wiki/)
