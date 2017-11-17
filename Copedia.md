@@ -41,7 +41,7 @@ For all the items listed it is possible to :
 
 If an element does not have a type, it is possible to add yourself a type to this element by clicking on the button "Add a type (Wikidata)" which will allow the user to pusher himself a type directly in the Wikidata page of the element among these 4 big types : 
 - Person
-- Liocation
+- Location
 - Organization 
 - Event
 
