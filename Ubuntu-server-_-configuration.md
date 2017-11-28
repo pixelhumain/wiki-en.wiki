@@ -30,6 +30,7 @@ Add to the end of the file : `ServerName 83.166.144.90`
 post_max_size = 50M
 upload_max_filesize = 50M
 max_file_uploads = 50
+date.timezone = Europe/Paris
 ```
 
 ## PHP 7.1
