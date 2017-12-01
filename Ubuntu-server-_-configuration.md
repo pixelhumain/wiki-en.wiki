@@ -3,7 +3,17 @@
 [Return to the list of tool configurations](https://github.com/pixelhumain/wiki-en/wiki/Configuring-tools-for-internal-use)
 
 ## Mount the 2nd hard drive in /var/www
+
+```
+sudo mkfs.xfs -f /dev/vdb
+sudo mkdir /var/www
+sudo mount /dev/vdb /var/www
+sudo apt install bindfs
+sudo blkid
 sudo nano /etc/fstab
+```
+Remplacer l'UUID par celui donné par blkid pour /dev/sdb
+
 ```
 LABEL=cloudimg-rootfs   /        ext4   defaults        0 0
 # /home was on /dev/sda8 during installation
