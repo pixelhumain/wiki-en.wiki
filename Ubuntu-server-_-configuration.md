@@ -46,7 +46,7 @@ Ubuntu 16.04 comes with php 7.0.
 ```
 sudo su
 apt install -y python-software-properties
-add-repository -y ppa:ondrej/php
+add-apt-repository ppa:ondrej/php
 apt update
 apt install php7.1
 a2dismod 7.0
