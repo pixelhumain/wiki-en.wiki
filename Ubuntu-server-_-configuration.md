@@ -36,36 +36,34 @@ sudo ufw status
 ```
 
 ## LAMP
-https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04
+[Follow this documentation except the PHP paragraph](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04)
 
-```
-sudo apt-get install php-bcmath php-bz2 php-ctype php-curl php-date php-dom php-enchant php-exif php-fileinfo php-ftp php-gd php-gettext php-iconv php-imagick php-imap php-mongodb php-dev php-intl php-json php-mbstring php-mcrypt php-memcache php-memcached php-mysql php-mysqli php-mysqlnd php-pgsql php-posix php-redis php-sockets php-sqlite3 php-tokenizer php-wddx php-xml php-xmlreader php-xmlrpc php-xmlwriter php-xsl php-zip php-ldap php-apcu git curl zip unzip imagemagick
-sudo nano /etc/apache2/apache2.conf
-```
+Install PHP7.1 (instead of 7.0 in Ubuntu 16.04)
 
-Add to the end of the file : `ServerName 83.166.144.90`
-
-`nano /etc/php/x.x/apache2/php.ini` :
-```
-post_max_size = 50M
-upload_max_filesize = 50M
-max_file_uploads = 50
-date.timezone = Europe/Paris
-```
-
-## PHP 7.1
-Ubuntu 16.04 comes with php 7.0.
 ```
 sudo su
 apt install -y python-software-properties
 add-apt-repository ppa:ondrej/php
 apt update
-apt install php7.1
-a2dismod 7.0
+sudo apt-get install php7.1 libapache2-mod-php php7.1-mcrypt php7.1-mysql php7.1-bcmath php7.1-bz2 php7.1-ctype php7.1-curl php-date php7.1-dom php7.1-enchant php7.1-exif php7.1-fileinfo php7.1-ftp php7.1-gd php7.1-gettext php7.1-iconv php7.1-imagick php7.1-imap php7.1-mongodb php7.1-dev php7.1-intl php7.1-json php7.1-mbstring php7.1-mcrypt php7.1-memcache php7.1-memcached php7.1-mysql php7.1-mysqli php7.1-mysqlnd php7.1-pgsql php7.1-posix php7.1-redis php7.1-sockets php7.1-sqlite3 php7.1-tokenizer php7.1-wddx php7.1-xml php7.1-xmlreader php7.1-xmlrpc php7.1-xmlwriter php7.1-xsl php7.1-zip php7.1-ldap php7.1-apcu git curl zip unzip imagemagick
 a2enmod 7.1
 ```
 
-## PHP 5.6
+`nano /etc/php/7.1/apache2/php.ini` :
+```
+post_max_size = 20M
+upload_max_filesize = 20M
+max_file_uploads = 50
+date.timezone = Europe/Paris
+```
+
+`sudo nano /etc/apache2/apache2.conf` :
+Add to the end of the file : `ServerName 83.166.150.46`
+```
+service apache2 reload
+```
+
+## PHP 5.6 (for Communect)
 https://phpraxis.wordpress.com/2016/05/16/install-php-5-6-or-5-5-in-ubuntu-16-04-lts-xenial-xerus/
 ```
 sudo apt-add-repository -y ppa:ondrej/php
