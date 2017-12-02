@@ -2,6 +2,13 @@
 
 [Return to the list of tool configurations](https://github.com/pixelhumain/wiki-en/wiki/Configuring-tools-for-internal-use)
 
+## Define a password for ubuntu user for recovery with VNC
+
+```
+sudo su
+passwd ubuntu
+```
+
 ## Mount the 2nd hard drive in /var/www
 
 ```
