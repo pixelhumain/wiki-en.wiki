@@ -79,22 +79,32 @@ https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmy
 https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-as-a-send-only-smtp-server-on-ubuntu-16-04
 
 ## FTP
-http://blog.netgusto.com/solving-web-file-permissions-problem-once-and-for-all/
+
+[source](http://blog.netgusto.com/solving-web-file-permissions-problem-once-and-for-all/)
 ```
 sudo su
 adduser web
-apt install bindfs
+apt-get -y install bindfs
 mkdir -p /home/web/www
 chown web:web /home/web/www
 chmod 755 /home/web/www
 nano /etc/fstab
-	bindfs#/var/www /home/web/www fuse force-user=web,force-group=web,create-for-user=www-data,create-for-group=www-data,create-with-perms=0755,chgrp-ignore,chown-ignore,chmod-ignore 0 0
+```
+add
+```
+bindfs#/var/www /home/web/www fuse force-user=web,force-group=web,create-for-user=www-data,create-for-group=www-
+```
+```
+data,create-with-perms=0755,chgrp-ignore,chown-ignore,chmod-ignore 0 0
 mount /home/web/www
 nano /etc/rc.local
+```
+Add this line just before `exit 0`
+```
 	mount /home/web/www &
 ```
 
-https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04
+[source](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04)
 ```
 sudo su
 apt-get update
