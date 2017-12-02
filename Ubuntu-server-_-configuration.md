@@ -2,7 +2,9 @@
 
 [Return to the list of tool configurations](https://github.com/pixelhumain/wiki-en/wiki/Configuring-tools-for-internal-use)
 
-## Define a password for ubuntu user for recovery with VNC
+## Define a password for root user
+
+ubuntu is the root user. The password can be useful in case SSH doesn't work any more, for recovery with VNC.
 
 ```
 sudo su
