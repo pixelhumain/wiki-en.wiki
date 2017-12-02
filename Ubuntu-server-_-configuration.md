@@ -17,7 +17,6 @@ passwd ubuntu
 sudo mkfs.xfs -f /dev/vdb
 sudo mkdir /var/www
 sudo mount /dev/vdb /var/www
-sudo apt install bindfs
 sudo blkid
 sudo nano /etc/fstab
 ```
@@ -29,8 +28,12 @@ UUID=4a4004ff-9191-432c-8693-75dbf533f061    /var/www           xfs    defaults 
 ```
 
 ## Firewall
-in the end of https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04
 
+```
+sudo ufw allow OpenSSH
+sudo ufw enable
+sudo ufw status
+```
 
 ## LAMP
 https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04
@@ -82,7 +85,7 @@ http://blog.netgusto.com/solving-web-file-permissions-problem-once-and-for-all/
 ```
 sudo su
 adduser web
-apt-get -y install bindfs
+apt install bindfs
 mkdir -p /home/web/www
 chown web:web /home/web/www
 chmod 755 /home/web/www
