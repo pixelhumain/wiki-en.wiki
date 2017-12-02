@@ -297,6 +297,7 @@ and add :
 
 ```
 su web
+mkdir /home/web/www/backups
 cd /home/web/www/backups
 git clone https://gitlab.com/funkycram/files-and-sql-backup.git
 cd files-and-sql-backup/configs
