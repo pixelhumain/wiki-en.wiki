@@ -156,8 +156,11 @@ IdentityFile /Users/username/.ssh/id_rsa_name_of_your_choice
 
 ## DNS
 
+https://wiki.gandi.net/fr/dns/zone/a-record
+
+and then
+
 https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-ubuntu-16-04
-+ configure the DNS on Gandi in « Zone file » -> « Edit the zone »
 
 ## SSL for HTTPS with Letsencrypt
 
