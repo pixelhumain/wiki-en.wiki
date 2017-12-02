@@ -110,20 +110,23 @@ uncomment `write_enable=YES`and add :
 `pasv_max_port=50000`
 
 ```
-sudo /etc/init.d/vsftpd restart
-sudo openssl req -new -x509 -days 365 -nodes -out /etc/ssl/private/vsftpd.cert.pem -keyout /etc/ssl/private/vsftpd.key.pem
+/etc/init.d/vsftpd restart
+openssl req -new -x509 -days 365 -nodes -out /etc/ssl/private/vsftpd.cert.pem -keyout /etc/ssl/private/vsftpd.key.pem
 ```
 _put FR only_ (translated from French: _mettre FR uniquement_), the rest enable directly
+
 ```
-sudo chown root:root /etc/ssl/private/vsftpd.pem*
-sudo nano /etc/vsftpd.conf
+chown root:root /etc/ssl/private/vsftpd.*
+nano /etc/vsftpd.conf
 ```
-and put :
+Change :
 ```
 	rsa_cert_file=/etc/ssl/private/vsftpd.cert.pem
 	rsa_private_key_file=/etc/ssl/private/vsftpd.key.pem
 	ssl_enable=YES
-		et rajouter :
+```
+Add :
+```
 	allow_anon_ssl=NO
 	force_local_data_ssl=YES
 	force_local_logins_ssl=YES
@@ -133,9 +136,10 @@ and put :
 	require_ssl_reuse=NO
 	ssl_ciphers=HIGH
 ```
+
 Then restart the server :
 ```
-sudo /etc/init.d/vsftpd restart
+/etc/init.d/vsftpd restart
 ```
 
 
