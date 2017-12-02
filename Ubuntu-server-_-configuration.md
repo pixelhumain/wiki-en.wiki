@@ -142,8 +142,10 @@ Then restart the server :
 /etc/init.d/vsftpd restart
 ```
 
+IMPORTANT :
+Now, to write in /var/www as www-data user, you must use the web user and access /var/www threw /home/web/www
 
-### Access to the server with authentication (SSH)
+## Access to the server with authentication (SSH)
 
 On your local computer, if you don't already have, create a public (`~/.ssh/id_rsa.pub`) and a private key (`~/.ssh/id_rsa`) (give a long pass phrase), protect your private key, save the pass phrase to avoid typing it at each connexion and display your public key :
 ```
