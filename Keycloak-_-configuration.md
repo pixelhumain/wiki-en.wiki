@@ -219,7 +219,7 @@ Create the file `/{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql/ma
 
 Create the database `idp-keycloak` with `utf8_general_ci`, create user `idp-keycloak` and give him the rights of this this base.
 
-Caution ! Avoid spcial characters in the MySQL password like the `&` char.
+Caution ! Avoid special characters in the MySQL password like the `&` char.
 
 Edit the file `standalone/configuration/standalone.xml`, replace what is between  `<subsystem xmlns="urn:jboss:domain:datasources:x.x">` and `</subsystem>` with (replace MYSQL-USER-PASSWORD) :
 ```
