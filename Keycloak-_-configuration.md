@@ -286,18 +286,15 @@ https://keycloak.gitbooks.io/documentation/getting_started/topics/secure-jboss-a
 
 ## Realm configuration
 
-TBD
+Configure :
+- Realm settings :
+  - Login : all "on" except "email as username" and require SSL -> all requests
+  - Email
+  - Theme : enable internationalization and select "fr" only
+  - Tokens : SSO session max : 365 days / Offline Session Idle : 400 days
+- Authentification :
+  - Passowrd Policy : Digits 1 / Minimum Length : 8 / Not Username / Uppercase Characters : 1
 
-More info :
-- https://www.infoq.com/fr/articles/introduction-openid-connect
-- http://www.keycloak.org/docs-api/3.2/rest-api/
-- https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration
-
-The Reaml X.509 Certificate can be found in Realm settings -> Keys -> Certificate
-
-## Logout URL
-
-https://domain.ext:8443/auth/realms/master/protocol/openid-connect/logout?redirect_uri=encodedURL
 
 ## Mass import users
 
@@ -343,6 +340,17 @@ Create a json file containing, for example (password is `dkPK62wdofPEK56-_&SO`) 
 And import it in the admin user interface (Manage -> Import)
 
 ## Create a new client
+
+Infos : https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration
+
+More info :
+- https://www.infoq.com/fr/articles/introduction-openid-connect
+- http://www.keycloak.org/docs-api/3.2/rest-api/
+
+The Reaml X.509 Certificate can be found in Realm settings -> Keys -> Certificate
+
+Logout URL : https://domain.ext:8443/auth/realms/master/protocol/openid-connect/logout?redirect_uri=encodedURL
+
 
 ### OpenId Connect
 
