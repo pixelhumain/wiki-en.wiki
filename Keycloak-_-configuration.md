@@ -217,18 +217,22 @@ Create the file `/{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql/ma
 </module>
 ```
 
-Edit the file `standalone/configuration/standalone.xml`, replace what is between  `<subsystem xmlns="urn:jboss:domain:datasources:x.x">` and `</subsystem>` with  :
+Create the database `idp-keycloak` with `utf8_general_ci`, create user `idp-keycloak` and give him the rights of this this base.
+
+Caution ! Avoid spcial characters in the MySQL password like the `&` char.
+
+Edit the file `standalone/configuration/standalone.xml`, replace what is between  `<subsystem xmlns="urn:jboss:domain:datasources:x.x">` and `</subsystem>` with (replace MYSQL-USER-PASSWORD) :
 ```
             <datasources>
                 <datasource jndi-name="java:jboss/datasources/KeycloakDS" pool-name="KeycloakDS" enabled="true" use-java-context="true">
-                   <connection-url>jdbc:mysql://localhost/keycloak?useSSL=false</connection-url>
+                   <connection-url>/idp-keycloak?useSSL=false</connection-url>
                    <driver>mysql</driver>
                    <pool>
                        <max-pool-size>20</max-pool-size>
                    </pool>
                    <security>
-                       <user-name>keycloak</user-name>
-                       <password>{MOT-DE-PASSE-UTILISATEUR-MYSQL}</password>
+                       <user-name>idp-keycloak</user-name>
+                       <password>MYSQL-USER-PASSWORD</password>
                    </security>
                 </datasource>
                 <datasource jndi-name="java:jboss/datasources/ExampleDS" pool-name="ExampleDS" enabled="true" use-java-context="true">
@@ -249,8 +253,6 @@ Edit the file `standalone/configuration/standalone.xml`, replace what is between
                 </drivers>
             </datasources>
 ```
-
-Create the database `keycloak` with `utf8_general_ci`, create user `keycloak` and give him the rights of this this base.
 
 Then, before restarting the server, add again a new admin user  (because he was registered in the old database) :
 ```
