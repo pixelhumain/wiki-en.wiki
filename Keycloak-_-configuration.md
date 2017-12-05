@@ -217,7 +217,7 @@ Create the file `/{DOSSIER-KEYCLOAK}/modules/system/layers/keycloak/org/mysql/ma
 </module>
 ```
 
-Create the database `idp-keycloak` with `utf8_general_ci`, create user `idp-keycloak` and give him the rights of this this base.
+Create the database `idp_keycloak` (don't use `-` char) with `utf8_general_ci`, create user `idp-keycloak` and give him the rights of this this base.
 
 Caution ! Avoid special characters in the MySQL password like the `&` char.
 
@@ -225,13 +225,13 @@ Edit the file `standalone/configuration/standalone.xml`, replace what is between
 ```
             <datasources>
                 <datasource jndi-name="java:jboss/datasources/KeycloakDS" pool-name="KeycloakDS" enabled="true" use-java-context="true">
-                   <connection-url>/idp-keycloak?useSSL=false</connection-url>
+                   <connection-url>/idp_keycloak?useSSL=false</connection-url>
                    <driver>mysql</driver>
                    <pool>
                        <max-pool-size>20</max-pool-size>
                    </pool>
                    <security>
-                       <user-name>idp-keycloak</user-name>
+                       <user-name>idp_keycloak</user-name>
                        <password>MYSQL-USER-PASSWORD</password>
                    </security>
                 </datasource>
