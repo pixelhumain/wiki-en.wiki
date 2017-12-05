@@ -120,7 +120,6 @@ chown :ssl-cert /etc/ssl/private/$SITE.privkey.pem
 chmod 640 /etc/ssl/private/$SITE.privkey.pem
 
 # Add certificate to Wildfly for Keycloak
-cd /etc/letsencrypt/live/$SITE
 rm cert_and_key.pkcs12
 rm keycloak.jks
 # Merge the public keys, intermediate and private in a file pkcs12
@@ -176,12 +175,12 @@ with:
     <http-listener name="default" socket-binding="http" proxy-address-forwarding="true" redirect-socket="proxy-https" />
 ```
 
-Add the foloowing line inside `<socket-binding-group name="standard-sockets" default-interface="public" port-offset="${jboss.socket.binding.port-offset:0}"> ... </socket-binding-group>` :
+Add the following line inside `<socket-binding-group name="standard-sockets" default-interface="public" port-offset="${jboss.socket.binding.port-offset:0}"> ... </socket-binding-group>` :
 ```
     <socket-binding name="proxy-https" port="443"/>
 ```
 
-If needed : http://www.keycloak.org/docs/latest/server_installation/topics/network/https.html
+If needed : http://www.keycloak.org/docs/latest/server_installation/index.html#_network
 
 6- Open port 8443 in the firewall and start the server
 ```
