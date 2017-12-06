@@ -288,7 +288,7 @@ https://keycloak.gitbooks.io/documentation/getting_started/topics/secure-jboss-a
 
 Configure :
 - Realm settings :
-  - Login : all "on" except "email as username" and require SSL -> all requests
+  - Login : all "on" except "email as username" or "Edit username" ; require SSL -> all requests
   - Email
   - Theme : enable internationalization and select "fr" only
   - Tokens : SSO session max : 365 days / Offline Session Idle : 400 days
