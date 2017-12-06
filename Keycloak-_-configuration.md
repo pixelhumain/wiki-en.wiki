@@ -446,6 +446,9 @@ Copy values in Onelogin plugin -> Service Provider X.509 Certificate & Service P
 4- Go to "Settings" -> "Permalinks" and save again the configuration (even if no changes)
 5- Add the button : `[openid_connect_generic_login_button]`
 
+If validating the account by mail Wordpress shows `ERROR : Missing state.` :
+Open `openid-connect-generic-client.php` and remove all the if after `// check the client request state `
+
 If doesn't work because of "cURL connection refused" see [this workaround](https://www.digitalocean.com/community/questions/wordpress-wp-cron-curl-connection-refused)
 
 ### OpenID-Connect-PHP
