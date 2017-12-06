@@ -437,9 +437,14 @@ Copy values in Onelogin plugin -> Service Provider X.509 Certificate & Service P
 
 ### Wordpress OpenID Connect Login
 
-https://github.com/daggerhart/openid-connect-generic
-
-Works great. For "OpenID Scope", copy/paste the example given ([more info here](https://openid.net/specs/openid-connect-basic-1_0.html#Scopes)
+1- Create an OpenId Connect client
+2- [Install OpenId Connect Generic plugin](https://github.com/daggerhart/openid-connect-generic)
+3- Configure :
+  - copy/paste the examples (For "OpenID Scope" ([more info here](https://openid.net/specs/openid-connect-basic-1_0.html#Scopes))
+  - for the URLs : https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration (Login Endpoint URL = .../auth)
+  - check "Identify with User Name, "Link Existing Users", "Redirect Back to Origin Page" and "Alternate Redirect URI"
+4- Go to "Settings" -> "Permalinks" and save again the configuration (even if no changes)
+5- Add the button : `[openid_connect_generic_login_button]`
 
 If doesn't work because of "cURL connection refused" see [this workaround](https://www.digitalocean.com/community/questions/wordpress-wp-cron-curl-connection-refused)
 
