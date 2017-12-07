@@ -443,6 +443,7 @@ Copy values in Onelogin plugin -> Service Provider X.509 Certificate & Service P
   - copy/paste the examples (For "OpenID Scope" ([more info here](https://openid.net/specs/openid-connect-basic-1_0.html#Scopes))
   - for the URLs : https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration (Login Endpoint URL = .../auth)
   - check "Identify with User Name, "Link Existing Users", "Redirect Back to Origin Page" and "Alternate Redirect URI"
+  - for "Identity Key" and "Nickname Key" : if you connect with a username, use `preferred_username` otherwise use Keyclok id : `sub`
 4. Go to "Settings" -> "Permalinks" and save again the configuration (even if no changes)
 5. Add the button : `[openid_connect_generic_login_button]`
 
