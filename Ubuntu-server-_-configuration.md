@@ -35,6 +35,122 @@ sudo ufw enable
 sudo ufw status
 ```
 
+## OSSEC
+
+Newest version : https://github.com/ossec/ossec-hids/ (Server/Agent Unix)
+```
+sudo su
+apt install build-essential inotify-tools sendmail
+```
+if stops at ``
+```
+pidof apt
+kill xxxx
+cd /etc/mail/tls
+sudo openssl dsaparam -out sendmail-common.prm 2048
+sudo chown root:smmsp sendmail-common.prm
+sudo chmod 0640 sendmail-common.prm
+sudo dpkg --configure -a
+```
+
+```
+wget https://github.com/ossec/ossec-hids/archive/2.9.0.tar.gz
+tar xzvf 2.9.0.tar.gz
+cd ossec-hids-2.9.0
+./install.sh
+```
+choose `local` (not server)
+enter email
+choose default for all others options
+
+
+`nano /var/ossec/etc/ossec.conf`
+add :
+```
+    <white_list>cramf.mooo.com</white_list>
+```
+
+Newest version : https://github.com/ossec/ossec-wui/releases
+```
+su web
+cd /home/web/www
+wget https://github.com/ossec/ossec-wui/archive/0.9.tar.gz
+tar xzvf 0.9.tar.gz
+rm 0.9.tar.gz
+mv ossec-wui* ossec
+cd ossec
+sudo su
+./setup.sh
+```
+choose www-data
+```
+/etc/init.d/apache2 restart
+/etc/init.d/ossec start
+```
+
+`http://serverIp/ossec`
+
+[More details here](https://komunity.komand.com/learn/article/security-monitoring/how-to-install-and-configure-ossec-on-ubuntu-linux/)
+
+## Fail2ban
+
+```
+sudo su
+apt install fail2ban
+nano /etc/fail2ban/jail.conf
+```
+```
+ignoreip = 127.0.0.1/8 cramf.mooo.com
+bantime  = 900
+maxretry = 3
+
+[ssh]
+
+enabled = true
+port    = ssh,sftp
+filter  = sshd
+logpath  = /var/log/auth.log
+maxretry = 3
+
+[apache]
+enabled = true
+
+[apache-w00tw00t]
+enabled = true
+filter = apache-w00tw00t
+action = iptables[name=Apache-w00tw00t,port=80,protocol=tcp]
+logpath = /var/log/apache2/access*.log
+maxretry = 1
+
+[apache-noscript]
+enabled  = true  
+
+[apache-overflows]
+enabled  = true 
+
+[apache-badbots]
+enabled  = true
+```
+
+
+```
+nano /etc/fail2ban/filter.d/apache-w00tw00t.conf
+```
+
+```
+[Definition]
+
+failregex = ^<HOST> -.*"GET \/w00tw00t\.at\.ISC\.SANS\.DFind\:\).*".*
+
+ignoreregex =
+```
+
+```
+fail2ban-client reload
+fail2ban-client status
+```
+
+
 ## LAMP
 [Follow this documentation except the PHP paragraph](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04)
 
