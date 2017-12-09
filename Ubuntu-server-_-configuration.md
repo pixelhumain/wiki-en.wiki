@@ -112,9 +112,6 @@ filter  = sshd
 logpath  = /var/log/auth.log
 maxretry = 3
 
-[apache]
-enabled = true
-
 [apache-w00tw00t]
 enabled = true
 filter = apache-w00tw00t
