@@ -27,7 +27,11 @@ LABEL=cloudimg-rootfs   /        ext4   defaults        0 0
 UUID=4a4004ff-9191-432c-8693-75dbf533f061    /var/www           xfs    defaults        0       2
 ```
 
-## Firewall
+# Security and monitoring
+
+## Security
+
+### Firewall
 
 ```
 sudo ufw allow OpenSSH
@@ -35,7 +39,7 @@ sudo ufw enable
 sudo ufw status
 ```
 
-## OSSEC
+### OSSEC
 
 Newest version : https://github.com/ossec/ossec-hids/ (Server/Agent Unix)
 ```
@@ -92,7 +96,7 @@ choose www-data
 
 [More details here](https://komunity.komand.com/learn/article/security-monitoring/how-to-install-and-configure-ossec-on-ubuntu-linux/)
 
-## Fail2ban
+### Fail2ban
 
 ```
 sudo su
@@ -146,6 +150,124 @@ ignoreregex =
 fail2ban-client reload
 fail2ban-client status
 ```
+
+## Monitoring
+
+```
+apt install apache2 libcgi-fast-perl libapache2-mod-fcgid
+a2enmod fcgid
+```
+
+### Munim
+
+```
+apt -y install munin munin-node munin-plugins-extra
+nano /etc/munin/munin.conf
+```
+
+Uncomment :
+```
+dbdir /var/lib/munin
+htmldir /var/cache/munin/www
+logdir /var/log/munin
+rundir /var/run/munin
+contact.someuser.command mail -s "Munin notification"
+```
+And replace email address
+
+
+```
+nano /etc/munin/apache.conf
+```
+
+Replace :
+```
+        Order allow,deny
+        Allow from localhost 127.0.0.0/8 ::1
+        Allow from all
+        Options None
+```
+
+By :
+```
+        Require all granted
+        Options FollowSymLinks SymLinksIfOwnerMatch
+```
+
+```
+
+cd /etc/munin/plugins
+sudo ln -s /usr/share/munin/plugins/mysql_
+sudo ln -s /usr/share/munin/plugins/mysql_bytes
+sudo ln -s /usr/share/munin/plugins/mysql_queries
+sudo ln -s /usr/share/munin/plugins/mysql_slowqueries
+sudo ln -s /usr/share/munin/plugins/mysql_threads
+service munin-node restart
+service apache2 reload
+```
+
+Go to http://IPAdress/munin
+
+### Monit
+
+```
+sudo su
+apt install monit
+systemctl enable monit
+nano /etc/monit/monitrc
+```
+
+```
+set daemon 120
+set mailserver localhost
+set alert name@domain.ext only on { timeout, icmp }
+set httpd port 2812 and
+allow admin:monit # require user 'admin' with password 'monit'
+```
+
+```
+systemctl restart monit
+ufw allow 2812
+```
+
+Got to http://IpAdress:2812
+
+user 'admin' / password 'monit'
+
+#### Monit-Graph
+
+```
+su web
+cd /home/web/www
+wget https://github.com/danschultzer/monit-graph/zipball/master
+mv master master.zip
+unzip master.zip
+rm master.zip
+mv danschultzer-monit-graph-a600072/ monit-graph
+cd monit-graph
+composer install
+cd config
+cp servers.template.ini servers.ini
+cp config.default.php config.php
+cd ..
+nano composer.json 
+```
+Change port in `"server": "php -S 0.0.0.0:8082`
+```
+sudo su
+ufw allow 8082
+crontab -e
+```
+```
+* * * * * cd /var/www/monit-graph && php src/scripts/cron.php >> /var/log/monit-graph.log
+```
+```
+su web
+cd /home/web/www/monit-graph
+composer server &
+```
+
+Go to http://IpAdress:8082
 
 
 ## LAMP
