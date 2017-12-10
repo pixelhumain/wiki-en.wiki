@@ -33,6 +33,7 @@ UUID=4a4004ff-9191-432c-8693-75dbf533f061    /var/www           xfs    defaults 
 
 ```
 sudo ufw allow OpenSSH
+sudo ufw deny 21
 sudo ufw enable
 sudo ufw status
 ```
@@ -372,83 +373,6 @@ https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmy
 ## Email
 https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-as-a-send-only-smtp-server-on-ubuntu-16-04
 
-## FTP
-
-[source](http://blog.netgusto.com/solving-web-file-permissions-problem-once-and-for-all/)
-```
-sudo su
-adduser web
-apt-get -y install bindfs
-mkdir -p /home/web/www
-chown web:web /home/web/www
-chmod 755 /home/web/www
-nano /etc/fstab
-```
-add
-```
-bindfs#/var/www /home/web/www fuse force-user=web,force-group=web,create-for-user=www-data,create-for-group=www-
-```
-```
-data,create-with-perms=0755,chgrp-ignore,chown-ignore,chmod-ignore 0 0
-mount /home/web/www
-nano /etc/rc.local
-```
-Add this line just before `exit 0`
-```
-	mount /home/web/www &
-```
-
-[source](https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-ubuntu-16-04)
-```
-sudo su
-apt-get update
-apt-get install vsftpd
-ufw allow 20/tcp
-ufw allow 21/tcp
-ufw allow 990/tcp
-ufw allow 40000:50000/tcp
-nano /etc/vsftpd.conf
-```
-uncomment `write_enable=YES`and add :
-`pasv_min_port=40000`
-`pasv_max_port=50000`
-
-```
-/etc/init.d/vsftpd restart
-openssl req -new -x509 -days 365 -nodes -out /etc/ssl/private/vsftpd.cert.pem -keyout /etc/ssl/private/vsftpd.key.pem
-```
-_put FR only_ (translated from French: _mettre FR uniquement_), the rest enable directly
-
-```
-chown root:root /etc/ssl/private/vsftpd.*
-nano /etc/vsftpd.conf
-```
-Change :
-```
-	rsa_cert_file=/etc/ssl/private/vsftpd.cert.pem
-	rsa_private_key_file=/etc/ssl/private/vsftpd.key.pem
-	ssl_enable=YES
-```
-Add :
-```
-	allow_anon_ssl=NO
-	force_local_data_ssl=YES
-	force_local_logins_ssl=YES
-	ssl_tlsv1=YES
-	ssl_sslv2=NO
-	ssl_sslv3=NO
-	require_ssl_reuse=NO
-	ssl_ciphers=HIGH
-```
-
-Then restart the server :
-```
-/etc/init.d/vsftpd restart
-```
-
-IMPORTANT :
-Now, to write in /var/www as www-data user, you must use the web user and access /var/www threw /home/web/www
-
 ## Access to the server with authentication (SSH)
 
 On your local computer, if you don't already have, create a public (`~/.ssh/id_rsa.pub`) and a private key (`~/.ssh/id_rsa`) (give a long pass phrase), protect your private key, save the pass phrase to avoid typing it at each connexion and display your public key :
@@ -474,6 +398,37 @@ User web (or ubuntu)
 IdentityFile /Users/username/.ssh/id_rsa_name_of_your_choice
 ```
 
+
+## SFTP
+
+[source](http://blog.netgusto.com/solving-web-file-permissions-problem-once-and-for-all/)
+```
+sudo su
+adduser web
+apt-get -y install bindfs
+mkdir -p /home/web/www
+chown web:web /home/web/www
+chmod 755 /home/web/www
+nano /etc/fstab
+```
+add
+```
+bindfs#/var/www /home/web/www fuse force-user=web,force-group=web,create-for-user=www-data,create-for-group=www-
+```
+```
+data,create-with-perms=0755,chgrp-ignore,chown-ignore,chmod-ignore 0 0
+mount /home/web/www
+nano /etc/rc.local
+```
+Add this line just before `exit 0`
+```
+	mount /home/web/www &
+```
+
+IMPORTANT :
+Now, to write in /var/www as www-data user, you must use the web user and access /var/www threw /home/web/www
+
+
 ## DNS
 
 https://wiki.gandi.net/fr/dns/zone/a-record
@@ -481,6 +436,7 @@ https://wiki.gandi.net/fr/dns/zone/a-record
 and then
 
 https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-ubuntu-16-04
+
 
 ## SSL for HTTPS with Letsencrypt
 
