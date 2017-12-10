@@ -27,8 +27,6 @@ LABEL=cloudimg-rootfs   /        ext4   defaults        0 0
 UUID=4a4004ff-9191-432c-8693-75dbf533f061    /var/www           xfs    defaults        0       2
 ```
 
-# Security and monitoring
-
 ## Security
 
 ### Firewall
@@ -158,7 +156,7 @@ apt install apache2 libcgi-fast-perl libapache2-mod-fcgid
 a2enmod fcgid
 ```
 
-### Munim
+### Munin
 
 ```
 apt -y install munin munin-node munin-plugins-extra
@@ -207,6 +205,102 @@ service apache2 reload
 ```
 
 Go to http://IPAdress/munin
+If it doesn't work, create a Vhost in /etc/apache2/sites-available :
+```
+<VirtualHost *:80>
+# Enable this for template generation
+	ServerName munin.domain.ext
+
+	ServerAdmin name@domain.ext
+	DocumentRoot /var/cache/munin/www
+
+
+# Enable this for cgi-based templates
+#Alias /munin-cgi/static /var/cache/munin/www/static
+#ScriptAlias /munin-cgi /usr/lib/munin/cgi/munin-cgi-html
+#<Location /munin-cgi>
+#	Order allow,deny
+#	Allow from localhost 127.0.0.0/8 ::1
+#	AuthUserFile /etc/munin/munin-htpasswd
+#	AuthName "Munin"
+#	AuthType Basic
+#	require valid-user
+#</Location>
+
+<Directory /var/cache/munin/www>
+     Require all granted
+     Options FollowSymLinks SymLinksIfOwnerMatch
+	# This file can be used as a .htaccess file, or a part of your apache
+	# config file.
+	#
+	# For the .htaccess file option to work the munin www directory
+	# (/var/cache/munin/www) must have "AllowOverride all" or something 
+	# close to that set.
+	#
+
+	# AuthUserFile /etc/munin/munin-htpasswd
+	# AuthName "Munin"
+	# AuthType Basic
+	# require valid-user
+
+	# This next part requires mod_expires to be enabled.
+	#
+	
+	# Set the default expiration time for files to 5 minutes 10 seconds from
+	# their creation (modification) time.  There are probably new files by
+	# that time. 
+	#
+
+    <IfModule mod_expires.c>
+        ExpiresActive On
+    	ExpiresDefault M310
+    </IfModule>
+
+</Directory> 
+
+# Enables fastcgi for munin-cgi-html if present
+#<Location /munin-cgi>
+#    <IfModule mod_fastcgi.c>
+#        SetHandler fastcgi-script
+#    </IfModule>
+#</Location>
+
+#<Location /munin-cgi/static>
+#	SetHandler None
+#</Location>
+
+# Enables fastcgi for munin-cgi-graph if present
+ScriptAlias /munin-cgi/munin-cgi-graph /usr/lib/munin/cgi/munin-cgi-graph
+<Location /munin-cgi/munin-cgi-graph>
+        Require all granted
+	# AuthUserFile /etc/munin/munin-htpasswd
+	# AuthName "Munin"
+	# AuthType Basic
+	# require valid-user
+	<IfModule mod_fcgid.c>
+	    SetHandler fcgid-script
+	</IfModule>
+	<IfModule !mod_fcgid.c>
+	    SetHandler cgi-script
+	</IfModule>
+</Location>
+
+ScriptAlias /munin-cgi/munin-cgi-html /usr/lib/munin/cgi/munin-cgi-html
+<Location /munin-cgi/munin-cgi-html>
+        Require all granted
+	# AuthUserFile /etc/munin/munin-htpasswd
+	# AuthName "Munin"
+	# AuthType Basic
+	# require valid-user
+	<IfModule mod_fcgid.c>
+	    SetHandler fcgid-script
+	</IfModule>
+	<IfModule !mod_fcgid.c>
+	    SetHandler cgi-script
+	</IfModule>
+</Location>
+</VirtualHost>
+```
 
 ### Monit
 
@@ -233,41 +327,6 @@ ufw allow 2812
 Got to http://IpAdress:2812
 
 user 'admin' / password 'monit'
-
-#### Monit-Graph
-
-```
-su web
-cd /home/web/www
-wget https://github.com/danschultzer/monit-graph/zipball/master
-mv master master.zip
-unzip master.zip
-rm master.zip
-mv danschultzer-monit-graph-a600072/ monit-graph
-cd monit-graph
-composer install
-cd config
-cp servers.template.ini servers.ini
-cp config.default.php config.php
-cd ..
-nano composer.json 
-```
-Change port in `"server": "php -S 0.0.0.0:8082`
-```
-sudo su
-ufw allow 8082
-crontab -e
-```
-```
-* * * * * cd /var/www/monit-graph && php src/scripts/cron.php >> /var/log/monit-graph.log
-```
-```
-su web
-cd /home/web/www/monit-graph
-composer server &
-```
-
-Go to http://IpAdress:8082
 
 
 ## LAMP
