@@ -27,6 +27,11 @@ LABEL=cloudimg-rootfs   /        ext4   defaults        0 0
 UUID=4a4004ff-9191-432c-8693-75dbf533f061    /var/www           xfs    defaults        0       2
 ```
 
+## Set Time zone
+```
+dpkg-reconfigure tzdata
+```
+
 ## Security
 
 ### Firewall
