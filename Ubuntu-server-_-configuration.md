@@ -373,7 +373,7 @@ https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmy
 ## Email
 https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-as-a-send-only-smtp-server-on-ubuntu-16-04
 
-## Access to the server with authentication (SSH)
+## Access to the server with authentication (SSH and SFTP)
 
 On your local computer, if you don't already have, create a public (`~/.ssh/id_rsa.pub`) and a private key (`~/.ssh/id_rsa`) (give a long pass phrase), protect your private key, save the pass phrase to avoid typing it at each connexion and display your public key :
 ```
@@ -398,8 +398,7 @@ User web (or ubuntu)
 IdentityFile /Users/username/.ssh/id_rsa_name_of_your_choice
 ```
 
-
-## SFTP
+## www-data account
 
 [source](http://blog.netgusto.com/solving-web-file-permissions-problem-once-and-for-all/)
 ```
