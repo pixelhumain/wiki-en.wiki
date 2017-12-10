@@ -12,7 +12,7 @@ sudo su
 mkdir /var/www/cryptpad.co.tools
 mkdir /var/www/cryptpad.co.tools/home-user
 adduser cryptpad --home /var/www/cryptpad.co.tools/home-user
-chown -r cryptpad:cryptpad /var/www/cryptpad.co.tools
+chown -R cryptpad:cryptpad /var/www/cryptpad.co.tools
 ufw allow 2016
 su cryptpad
 cd /var/www/cryptpad.co.tools
