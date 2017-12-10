@@ -160,7 +160,8 @@ a2enmod fcgid
 ### Munin
 
 ```
-apt -y install munin munin-node munin-plugins-extra
+apt install munin munin-node munin-plugins-extra
+chown -R munin:munin /var/cache/munin/www
 nano /etc/munin/munin.conf
 ```
 
