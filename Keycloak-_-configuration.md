@@ -291,6 +291,7 @@ Configure :
   - Login : all "on" except "email as username" or "Edit username" ; require SSL -> all requests
   - Email
   - Theme : enable internationalization and select "fr" only
+  - Security Defenses (if iframe) : replace Content-Security-Policy by `frame-src 'self' domain.ext sub.domain.ext; frame-ancestors 'self' domain.ext sub.domain.ext; object-src 'self' domain.ext sub.domain.ext;`
   - Tokens : SSO session max : 365 days / Offline Session Idle : 400 days
 - Authentification :
   - Passowrd Policy : Digits 1 / Minimum Length : 8 / Not Username / Uppercase Characters : 1
