@@ -567,6 +567,7 @@ cd files-and-sql-backup/configs
 cp example.inc.php weekly-backup.inc.php
 cp example.inc.php daily-backup.inc.php
 cp example.inc.php hourly-backup.inc.php
+chmod 700 *
 ```
 Edit the file `*.inc.php`
 
