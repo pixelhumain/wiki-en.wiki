@@ -555,12 +555,15 @@ su ubuntu
 mkdir /home/web/www/backups-full-local
 mkdir /home/web/www/backups
 cd /home/web/www/backups
-mkdir complete-backup
-mkdir complete-backup/MySql
-mkdir complete-backup/Zip
-mkdir partial-backup
-mkdir partial-backup/MySql
-mkdir partial-backup/Zip
+mkdir weekly
+mkdir weekly/MySql
+mkdir weekly/Zip
+mkdir daily
+mkdir daily/MySql
+mkdir daily/Zip
+mkdir hourly
+mkdir hourly/MySql
+mkdir hourly/Zip
 cd /home/ubuntu
 git clone https://gitlab.com/funkycram/files-and-sql-backup.git
 cd files-and-sql-backup/configs
