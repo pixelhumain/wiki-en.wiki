@@ -552,16 +552,15 @@ and add :
 
 ```
 su ubuntu
+mkdir /home/web/www/backups-full-local
 mkdir /home/web/www/backups
-mkdir weekly-backup
-mkdir weekly-backup/MySql
-mkdir weekly-backup/Zip
-mkdir daily-backup
-mkdir daily-backup/MySql
-mkdir daily-backup/Zip
-mkdir hourly-backup
-mkdir hourly-backup/MySql
-mkdir hourly-backup/Zip
+cd /home/web/www/backups
+mkdir complete-backup
+mkdir complete-backup/MySql
+mkdir complete-backup/Zip
+mkdir partial-backup
+mkdir partial-backup/MySql
+mkdir partial-backup/Zip
 cd /home/ubuntu
 git clone https://gitlab.com/funkycram/files-and-sql-backup.git
 cd files-and-sql-backup/configs
@@ -573,6 +572,8 @@ Edit the file `*.inc.php`
 
 `sudo crontab -e` :
 ```
+5 4  * * 3 zip /var/www/backups-full-local/etc-backup.zip /etc -r
+10 4  * * 3 zip /var/www/backups-full-local/home-and-var-www-backup.zip /home -r -x /home/web/www/backups/\*
 5 3  * * 7 php /home/ubuntu/files-and-sql-backup/backup.php config=weekly-backup.inc.php
 5 3  * * 1-6 php /home/ubuntu/files-and-sql-backup/backup.php config=daily-backup.inc.php
 5 0  * * * php /home/ubuntu/files-and-sql-backup/backup.php config=hourly-backup.inc.php
