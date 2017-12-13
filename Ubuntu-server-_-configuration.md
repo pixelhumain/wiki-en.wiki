@@ -373,6 +373,28 @@ sudo apt-get -y install php5.6-mysql php5.6-cli php5.6-curl php5.6-json php5.6-s
 sudo a2dismod php7.1 ; sudo a2enmod php5.6 ; sudo service apache2 restart ; echo 1 | sudo update-alternatives --config php
 ```
 
+## Optimize MySQL
+
+```
+systemctl edit mysql
+```
+
+```
+[Service]
+LimitNOFILE=infinity
+LimitMEMLOCK=infinity
+```
+```
+systemctl daemon-reload
+service mysql reload
+```
+
+[More info](https://buzut.fr/optimiser-performances-de-mysql/)
+
+[Changing values for Ubuntu 16.04](https://blog.werk21.de/en/2017/04/19/set-limit-open-files-mysql-ubuntu-1604-systemd)
+
+[Report for optimization software](https://github.com/major/MySQLTuner-perl)
+
 ## phpMyAdmin
 https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-on-ubuntu-16-04 : use the same password for phpMyAdmin as for MySQL
 
