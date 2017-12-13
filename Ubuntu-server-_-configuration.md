@@ -551,36 +551,31 @@ and add :
 ### Nextcloud and the other PHP/MySQL applications
 
 ```
-su web
+su ubuntu
 mkdir /home/web/www/backups
-cd /home/web/www/backups
+mkdir weekly-backup
+mkdir weekly-backup/MySql
+mkdir weekly-backup/Zip
+mkdir daily-backup
+mkdir daily-backup/MySql
+mkdir daily-backup/Zip
+mkdir hourly-backup
+mkdir hourly-backup/MySql
+mkdir hourly-backup/Zip
+cd /home/ubuntu
 git clone https://gitlab.com/funkycram/files-and-sql-backup.git
 cd files-and-sql-backup/configs
-cp example.inc.php all.inc.php
+cp example.inc.php weekly-backup.inc.php
+cp example.inc.php daily-backup.inc.php
+cp example.inc.php hourly-backup.inc.php
 ```
-
-Edit the file `all.inc.php` and set the following values :
-```
-	$dirListToSave = array(
-		'/var/www/cloud.communecter.org/data',
-		'/var/www/ecolesinnovantes.info/public_html/uploads',
-		'/var/www/cryptpad.co.tools/cryptpad/datastore',
-	);
-	$mysqlSaveDir = '/var/www/backups/all/MySql_Backups';
-	$zipSaveDir = '/var/www/backups/all/Zip_Backups';
-	$fileNamePrefix = 'backup_all_'.date('Y-m-d_H-i-s');
-	
-	$mysql_server = "localhost";
-	$mysql_login = "root";
-	$mysql_passwd = "xxxxxxx";
-	$mysql_bdd = "--all-databases"; // Si "--all-databases" : sauvegardera toutes les bases pour lesquelles pastel_mysqldump est autorisé
-
-	$deleteBackupAfterDays = 15; // All backups older than xxx days will be removed
-```
+Edit the file `*.inc.php`
 
 `sudo crontab -e` :
 ```
-5 3  * *  * php /var/www/backups/files-and-sql-backup/backup.php config=all.inc.php
+5 3  * * 7 php /home/ubuntu/files-and-sql-backup/backup.php config=weekly-backup.inc.php
+5 3  * * 1-6 php /home/ubuntu/files-and-sql-backup/backup.php config=daily-backup.inc.php
+5 0  * * * php /home/ubuntu/files-and-sql-backup/backup.php config=hourly-backup.inc.php
 ```
 
 ## Backups on the Hubic cloud server
