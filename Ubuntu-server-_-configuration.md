@@ -32,6 +32,8 @@ UUID=4a4004ff-9191-432c-8693-75dbf533f061    /var/www           xfs    defaults 
 dpkg-reconfigure tzdata
 ```
 
+And restart the system or just MySQL : `service mysql reload`
+
 ## Security
 
 ### Firewall
