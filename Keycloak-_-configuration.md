@@ -368,6 +368,25 @@ Logout URL : https://domain.ext:8443/auth/realms/master/protocol/openid-connect/
     - User Info Signed Response Algorithm : unsigned
     - Request Object Signature Algorithm : any
 
+### Wordpress OpenID Connect Login
+
+1. Create an OpenId Connect client
+2. [Install OpenId Connect Generic plugin](https://github.com/daggerhart/openid-connect-generic)
+3. Configure :
+  - copy/paste the examples (For "OpenID Scope" ([more info here](https://openid.net/specs/openid-connect-basic-1_0.html#Scopes))
+  - for the URLs : https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration (Login Endpoint URL = .../auth)
+  - check "Identify with User Name, "Link Existing Users", "Redirect Back to Origin Page" and "Alternate Redirect URI"
+  - for "Identity Key" : if you connect with a username, use `preferred_username` otherwise use Keyclok id : `sub` for the Identity Key
+4. Go to "Settings" -> "Permalinks" and save again the configuration (even if no changes)
+5. Add the button : `[openid_connect_generic_login_button]`
+6. In `openid-connect-generic-client-wrapper.php` : replace the pattern of `preg_replace` by `'/[^a-zA-Z\-\_0-9]/'`
+7. In `openid-connect-generic-login-form.php` : replace `Login with OpenID Connect` by `Login / Sign up`
+
+If validating the account by mail Wordpress shows `ERROR : Missing state.` :
+Open `openid-connect-generic-client.php` and remove all the if after `// check the client request state `
+
+If doesn't work because of "cURL connection refused" see [this workaround](https://www.digitalocean.com/community/questions/wordpress-wp-cron-curl-connection-refused)
+
 ### Wordpress SAML OneLogin plugin
 
 > Change "master" with your Realm name if different, and 8443 with your custom port if different
@@ -435,23 +454,6 @@ Tab Mappers
 Keycloak -> Client -> Client Id -> SAML Keys -> Generate new keys
 
 Copy values in Onelogin plugin -> Service Provider X.509 Certificate & Service Provider Private Key
-
-### Wordpress OpenID Connect Login
-
-1. Create an OpenId Connect client
-2. [Install OpenId Connect Generic plugin](https://github.com/daggerhart/openid-connect-generic)
-3. Configure :
-  - copy/paste the examples (For "OpenID Scope" ([more info here](https://openid.net/specs/openid-connect-basic-1_0.html#Scopes))
-  - for the URLs : https://domain.ext:8443/auth/realms/master/.well-known/openid-configuration (Login Endpoint URL = .../auth)
-  - check "Identify with User Name, "Link Existing Users", "Redirect Back to Origin Page" and "Alternate Redirect URI"
-  - for "Identity Key" : if you connect with a username, use `preferred_username` otherwise use Keyclok id : `sub` for the Identity Key
-4. Go to "Settings" -> "Permalinks" and save again the configuration (even if no changes)
-5. Add the button : `[openid_connect_generic_login_button]`
-
-If validating the account by mail Wordpress shows `ERROR : Missing state.` :
-Open `openid-connect-generic-client.php` and remove all the if after `// check the client request state `
-
-If doesn't work because of "cURL connection refused" see [this workaround](https://www.digitalocean.com/community/questions/wordpress-wp-cron-curl-connection-refused)
 
 ### OpenID-Connect-PHP
 
