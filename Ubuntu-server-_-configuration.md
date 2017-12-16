@@ -80,6 +80,16 @@ add :
     <white_list>cramf.mooo.com</white_list>
 ```
 
+`nano /var/ossec/rules/local_rules.xml`
+add :
+```
+<rule id="100013" level="0">
+    <if_sid>31103</if_sid>
+    <url>^/phpmyadmin/</url>
+    <description>Ignoring phpMyAdmin events.</description>
+</rule>
+```
+
 Newest version : https://github.com/ossec/ossec-wui/releases
 ```
 su web
