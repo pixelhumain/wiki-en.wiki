@@ -30,6 +30,13 @@ UUID=4a4004ff-9191-432c-8693-75dbf533f061    /var/www           xfs    defaults 
 ## Set Time zone
 ```
 dpkg-reconfigure tzdata
+mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -uroot mysql -p
+mysql -u root -p
+```
+
+```
+SET GLOBAL time_zone = "Europe/Paris";
+exit
 ```
 
 And restart the system or just MySQL : `service mysql reload`
