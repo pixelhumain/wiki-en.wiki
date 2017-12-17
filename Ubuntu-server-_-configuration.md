@@ -420,6 +420,22 @@ https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmy
 ## Email
 https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-as-a-send-only-smtp-server-on-ubuntu-16-04
 
+```
+sudo nano /etc/mailname
+```
+Enter domain name here (ex : `domain.ext`)
+
+```
+sudo nano /etc/aliases
+```
+
+```
+# See man 5 aliases for format
+postmaster:    root
+root:          webmaster@mail.ext
+monit: root
+```
+
 ## Access to the server with authentication (SSH and SFTP)
 
 On your local computer, if you don't already have, create a public (`~/.ssh/id_rsa.pub`) and a private key (`~/.ssh/id_rsa`) (give a long pass phrase), protect your private key, save the pass phrase to avoid typing it at each connexion and display your public key :
