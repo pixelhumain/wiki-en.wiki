@@ -84,8 +84,9 @@ choose default for all others options
 `nano /var/ossec/etc/ossec.conf`
 add :
 ```
-    <white_list>cramf.mooo.com</white_list>
+    <white_list>MyIP</white_list>
 ```
+And check email_to and email_from
 
 `nano /var/ossec/rules/local_rules.xml`
 add :
