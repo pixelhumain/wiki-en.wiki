@@ -1,3 +1,5 @@
+_French translation: [Premiers pas](https://github.com/pixelhumain/wiki-fr/wiki/Premiers-pas)_
+
 # Understanding the project
 * [Video presentation](https://vimeo.com/133636468) in French
 * [Communecter presented by Open Atlas](http://open-atlas.org/communecter/) in French
