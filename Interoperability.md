@@ -1,3 +1,5 @@
+_French translation: [Interopérabilité](https://github.com/pixelhumain/wiki-fr/wiki/Interopérabilité)_
+
 In the following diagram, we can see an overview of the whole project on the interoperability of Communecter with various sources.
 
 ![Diagram of the interoperability of Communecter with various sources](https://cloud.communecter.org/index.php/apps/files_sharing/ajax/publicpreview.php?x=1880&y=604&a=true&file=interop_schema.png&t=jpxxWQJlRTduxRI&scalingup=0)
