@@ -1,4 +1,4 @@
-_French translation: [List of videoconferences](https://github.com/pixelhumain/wiki-fr/wiki/Créer-une-application-ou-un-élément)_
+_French translation: [Créer une application ou un élément](https://github.com/pixelhumain/wiki-fr/wiki/Créer-une-application-ou-un-élément)_
 
 # Definition
 
