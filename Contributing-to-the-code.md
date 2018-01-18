@@ -1,3 +1,5 @@
+_French translation: [Contribuer au code](https://github.com/pixelhumain/wiki-fr/wiki/Contribuer-au-code)_
+
 Do not be afraid ! The code is written in an accessible way so that you can easily contribute.
 If you are comfortable with the more "standard" methods in the industry, it is possible to code on your side and communicate via the API.
 ### Ressources
