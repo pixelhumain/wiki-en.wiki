@@ -1,3 +1,5 @@
+_French translation: [Home](https://github.com/pixelhumain/wiki-fr/wiki)_
+
 # Welcome on the wiki of [Communecter](https://www.communecter.org/) !
 
 (!-- Visit this wiki on the read only version [wiki.communecter.org](http://wiki.communecter.org). --)
