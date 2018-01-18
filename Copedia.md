@@ -1,3 +1,5 @@
+_French translation: [Copédia](https://github.com/pixelhumain/wiki-fr/wiki/Copédia)_
+
 # Another way of looking at Wikipedia ... 
 
 Accessible from the following URL : /co2/#interoperability.copedia
