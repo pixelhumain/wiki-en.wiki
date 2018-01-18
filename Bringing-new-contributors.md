@@ -1,3 +1,5 @@
+_French translation: [Amener de nouveaux contributeurs](https://github.com/pixelhumain/wiki-fr/wiki/Amener-de-nouveaux-contributeurs)_
+
 # Role's description
 
 ## WHY
