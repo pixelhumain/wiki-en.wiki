@@ -1,3 +1,5 @@
+_French translation: [Action architectes : Créer du lien entre tous les Pixels Actifs](https://github.com/pixelhumain/wiki-fr/wiki/Action-architectes-_-Créer-du-lien-entre-tous-les-Pixels-Actifs)_
+
 # Action architects: Creating the link between all Active Pixels
 
 ## Mission description
