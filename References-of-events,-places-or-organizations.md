@@ -1,3 +1,5 @@
+_French translation: [Référencer des évènements, lieux ou organisations](https://github.com/pixelhumain/wiki-fr/wiki/Référencer-des-évènements,-lieux-ou-organisations)_
+
 # Presentation
 The indexing consists in adding new elements in Communecter (for example, add an organization or event). This page will be useful if you want to help Communecter users know about initiatives close to home.
 
