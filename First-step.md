@@ -1,4 +1,4 @@
-
+_French translation: [List of videoconferences](https://github.com/pixelhumain/wiki-fr/wiki/Premiers-pas)_
 
 # Understanding the project
 * [Video presentation](https://vimeo.com/133636468) in French
