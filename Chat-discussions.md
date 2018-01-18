@@ -1,3 +1,5 @@
+_French translation: [Chat de discussions](https://github.com/pixelhumain/wiki-fr/wiki/Chat-de-discussions)_
+
 Chat allows chatting between members of the same community, exchanging files and even making videoconferences. It is accessible by clicking on the icon at the top right.
 
 > Access to the cat can also be made via [chat.communecter.org](https://chat.communecter.org/).
