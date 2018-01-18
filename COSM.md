@@ -1,3 +1,5 @@
+_French translation: [COSM](https://github.com/pixelhumain/wiki-fr/wiki/COSM)_
+
 ## Contribute to OSM 
 
 COSM aims to give the user a better visibility of the OSM elements of a territory, to be able to contribute to enrich the OSM tags of an OSM. 
