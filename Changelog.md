@@ -1,3 +1,5 @@
+_French translation: [Changelog](https://github.com/pixelhumain/wiki-fr/wiki/Changelog)_
+
 This document presents the notable changes for each of the versions of Communecter.
 
 > The format is based on [Keep a Changelog](http://keepachangelog.com/en)
