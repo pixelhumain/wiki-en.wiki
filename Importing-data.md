@@ -1,3 +1,5 @@
+_French translation: [List of videoconferences](https://github.com/pixelhumain/wiki-fr/wiki/Importer-des-données)_
+
 # Presentation
 The data import module allows to create dozens of elements (organization, event, ...) in an automated way. This is an effective tool if you have, for example, a list of associations that you want to reference in Communecter.
 > To perform all these actions you will need the status of a Public Admin. Ask for it [the chat channel #co_dev_open](https://chat.lescommuns.org/channel/co_dev_open).
