@@ -1,3 +1,5 @@
+_French translation: [Evaluer une organisation ou un projet](https://github.com/pixelhumain/wiki-fr/wiki/Evaluer-une-organisation-ou-un-projet)_
+
 The evaluation is possible in organizations or projects, by clicking on "Our Values"
 
 ![](https://framapic.org/8iABxfg4HJ8A/NnZ2Hz8tYqaq.JPG)
