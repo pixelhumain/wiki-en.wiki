@@ -1,3 +1,5 @@
+_French translation: [Faire de la communication](https://github.com/pixelhumain/wiki-fr/wiki/Faire-de-la-communication)_
+
 > Some examples of that construction site : create pictures, write a press release or _simply_ make a powerful publication on social networks.
 
 ### Platforms used
