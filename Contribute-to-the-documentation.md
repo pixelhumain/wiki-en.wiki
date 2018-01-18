@@ -1,3 +1,5 @@
+_French translation: [Contribuer à la documentation](https://github.com/pixelhumain/wiki-fr/wiki/Contribuer-à-la-documentation)_
+
 **This page has to be adapted to an English wiki.**
 
 ## Introduction
