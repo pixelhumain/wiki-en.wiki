@@ -1,3 +1,5 @@
+_French translation: [Guide du contributeur](https://github.com/pixelhumain/wiki-fr/wiki/Guide-du-contributeur)_
+
 # Contributor's Guide
 
 ## Introduction
