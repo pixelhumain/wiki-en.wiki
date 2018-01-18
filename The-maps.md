@@ -1,3 +1,5 @@
+_French translation: [Les cartes](https://github.com/pixelhumain/wiki-fr/wiki/Les-cartes)_
+
 # Use of maps
 > For map creation, [consult the page describing the Network](https://github.com/pixelhumain/communecter/wiki/Network)
 
