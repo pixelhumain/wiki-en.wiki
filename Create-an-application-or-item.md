@@ -1,3 +1,5 @@
+_French translation: [List of videoconferences](https://github.com/pixelhumain/wiki-fr/wiki/Créer-une-application-ou-un-élément)_
+
 # Definition
 
 CO2 is the name of the module corresponding to the 2nd version of the Communecter module (www.communecter.org).
