@@ -1,3 +1,5 @@
+_French translation: [Network Créer une carte](https://github.com/pixelhumain/wiki-fr/wiki/Network---Créer-une-carte)_
+
 ## Presentation
 A network is a map exploiting the database of Communecter. It allows to display all the points corresponding to a tag (for example : #CSA, #Culture, #Energy, ...) on a defined perimeter (for example : several regions or a single city).
 
