@@ -1,3 +1,5 @@
+_French translation: [Utiliser les outils internes](https://github.com/pixelhumain/wiki-fr/wiki/Utiliser-les-outils-internes)_
+
 **[[Rocket.Chat]]** -
 _[chat.communecter.org](https://chat.communecter.org)_ - To discuss and organize
 
