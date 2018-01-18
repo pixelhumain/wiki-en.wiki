@@ -1,3 +1,5 @@
+_French translation: [Devenir ambassadeur](https://github.com/pixelhumain/wiki-fr/wiki/Devenir-ambassadeur)_
+
 **The ambassador sensitizes the people of his territory to the use of communicate.**
 
 # Mail type
