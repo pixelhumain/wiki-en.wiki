@@ -1,3 +1,5 @@
+_French translation: [Trouver de l'argent](https://github.com/pixelhumain/wiki-fr/wiki/Trouver-de-l'argent)_
+
 *Home Page : [[Roles]]*
 
 > Today Communecter is not maintainable only by a volunteer team. In order to continue to improve the platform, we monitor the calls for proposals and offer various partnerships.
