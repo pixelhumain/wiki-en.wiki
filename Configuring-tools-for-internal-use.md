@@ -1,3 +1,5 @@
+_French translation: [Configuration des outils à usage interne](https://github.com/pixelhumain/wiki-fr/wiki/Configuration-des-outils-à-usage-interne)_
+
 > How to reinstall and reconfigure applications on the server
 
 * [[Ubuntu server _ configuration]] (Server configuration and server backups)
