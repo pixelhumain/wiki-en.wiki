@@ -1,3 +1,5 @@
+_French translation: [Espace coopératif](https://github.com/pixelhumain/wiki-fr/wiki/Espace-coopératif)_
+
 # What is it used for? ?
 The cooperative space can be seen as a collaborative project management tool, to implement a form of transparent and horizontal governance.
 
