@@ -13,7 +13,7 @@
 - [Project follow-up](https://wekan.indie.host/b/CBcoopTTHYETvRX5E/communecter)
 
 ## Technical documentation
-- [[Installing Communecter]]
+- [[Installing Communect]]
 - [[Importing data]]
 - [[Network - Create a Map]]
 - [[Create an application or item]]
