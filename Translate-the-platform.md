@@ -1,3 +1,5 @@
+_French translation: [Traduire la plateforme](https://github.com/pixelhumain/wiki-fr/wiki/Traduire-la-plateforme)_
+
 # Translate the platform
 
 ## Introduction
