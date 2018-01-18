@@ -1,3 +1,5 @@
+_French translation: [Documentation de l'API](https://github.com/pixelhumain/wiki-fr/wiki/Documentation-de-l'API)_
+
 # Get : Recover information
 
 From the API you have the possibility to recover different information from Communecter :
