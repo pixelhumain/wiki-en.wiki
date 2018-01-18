@@ -1,3 +1,5 @@
+_French translation: [Tester l'outil](https://github.com/pixelhumain/wiki-fr/wiki/Tester-l'outil)_
+
 # Introduction
 To discuss the bugs on the chat, this is here : [#communecterTesteurs](https://chat.communecter.org/channel/communecterTesteurs)
 
