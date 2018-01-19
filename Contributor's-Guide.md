@@ -1,6 +1,5 @@
-_French translation: [Guide du contributeur](https://github.com/pixelhumain/wiki-fr/wiki/Guide-du-contributeur)_
-
 # Contributor's Guide
+_French translation: [Guide du contributeur](https://github.com/pixelhumain/wiki-fr/wiki/Guide-du-contributeur)_
 
 ## Introduction
 We strive to make the contribution as simple as possible. To help us in this process,it happens [here](https://chat.lescommuns.org/channel/co_holoptisme).
