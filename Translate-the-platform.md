@@ -1,6 +1,5 @@
-_French translation: [Traduire la plateforme](https://github.com/pixelhumain/wiki-fr/wiki/Traduire-la-plateforme)_
-
 # Translate the platform
+_French translation: [Traduire la plateforme](https://github.com/pixelhumain/wiki-fr/wiki/Traduire-la-plateforme)_
 
 ## Introduction
 Welcome to the Communecter translation space. The purpose of this page is to make the platform accessible in different languages.
