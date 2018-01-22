@@ -13,9 +13,9 @@ From the API you have the possibility to recover different information from Comm
 
 ## Retrieve all features
 
-`/ph/communecter/data/get/type/[projects || citoyens || organizations || events || needs || news]`
+`/api/[project || person || organization || event || need || news]/get/`
 
-Example : `/ph/communecter/data/get/type/organizations/`
+Example : `/api/organization/get/`
 
 To see the description of the result go in the heading [["Les attributs"|https://github.com/pixelhumain/communecter/wiki/5---Doc-de-l'API#les-attributs]]
 
