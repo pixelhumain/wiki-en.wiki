@@ -5,7 +5,7 @@ _French translation: [Découvrir Communecter](https://github.com/pixelhumain/wik
 
 - [Introduction to Communecter in 4 images](https://framaslides.org/share/5a575dc2f26550.93105445)
 - [Member on the Open Atlas website](http://open-atlas.org/en/communecter/)
-- [List of Features](https://chat.lescommuns.org/group/co_design?msg=N4g5BnZtLCeLj8R9h)
+- [List of Features](https://hackmd.communecter.org/s/BJXs0YJob#)
 - [Video Presentations](https://wiki.communecter.org/fr/liste-des-visioconf%C3%A9rences.html)
 - [Why and how to share your knowledge of the territory?](https://hackmd.io/p/HJEqz8Abz)
 - [Our responses to some calls for projects (in progress)](https://hackmd.communecter.org/s/ryMwLN-zG#)
