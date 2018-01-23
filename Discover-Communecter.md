@@ -1,5 +1,5 @@
 # Discover Communecter
-_French translation: [Découvrir Communecter](https://github.com/pixelhumain/wiki-fr/wiki/d%C3%A9couvrir-communecter/_edit)_
+_French translation: [Découvrir Communecter](https://github.com/pixelhumain/wiki-fr/wiki/d%C3%A9couvrir-communecter)_
 
 ## List of presentations
 
