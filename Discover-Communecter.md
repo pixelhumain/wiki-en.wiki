@@ -14,7 +14,7 @@ _French translation: [Découvrir Communecter](https://github.com/pixelhumain/wik
 
 ## Some definitions
 * **Communecter**: a citizen social network which is the heart of the project
-* **Humanixel**: community around the project
+* **Human Pixel**: community around the project
 * **CoMobi**: Android application to access Communecter events on smartphone ([download](https://play.google.com/store/apps/details?id=org.communecter.mobile))
 * **Open Atlas**: an association (based in Reunion Island) that legally carries out the project ([website](http://open-atlas.org/))
 * **Network**: thematic map based on data in Communecter ([read more](https://github.com/pixelhumain/communecter/wiki/Network))
