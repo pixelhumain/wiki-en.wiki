@@ -91,21 +91,18 @@ Start the server and go to the address x.x.x.x:8081
 
 ### Condigure SSL to access to the server with HTTPS
 
-1- Create the SSL cerficat with Lets'Encrypt and go to the folder where the files are stored :
-
-```
-    service apache2 stop
-    certbot certonly --standalone -d domain.ext
-    service apache2 start
-```
-
-2- `nano /usr/local/bin/renew.sh` and put (adjust the 3 variables, YOURPASSWORD musn't contain any special char or space) :
+1- `nano /usr/local/bin/renew.sh` and put (adjust the 3 variables, YOURPASSWORD musn't contain any special char or space) :
 ```
 #!/bin/sh
 
 SITE=domain.ext
 YOURPASSWORD=xxxxxxxxx
 KEYCLOAKPATH=/var/www/keycloak
+
+# Create the SSL cerficat with Lets'Encrypt
+service apache2 stop
+certbot certonly --renew-by-default --quiet --standalone -d $SITE
+service apache2 start
 
 # move to the correct let's encrypt directory
 cd /etc/letsencrypt/live/$SITE
@@ -130,18 +127,18 @@ keytool -importkeystore -srckeystore cert_and_key.pkcs12 -srcstoretype PKCS12 -s
 cp keycloak.jks $KEYCLOAKPATH/standalone/configuration
 ```
 
-3- Make the script readable and execute it :
+2- Make the script readable and execute it :
 ```
 chmod +x /usr/local/bin/renew.sh
 /usr/local/bin/renew.sh
 ```
 
-4- Add the script to `crontab -e` :
+3- Add the script to `crontab -e` to renew every 2 months :
 ```
-20 3 * * * /usr/bin/certbot renew --quiet --renew-hook /usr/local/bin/renew.sh
+30 3 1 */2 * /usr/local/bin/renew.sh
 ```
 
-5- Configure WildFly to accept HTTPS requests
+4- Configure WildFly to accept HTTPS requests
 ```
     cd /var/www/keycloak/keycloak-xxx.Final
     nano standalone/configuration/standalone.xml
