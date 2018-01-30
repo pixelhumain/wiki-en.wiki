@@ -653,7 +653,7 @@ On the server as root user :
 1. [Configure rclone for Hubic](https://rclone.org/hubic/) (leave blank "Hubic Client Id" and "Hubic Client Secret" and open to the URL asked at the end of the process in a second SSH terminal using elinks)
 1. `crontab -e` :
 ```
-5 5  * *  * rclone --checkers=1 sync /var/www/backups remote:default/backups
+5 5  * *  * rclone --checkers=1 sync /var/www/backups remote:default/backups --dump-bodies
 ```
 
 Interesting article if you want to encrypt backups : http://nogues.pro/blog/backup-hubic-duplicity-rsync.html
