@@ -3,6 +3,8 @@ _French translation: [Liste des visioconférences](https://github.com/pixelhumai
 # Pixel Humain
 | Date     | Video                                                                                                 |
 |----------|-------------------------------------------------------------------------------------------------------|
+| 30/01/18 | [Campagne de dons récurrents #2](https://youtu.be/MC2cJe6y0lo)                                        |
+| 23/01/18 | [Campagne de dons récurrents](https://www.youtube.com/watch?v=Kf7FxuG-N18)                            |
 | 19/10/17 | [Évolution des sites internets de l'écosystème pixel humain](https://youtu.be/K6oKpFTQQ1o) ([short version](https://youtu.be/BYa_d-HO-PE))               |
 | 02/11/17 | [Rencontre avec Sebastian de Gogocarto](https://www.youtube.com/watch?v=P9h_hyJrg0o) ([short version](https://youtu.be/IPD-euec9uI))                |
 | 19/10/17 | [Point sur la communication de Communecter](https://www.youtube.com/watch?v=jGgZj3h0lrw)              |
