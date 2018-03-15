@@ -99,8 +99,14 @@ add :
 
 <rule id="100014" level="0">
 	<if_sid>31533</if_sid>
-	<url>^/s/|^/mail/mail/|^/live/poll|^/phpmyadmin/|^/socket.io</url>
+	<url>^/s/|^/mail/mail/|^/live/poll/|^/phpmyadmin/|^/socket.io/</url>
 	<description>Ignoring Humhub Polls module activation events, phpMyAdmin and HackMd (socket.io).</description>
+</rule>
+
+<rule id="100015" level="0">
+	<if_sid>31151</if_sid>
+	<url>^/mail/mail/</url>
+	<description>Ignoring Humhub Ajax when disconnected</description>
 </rule>
 ```
 
