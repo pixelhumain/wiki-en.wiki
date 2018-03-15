@@ -96,6 +96,12 @@ add :
     <url>^/phpmyadmin/</url>
     <description>Ignoring phpMyAdmin events.</description>
 </rule>
+
+<rule id="100014" level="0">
+	<if_sid>31533</if_sid>
+	<url>^/s/|^/mail/mail/|^/live/poll|^/phpmyadmin/|^/socket.io</url>
+	<description>Ignoring Humhub Polls module activation events, phpMyAdmin and HackMd (socket.io).</description>
+</rule>
 ```
 
 Newest version : https://github.com/ossec/ossec-wui/releases
