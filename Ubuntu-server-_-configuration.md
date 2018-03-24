@@ -102,6 +102,11 @@ add :
 	<url>^/s/|^/mail/mail/|^/live/poll/|^/phpmyadmin/|^/socket.io/</url>
 	<description>Ignoring Humhub Polls module activation events, phpMyAdmin and HackMd (socket.io).</description>
 </rule>
+<rule id="100014" level="0">
+        <if_sid>31533</if_sid>
+        <url>^/s/|^/phpmyadmin/|^/mail/mail/|^/live/poll|^/socket.io|^/index.php?date=</url>
+        <description>Ignoring Humhub Polls module activation events, phpMyAdmin, HackMd (socket.io) and Piwik.</description>
+</rule>
 
 <rule id="100015" level="0">
 	<if_sid>31151</if_sid>
