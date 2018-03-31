@@ -533,6 +533,11 @@ Add : `15 3 * * * /usr/bin/certbot renew --quiet`
 
 To create a certificate to a domain (must be setup on apache2 with `a2ensite /etc/apache2/sites-avalaible/domain.ext.conf; service apache2 reload;`)
 ```
+certbot --apache -d domain.ext
+```
+
+If doesn't work :
+```
 certbot --authenticator webroot --installer apache -d domain.ext
 ```
 webroot is the folder where the website is installed
