@@ -1,5 +1,7 @@
 # Keycloak IdP for SSO
 
+To explore : http://www.keycloak.org/docs/latest/securing_apps/index.html#_mod_auth_openidc
+
 [official website](http://www.keycloak.org)
 
 > Server IdP ( identity provider) for the SSO (single sign-on)
