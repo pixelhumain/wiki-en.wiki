@@ -670,6 +670,43 @@ return $return;
 Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io/
 
 
+### Symfony OpenIdConnect
+
+1. Install [Symfony 2.8 demo](https://github.com/symfony/demo/releases/tag/v0.8.3)
+2. Install [OpenId Connect Relying Party Bundle](https://github.com/waldo2188/OpenIdConnectRelyingPartyBundle/blob/master/Resources/doc/index.md) but replace `"gree/jose": "0.1.7"` with `"gree/jose" : "~2.0"`
+
+Example of config for :
+```
+    base_url: "https://sso-synfony.marc.fun"
+    client_id: "sso-symfony-marc-fun"         #OpenID Connect client id given by the OpenId Connect Provider
+    client_secret: "xxxxxxxx-xxxx-xxxx-xxxxx-xxxxxxxx" #OpenID Connect client secret given by the OpenId Connect Provider
+    issuer: "https://login.lescommuns.org:8443/auth/realms/master/protocol/openid-connect" #URL of the OpenID Connect Provider
+    endpoints_url:                  #Part of the URL of the OpenID Connect Provider
+        authorization: "/auth"
+        token: "/token"
+        userinfo: "/userinfo"
+        logout: "/logout"
+    display: "page"                   #How the authentication form will be display to the enduser
+    scope: "email profile openid offline_access" #List of the scope you need
+    authentication_ttl: 300         #Maximum age of the authentication
+    token_ttl: 300                  #Maximum age for tokenID
+    jwk_url: "https://login.lescommuns.org:8443/auth/realms/master/protocol/openid-connect/certs" #URL to the Json Web Key of OpenID Connect Provider
+    jwk_cache_ttl: 86400             #Validity periods in second where the JWK store in cache is valid
+    enabled_state: true             #Enable the use of the state value. This is useful for mitigate replay attack
+    enabled_nonce: true             #Enable the use of the nonce value. This is useful for mitigate replay attack
+    enduserinfo_request_method: "POST" #Define the method (POST, GET) used to request the Enduserinfo Endpoint of the OIDC Provider
+    redirect_after_logout: "https://sso-synfony.marc.fun"           #URI or route name used for redirect user after a logout
+```
+
+Edit `vendor/waldo/openid-connect-relying-party-bundle/Waldo/OpenIdConnect/RelyingPartyBundle/OpenIdConnect/Constraint/IDTokenValidator.php` and comment `$this->errors[] = "Issuer are not the same";` because Keycloak return "https://login.lescommuns.org:8443/auth/realms/master" and the script is comparing to the value of the issuer in `config.yml` wich is "https://login.lescommuns.org:8443/auth/realms/master/protocol/openid-connect"
+
+To show the result of SSO, edit `vendor/waldo/openid-connect-relying-party-bundle/Waldo/OpenIdConnect/RelyingPartyBundle/OpenIdConnect/ResourceOwner/AbstractGenericOICResourceOwner.php` and after `$oicToken->setRawTokenData($content);` add :
+```
+echo '<pre>'; print_r($content); echo '</pre>'; exit;
+```
+
+The logout URL is `<a href="{{ path('_oic_rp_logout') }}">Logout</a>`
+
 ## Links to explore
 
 - http://blog.keycloak.org/2015/04/running-keycloak-cluster-with-docker.html
