@@ -380,9 +380,7 @@ Logout URL : https://domain.ext:8443/auth/realms/master/protocol/openid-connect/
 5. Add the button : `[openid_connect_generic_login_button]`
 6. In `openid-connect-generic-client-wrapper.php` : replace the pattern of `preg_replace` by `'/[^a-zA-Z\-\_0-9]/'`
 7. In `openid-connect-generic-login-form.php` : replace `Login with OpenID Connect` by `Login / Sign up`
-
-If validating the account by mail Wordpress shows `ERROR : Missing state.` :
-Open `openid-connect-generic-client.php` and remove all the if after `// check the client request state `
+8. in `openid-connect-generic-client.php` : remove all the if after `// check the client request state `
 
 If doesn't work because of "cURL connection refused" see [this workaround](https://www.digitalocean.com/community/questions/wordpress-wp-cron-curl-connection-refused)
 
