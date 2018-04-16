@@ -103,7 +103,7 @@ YOURPASSWORD=xxxxxxxxx
 KEYCLOAKPATH=/var/www/keycloak
 
 # Create the SSL cerficat with Lets'Encrypt
-certbot certonly --renew-by-default --quiet --standalone -d $SITE --pre-hook "service apache2 stop" --post-hook "service apache2 start"
+certbot certonly --renew-by-default --standalone -d $SITE --pre-hook "service apache2 stop" --post-hook "service apache2 start"
 
 # move to the correct let's encrypt directory
 cd /etc/letsencrypt/live/$SITE
@@ -134,10 +134,7 @@ chmod +x /usr/local/bin/renew.sh
 /usr/local/bin/renew.sh
 ```
 
-3- Add the script to `crontab -e` to renew every 2 months :
-```
-30 3 1 */2 * /usr/local/bin/renew.sh
-```
+3- Remember to manually execute it before certificate expiration and reload Keycloak after running `/usr/local/bin/renew.sh`
 
 4- Configure WildFly to accept HTTPS requests
 ```
