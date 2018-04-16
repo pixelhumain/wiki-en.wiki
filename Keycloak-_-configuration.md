@@ -103,9 +103,7 @@ YOURPASSWORD=xxxxxxxxx
 KEYCLOAKPATH=/var/www/keycloak
 
 # Create the SSL cerficat with Lets'Encrypt
-service apache2 stop
-certbot certonly --renew-by-default --quiet --standalone -d $SITE
-service apache2 start
+certbot certonly --renew-by-default --standalone -d $SITE --pre-hook "service apache2 stop" --post-hook "service apache2 start"
 
 # move to the correct let's encrypt directory
 cd /etc/letsencrypt/live/$SITE
