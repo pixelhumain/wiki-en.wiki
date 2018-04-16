@@ -46,6 +46,7 @@ Put this :
   "users" : [{
     "username" : "tempuser",
     "enabled" : true,
+    "emailVerified" : true,
     "credentials" : [ {
       "type" : "password",
       "hashedSaltedValue" : "IhS5rpj4PV20PURXYtQktPAYDbI5ATQdafxquCWs1mKwJtuvxhW2DQ0QGNuaQV42MXLSkrLeAyjf4UzlIxm04g==",
@@ -309,6 +310,7 @@ Create a json file containing, for example (password is `dkPK62wdofPEK56-_&SO`) 
       "firstName" : "Toto1",
       "lastName" : "Titi1",
       "enabled" : true,
+      "emailVerified" : true,
       "credentials" : [ {
         "type" : "password",
         "hashedSaltedValue" : "IhS5rpj4PV20PURXYtQktPAYDbI5ATQdafxquCWs1mKwJtuvxhW2DQ0QGNuaQV42MXLSkrLeAyjf4UzlIxm04g==",
@@ -324,6 +326,7 @@ Create a json file containing, for example (password is `dkPK62wdofPEK56-_&SO`) 
       "firstName" : "Toto2",
       "lastName" : "Titi2",
       "enabled" : true,
+      "emailVerified" : true,
       "credentials" : [ {
         "type" : "password",
         "hashedSaltedValue" : "IhS5rpj4PV20PURXYtQktPAYDbI5ATQdafxquCWs1mKwJtuvxhW2DQ0QGNuaQV42MXLSkrLeAyjf4UzlIxm04g==",
