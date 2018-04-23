@@ -665,6 +665,11 @@ return $return;
 Copy and paste the token (just after `access_token";s:1746:"`) in https://jwt.io/
 
 
+### Node.Js with Oauth2
+
+https://adodson.com/hello.js
+
+
 ### Symfony OpenIdConnect
 
 1. Install [Symfony 2.8 demo](https://github.com/symfony/demo/releases/tag/v0.8.3)
