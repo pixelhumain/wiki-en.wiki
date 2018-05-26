@@ -84,6 +84,7 @@ choose default for all others options
 `nano /var/ossec/etc/ossec.conf`
 add :
 ```
+    <white_list>IPOfTheSever</white_list>
     <white_list>MyIP</white_list>
 ```
 And check email_to and email_from
