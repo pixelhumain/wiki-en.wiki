@@ -382,6 +382,13 @@ Logout URL : https://domain.ext:8443/auth/realms/master/protocol/openid-connect/
 
 If doesn't work because of "cURL connection refused" see [this workaround](https://www.digitalocean.com/community/questions/wordpress-wp-cron-curl-connection-refused)
 
+If you want users to connect to Wordpress throw an iframe, add this in the theme `function.php` :
+```
+// Allow to connect from an iframe
+remove_action( 'login_init', 'send_frame_options_header' );
+remove_action( 'admin_init', 'send_frame_options_header' );
+```
+
 ### Wordpress SAML OneLogin plugin
 
 > Change "master" with your Realm name if different, and 8443 with your custom port if different
