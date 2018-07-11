@@ -100,13 +100,15 @@ Start the server and go to the address x.x.x.x:8081
 
 SITE=domain.ext
 YOURPASSWORD=xxxxxxxxx
+# for LETSENCRYPTPATH, check the lastest path corresponding to domain.ext. It can be just domain.ext, or domain.ext-0001, or domain.ext-0002, etc.
+LETSENCRYPTPATH=domain.ext-0001
 KEYCLOAKPATH=/var/www/keycloak
 
 # Create the SSL cerficat with Lets'Encrypt
 certbot certonly --renew-by-default --standalone -d $SITE --pre-hook "service apache2 stop" --post-hook "service apache2 start"
 
 # move to the correct let's encrypt directory
-cd /etc/letsencrypt/live/$SITE
+cd /etc/letsencrypt/live/$LETSENCRYPTPATH
 
 # copy the files
 cp cert.pem /etc/ssl/certs/$SITE.cert.pem
