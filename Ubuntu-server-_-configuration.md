@@ -100,7 +100,7 @@ add :
 
 <rule id="100014" level="0">
 	<if_sid>31533</if_sid>
-	<url>^/s/|^/mail/mail/|^/live/poll/|^/phpmyadmin/|^/socket.io/</url>
+	<url>^/s/|^/mail/mail/|^/live/poll/|^/phpmyadmin/|^/socket.io/|^/index.php?date=|^/wp-cron.php?doing_wp_cron=</url>
 	<description>Ignoring Humhub Polls module activation events, phpMyAdmin and HackMd (socket.io).</description>
 </rule>
 <rule id="100014" level="0">
