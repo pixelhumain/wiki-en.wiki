@@ -91,8 +91,51 @@ Idem for jboss.bind.address
 
 Start the server and go to the address x.x.x.x:8081
 
+### Configure SSL to access to the server with HTTPS (apache reverse proxy method)
 
-### Condigure SSL to access to the server with HTTPS
+```
+sudo a2enmod headers
+cd /etc/apache2/sites-available
+```
+
+Create the file `keycloak.domain.ext.conf`
+```
+<VirtualHost *:80>
+        ServerName keycloak.domain.ext
+        ServerAdmin email@domain.ext
+
+        ProxyPass / http://000.000.000.000:8081/
+        ProxyPassReverse / http://000.000.000.000:8081/
+        ProxyRequests Off
+        ProxyPreserveHost Off
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+```
+
+```
+a2ensite keycloak.domain.ext.conf 
+service apache2 reload
+certbot --apache -d keycloak.domain.ext
+```
+
+Edit `connexion.seve.org-le-ssl.conf` and add inside the `<VirtualHost *:443>` tag :
+```
+        ProxyPreserveHost On
+        SSLProxyEngine On
+        SSLProxyCheckPeerCN on
+        SSLProxyCheckPeerExpire on
+        RequestHeader set X-Forwarded-Proto "https"
+        RequestHeader set X-Forwarded-Port "443"
+```
+
+```
+service apache2 reload
+``
+
+
+### Configure SSL to access to the server with HTTPS (depreciated method because 8433 port is not reachable by everyone)
 
 1- `nano /usr/local/bin/renew.sh` and put (adjust the 3 variables, YOURPASSWORD musn't contain any special char or space) :
 ```
