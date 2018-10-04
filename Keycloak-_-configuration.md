@@ -120,7 +120,7 @@ service apache2 reload
 certbot --apache -d keycloak.domain.ext
 ```
 
-Edit `connexion.seve.org-le-ssl.conf` and add inside the `<VirtualHost *:443>` tag :
+Edit `keycloak.domain.ext.conf` and add inside the `<VirtualHost *:443>` tag :
 ```
         ProxyPreserveHost On
         SSLProxyEngine On
