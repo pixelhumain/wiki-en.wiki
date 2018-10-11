@@ -423,7 +423,23 @@ Logout URL : https://domain.ext:8443/auth/realms/master/protocol/openid-connect/
 5. Add the button : `[openid_connect_generic_login_button]`
 6. In `openid-connect-generic-client-wrapper.php` : replace the pattern of `preg_replace` by `'/[^a-zA-Z\-\_0-9]/'`
 7. In `openid-connect-generic-login-form.php` : replace `Login with OpenID Connect` by `Login / Sign up`
-8. in `openid-connect-generic-client.php` : remove all the if after `// check the client request state `
+8. in `openid-connect-generic-client.php` : 
+  - remove all the if after `// check the client request state `
+  - replace :
+    `$id_token_claim = json_decode( base64_decode( $tmp[1] ), TRUE );`
+    by :
+```
+		$id_token_claim = json_decode(
+			base64_decode(
+				str_replace( // because token is encoded in base64 URL (and not just base64)
+					array('-', '_'),
+					array('+', '/'),
+					$tmp[1]
+				)
+			)
+			, TRUE
+		);
+```
 
 If doesn't work because of "cURL connection refused" see [this workaround](https://www.digitalocean.com/community/questions/wordpress-wp-cron-curl-connection-refused)
 
