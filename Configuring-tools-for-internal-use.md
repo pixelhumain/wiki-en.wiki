@@ -10,3 +10,4 @@ _French translation: [Configuration des outils à usage interne](https://github.
 * [[CryptPad _ configuration]] (pad.co.tools & cryptpad.co.tools)
 * [[Dialoguea _ configuration]] (dialoguea.co.tools)
 * [[Wiki.js _ configuration]] (no more used)
+* [[Install and configuration of Weblate]]
