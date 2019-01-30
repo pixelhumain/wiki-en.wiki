@@ -75,3 +75,17 @@ Hopefully, weblate has a [Component discovery](https://docs.weblate.org/en/lates
 
  - Add a first component to your project. This component should translate a file that will not move in the future (for example, I chose the **common.php** file for pixel-humain project).
  - Then, enable the component discovery addon to automatically generate components. The translations of these components will be committed in the repo of the first component you created (**common.php** in my example). To push to Weblate repository, use the **Repository management** menu of the main component.
+
+
+## Gitlab configuration (co2-bot)
+
+In weblate, when creating a new project, you have to create a first component to set the repository of the source code. You have to use two URLs : the **source code repository**, and the **push repository**. Select the main repository as the **Source code Repository**, and the **fork repository** as the Push URL.
+
+On Gitlab : 
+ 1. the weblate user is co2-bot. To use Weblate properly on Gitlab, you should fork the repo you want to integrate to Weblate using co2-bot user. For example co2-bot forked [pixel-humain](https://gitlab.adullact.net/co2-bot/pixelhumain). 
+ 2. set a webhook in the main repository to the weblate URL :  `https://weblate.co.tools/hooks/gitlab/` 
+
+The workflow should be like below : 
+ 1. As Developers, you will have to initialize empty translation files (with keys but no values). When you push to the **source code repository**, weblate will automatically pull the new files and update the translations accordingly. 
+ 2. As Translators, you work on the translations. When you are ready, you can push to the **push repository** using Weblate interface.
+ 3. As Developers or Translators, when you have a major release, you should create a Merge Request between co2-bot fork repository and the main repository. Check the consistency of the files and do a squashed merge once you are ready.
