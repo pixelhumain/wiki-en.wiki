@@ -66,3 +66,12 @@ Configure lets encrypt :
 ``` 
 certbot --apache -d weblate.co.tools
 ```
+
+## Weblate configuration (pixel-humain project)
+
+In weblate, a **project** is made of **components**. Each **component** has one translation file per language. If your source code uses many files for a given language, you will have to create a new component for each file.
+
+Hopefully, weblate has a [Component discovery](https://docs.weblate.org/en/latest/admin/addons.html#component-discovery) addon. Using this addon, Weblate automatically discovers sources files for a given language. To use this addon, you have to : 
+
+ - Add a first component to your project. This component should translate a file that will not move in the future (for example, I chose the **common.php** file for pixel-humain project).
+ - Then, enable the component discovery addon to automatically generate components. The translations of these components will be committed in the repo of the first component you created (**common.php** in my example). To push to Weblate repository, use the **Repository management** menu of the main component.
