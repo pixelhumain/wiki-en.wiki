@@ -402,6 +402,10 @@ Add to the end of the file : `ServerName 83.166.150.46`
 service apache2 reload
 ```
 
+A bug can make Apache crash. Workaround :
+`nano /etc/logrotate.d/apache2`
+Replace `reload` with `restart`
+
 ## PHP 5.6 (for Communect)
 https://phpraxis.wordpress.com/2016/05/16/install-php-5-6-or-5-5-in-ubuntu-16-04-lts-xenial-xerus/
 ```
