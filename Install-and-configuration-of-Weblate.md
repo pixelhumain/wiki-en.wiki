@@ -101,9 +101,6 @@ Ainsi que : `weblate.co.tools.conf`
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
         Redirect permanent / https://weblate.co.tools/
-#RewriteEngine on
-#RewriteCond %{SERVER_NAME} =weblate.co.tools
-#RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
 </VirtualHost>
 ```
 
