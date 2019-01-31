@@ -50,12 +50,11 @@ Configure apache : `/etc/apache2/sites-enabled/weblate.co.tools.conf` :
 <VirtualHost *:80>
         ServerName weblate.co.tools
         ServerAdmin webmaster@make.social
-        ServerAlias md.co.tools
 
         ProxyPass / http://localhost:10080/
         ProxyPassReverse / http://localhost:10080/
         ProxyRequests Off
-        ProxyPreserveHost Off
+        ProxyPreserveHost On
 
         ErrorLog ${APACHE_LOG_DIR}/error.log
         CustomLog ${APACHE_LOG_DIR}/access.log combined
@@ -66,6 +65,50 @@ Configure lets encrypt :
 ``` 
 certbot --apache -d weblate.co.tools
 ```
+
+Et on repasse sur les fichiers de conf Apache `weblate.co.tools-le-ssl.conf` : 
+
+```
+<IfModule mod_ssl.c>
+<VirtualHost *:443>
+        ServerName weblate.co.tools
+        ServerAdmin webmaster@make.social
+
+        ProxyPass / http://localhost:10080/
+        ProxyPassReverse / http://localhost:10080/
+        ProxyRequests Off
+        ProxyPreserveHost On
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+        RequestHeader set X-Forwarded-Proto "https"
+
+
+SSLCertificateFile /etc/letsencrypt/live/weblate.co.tools/fullchain.pem
+SSLCertificateKeyFile /etc/letsencrypt/live/weblate.co.tools/privkey.pem
+Include /etc/letsencrypt/options-ssl-apache.conf
+</VirtualHost>
+</IfModule>
+```
+
+Ainsi que : `weblate.co.tools.conf`
+
+```
+<VirtualHost *:80>
+        ServerName weblate.co.tools
+        ServerAdmin webmaster@make.social
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+        Redirect permanent / https://weblate.co.tools/
+#RewriteEngine on
+#RewriteCond %{SERVER_NAME} =weblate.co.tools
+#RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+```
+
+
+
 
 ## Weblate configuration (pixel-humain project)
 
