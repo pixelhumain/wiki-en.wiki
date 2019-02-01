@@ -99,14 +99,9 @@ add :
 </rule>
 
 <rule id="100014" level="0">
-	<if_sid>31533</if_sid>
-	<url>^/s/|^/mail/mail/|^/live/poll/|^/phpmyadmin/|^/socket.io/|^/index.php?date=|^/wp-cron.php?doing_wp_cron=</url>
-	<description>Ignoring Humhub Polls module activation events, phpMyAdmin and HackMd (socket.io).</description>
-</rule>
-<rule id="100014" level="0">
         <if_sid>31533</if_sid>
-        <url>^/s/|^/phpmyadmin/|^/mail/mail/|^/live/poll|^/socket.io|^/index.php?date=</url>
-        <description>Ignoring Humhub Polls module activation events, phpMyAdmin, HackMd (socket.io) and Piwik.</description>
+        <url>^/s/|^/phpmyadmin/|^/mail/mail/|^/live/poll|^/socket.io|^/index.php?date=|^/xhr_send?t=</url>
+        <description>Ignoring Humhub Polls module activation events, phpMyAdmin, HackMd (socket.io), Piwik and OnlyOffice.</description>
 </rule>
 
 <rule id="100015" level="0">
