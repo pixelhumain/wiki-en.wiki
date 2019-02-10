@@ -388,6 +388,8 @@ a2enmod 7.1
 post_max_size = 20M
 upload_max_filesize = 20M
 max_file_uploads = 50
+max_input_time = 180
+memory_limit = 256M
 date.timezone = Europe/Paris
 ```
 
