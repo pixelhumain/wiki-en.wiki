@@ -714,3 +714,10 @@ su dialoguea -c "/var/www/dialoguea.co.tools/dialoguea/start-server.sh" &
 su cryptpad -c "/var/www/cryptpad.co.tools/cryptpad/start-server.sh" &
 exit 0
 ```
+
+## Increase partition size
+
+If disk space has been increased with Infomaniak, the partition must be increased to the new size :
+```
+xfs_growfs -d  /var/www
+```
