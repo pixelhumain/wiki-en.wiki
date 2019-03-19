@@ -41,6 +41,11 @@ exit
 
 And restart the system or just MySQL : `service mysql reload`
 
+## Set Locale
+
+sudo /usr/share/locales/install-language-pack fr_FR
+
+
 ## Security
 
 ### Firewall
