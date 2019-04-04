@@ -503,7 +503,6 @@ add
 bindfs#/var/www /home/web/www fuse force-user=web,force-group=web,create-for-user=www-data,create-for-group=www-data,create-with-perms=0755,chgrp-ignore,chown-ignore,chmod-ignore 0 0
 ```
 ```
-data,create-with-perms=0755,chgrp-ignore,chown-ignore,chmod-ignore 0 0
 mount /home/web/www
 nano /etc/rc.local
 ```
