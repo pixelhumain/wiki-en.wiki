@@ -388,6 +388,9 @@ sudo apt-get install php7.1 libapache2-mod-php7.1 php7.1-mcrypt php7.1-mysql php
 a2enmod 7.1
 ```
 
+List enabled apache2 modules : `apachectl -t -D DUMP_MODULES`
+Enable URL rewriting module : `a2enmod rewrite`
+
 `nano /etc/php/7.1/apache2/php.ini` :
 ```
 post_max_size = 20M
