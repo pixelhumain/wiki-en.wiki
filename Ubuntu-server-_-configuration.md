@@ -403,8 +403,8 @@ memory_limit = 256M
 date.timezone = Europe/Paris
 ```
 
-`sudo nano /etc/apache2/apache2.conf` :
-Add to the end of the file : `ServerName 83.166.150.46`
+`sudo nano /etc/apache2/apache2.conf` (replace xxx.xxx.xxx.xxx by IP server address) :
+Add to the end of the file : `ServerName xxx.xxx.xxx.xxx`
 ```
 service apache2 reload
 ```
