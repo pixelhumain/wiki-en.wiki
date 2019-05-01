@@ -116,6 +116,59 @@ add :
 </rule>
 ```
 
+#### Automaticaly add IP in white list
+
+[Source](https://geekcabi.net/article/ossec-whitelisting/)
+
+1. Create empty file `/var/ossec/lists/approved_admin_list` and add write permission to all users (in order to www-data to be able to edit this file).
+2. edit `nano /var/ossec/etc/ossec.conf` and in `<rules></rules>` add:
+```
+    <list>lists/approved_admin_list</list>
+```
+4. `service ossec restart`
+5. In `/var/ossec/rules/local_rules.xml`, add:
+```
+<rule id="100016" level="0">
+   <if_sid>31100, 31103, 31533</if_sid>
+   <list field="srcip" lookup="address_match_key">lists/approved_admin_list</list>
+   <description>Quiet: Approved admin</description>
+</rule>
+```
+id="100016" must be unique, change it if necessary !
+6. Update automaticaly `/var/ossec/lists/approved_admin_list.cdb` every minutes adding this in root crontab:
+```
+* * * * * /var/ossec/bin/ossec-makelists >/dev/null 2>&1
+```
+
+Call this script in your website if current user is admin :
+```
+        $file = '/var/ossec/lists/approved_admin_list';
+        $ip = $_SERVER['REMOTE_ADDR'];
+        $username = Yii::$app->user->identity->username;
+
+        // read file
+        $content = file_get_contents($file);
+
+        // If user IP is not in white list
+        if (!strpos($content, $ip)) {
+            $lines = explode("\n", $content);
+
+            // delete previous IPs corresponding to the current username
+            foreach ($lines as $key => $line) {
+                if (strpos($line, $username) || $line == '')
+                    unset ($lines[$key]);
+            }
+
+            // add new IP
+            $lines[] = $ip.":".$username;
+
+            // Update file
+            file_put_contents($file, implode("\n", $lines));
+        }
+```
+
+### GUI
+
 Newest version : https://github.com/ossec/ossec-wui/releases
 ```
 su web
