@@ -120,29 +120,33 @@ add :
 
 [Source](https://geekcabi.net/article/ossec-whitelisting/)
 
-1. Create empty file `/var/ossec/lists/approved_admin_list` and add write permission to all users (in order to www-data to be able to edit this file).
+1. create approved_humhub_list and chmod 666 in order to apache to be able to edit this file :
+```
+echo "" >/var/ossec/lists/approved_humhub_list
+chmod 666 /var/ossec/lists/approved_humhub_list
+```
 2. edit `nano /var/ossec/etc/ossec.conf` and in `<rules></rules>` add:
 ```
-    <list>lists/approved_admin_list</list>
+    <list>lists/approved_humhub_list</list>
 ```
 4. `service ossec restart`
 5. In `/var/ossec/rules/local_rules.xml`, add:
 ```
 <rule id="100016" level="0">
    <if_sid>31100, 31103, 31533</if_sid>
-   <list field="srcip" lookup="address_match_key">lists/approved_admin_list</list>
+   <list field="srcip" lookup="address_match_key">lists/approved_humhub_list</list>
    <description>Quiet: Approved admin</description>
 </rule>
 ```
 id="100016" must be unique, change it if necessary !
-6. Update automaticaly `/var/ossec/lists/approved_admin_list.cdb` every minutes adding this in root crontab:
+6. Update automaticaly `/var/ossec/lists/approved_humhub_list.cdb` every minutes adding this in root crontab:
 ```
 * * * * * /var/ossec/bin/ossec-makelists >/dev/null 2>&1
 ```
 
 Call this script in your website if current user is admin :
 ```
-        $file = '/var/ossec/lists/approved_admin_list';
+        $file = '/var/ossec/lists/approved_humhub_list';
         $ip = $_SERVER['REMOTE_ADDR'];
         $username = Yii::$app->user->identity->username;
 
