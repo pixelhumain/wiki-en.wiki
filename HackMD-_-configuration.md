@@ -19,7 +19,7 @@ mkdir /var/www/docker
 cd /var/www/docker	
 git clone https://github.com/hackmdio/docker-hackmd.git
 cd docker-hackmd
-docker-compose up
+docker-compose up -d
 ```
 
 ### Configuring reverse proxy with apache :
