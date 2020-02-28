@@ -1,5 +1,7 @@
 # Install and configuration of HackMd
 
+**Obsolete : see https://gitlab.com/funkycram/doc/-/wikis/CodiMd**
+
 Based on node.js
 
 ## Installation with docker
