@@ -18,7 +18,7 @@
 * [[CryptPad _ configuration]] (pad.co.tools & cryptpad.co.tools)
 * [[Install and configuration of Weblate]] (weblate.co.tools)
 * [[BookStack _ configuration]] (doc.co.tools)
-* [[CodiMD _ configuration]] (https://gitlab.com/funkycram/doc/-/wikis/CodiMd)
+* [CodiMD _ configuration](https://gitlab.com/funkycram/doc/-/wikis/CodiMd)
 
 ---
 
