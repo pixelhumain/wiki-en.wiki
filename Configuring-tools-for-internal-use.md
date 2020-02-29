@@ -14,11 +14,11 @@
 
 * [[Ubuntu server _ configuration]] (Server configuration and server backups)
 * [[Nextcloud and Collabora online _ configuration]] (cloud.co.tools & nextcloud.co.tools & cloud.communecter.org)
-* [[Keycloak _ configuration]] (login.lescommuns.org server IdP for the Single Sign-On, in progress)
+* [Keycloak _ configuration](https://gitlab.com/funkycram/doc/-/wikis/keycloak-configuration) (login.lescommuns.org server IdP for the Single Sign-On, in progress)
 * [[CryptPad _ configuration]] (pad.co.tools & cryptpad.co.tools)
 * [[Install and configuration of Weblate]] (weblate.co.tools)
 * [[BookStack _ configuration]] (doc.co.tools)
-* [CodiMD _ configuration](https://gitlab.com/funkycram/doc/-/wikis/CodiMd)
+* [CodiMD _ configuration](https://gitlab.com/funkycram/doc/-/wikis/CodiMd) (codimd.co.tools)
 
 ---
 
