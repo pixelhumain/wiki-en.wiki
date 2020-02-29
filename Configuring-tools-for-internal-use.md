@@ -3,7 +3,7 @@
 | URL | localisation | langage | BDD |
 | ----------- | ----------- | ----------- | ----------- |
 | cloud.co.tools (nextcloud) | /var/www/cloud.co.tools | php | mysql |
-| onlyoffice.co.tools | docker | / |
+| onlyoffice.co.tools | docker |  |  |
 | login.lescommuns.org (Keycloak) | /var/www/login.lescommuns.org | java | mysql |
 | codimd.co.tools | docker | node.js | mysql |
 | weblate.co.tools | docker | python | postgres |
