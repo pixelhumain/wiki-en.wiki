@@ -46,6 +46,17 @@ And restart the system or just MySQL : `service mysql reload`
 sudo /usr/share/locales/install-language-pack fr_FR
 
 
+## Schedule server restart every month automaticaly :
+```
+sudo crontab -e
+```
+and add :
+```
+#Restart server every first Monday of every month
+45 2 1-7 * * [ "$(date '+\%u')" = "1" ] && /sbin/shutdown -r +5
+```
+
+
 ## Security
 
 ### Firewall
